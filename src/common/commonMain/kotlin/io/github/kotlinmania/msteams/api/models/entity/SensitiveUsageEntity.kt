@@ -5,6 +5,14 @@ package io.github.kotlinmania.msteams.api.models.entity
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -15,7 +23,41 @@ open class SensitiveUsagePattern(
     val inDefinedTermSet: String,
     val name: String,
     val termCode: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "inDefinedTermSet" else "in_defined_term_set", inDefinedTermSet, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "termCode" else "term_code", termCode, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SensitiveUsagePattern {
+            val (has0, raw0) = pyLookupField(data, "at_type", "@type")
+            val field0 = if (has0) pyRequireString(raw0, "at_type") else "DefinedTerm"
+            val (has1, raw1) = pyLookupField(data, "in_defined_term_set", "inDefinedTermSet")
+            if (!has1) throw PyValidationException("Missing required field: in_defined_term_set")
+            val field1 = pyRequireString(raw1, "in_defined_term_set")
+            val (has2, raw2) = pyLookupField(data, "name")
+            if (!has2) throw PyValidationException("Missing required field: name")
+            val field2 = pyRequireString(raw2, "name")
+            val (has3, raw3) = pyLookupField(data, "term_code", "termCode")
+            if (!has3) throw PyValidationException("Missing required field: term_code")
+            val field3 = pyRequireString(raw3, "term_code")
+            return SensitiveUsagePattern(
+                atType = field0,
+                inDefinedTermSet = field1,
+                name = field2,
+                termCode = field3,
+            )
+        }
+    }
+}
 
 /**
  * Sensitive usage information
@@ -50,7 +92,50 @@ open class SensitiveUsage(
      * The pattern
      */
     val pattern: SensitiveUsagePattern? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, "description", description, byAlias, excludeNone)
+        pyPutDump(result, "position", position, byAlias, excludeNone)
+        pyPutDump(result, "pattern", pattern, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SensitiveUsage {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyOptionalString(raw0, "type") else null
+            val (has1, raw1) = pyLookupField(data, "at_type", "@type")
+            val field1 = if (has1) pyRequireString(raw1, "at_type") else "CreativeWork"
+            val (has2, raw2) = pyLookupField(data, "at_id", "@id")
+            val field2 = if (has2) pyOptionalString(raw2, "at_id") else null
+            val (has3, raw3) = pyLookupField(data, "name")
+            val field3 = if (has3) pyOptionalString(raw3, "name") else null
+            val (has4, raw4) = pyLookupField(data, "description")
+            val field4 = if (has4) pyOptionalString(raw4, "description") else null
+            val (has5, raw5) = pyLookupField(data, "position")
+            val field5 = if (has5) pyOptionalInt(raw5, "position") else null
+            val (has6, raw6) = pyLookupField(data, "pattern")
+            val field6 = if (has6) pyOptionalModel(raw6, "pattern", "SensitiveUsagePattern", SensitiveUsagePattern::modelValidate) else null
+            return SensitiveUsage(
+                type = field0,
+                atType = field1,
+                atId = field2,
+                name = field3,
+                description = field4,
+                position = field5,
+                pattern = field6,
+            )
+        }
+    }
+}
 
 /**
  * Sensitive usage entity extending MessageEntity
@@ -65,4 +150,43 @@ open class SensitiveUsageEntity(
      * As part of the usage field
      */
     val usageInfo: SensitiveUsage? = null,
-) : MessageEntity(type = type, atType = atType, atContext = atContext, atId = atId, additionalType = additionalType)
+) : MessageEntity(type = type, atType = atType, atContext = atContext, atId = atId, additionalType = additionalType) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@context" else "at_context", atContext, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "additionalType" else "additional_type", additionalType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "usageInfo" else "usage_info", usageInfo, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SensitiveUsageEntity {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyRequireString(raw0, "type") else "https://schema.org/Message"
+            val (has1, raw1) = pyLookupField(data, "at_type", "@type")
+            val field1 = if (has1) pyRequireString(raw1, "at_type") else "Message"
+            val (has2, raw2) = pyLookupField(data, "at_context", "@context")
+            val field2 = if (has2) pyRequireString(raw2, "at_context") else "https://schema.org"
+            val (has3, raw3) = pyLookupField(data, "at_id", "@id")
+            val field3 = if (has3) pyRequireString(raw3, "at_id") else ""
+            val (has4, raw4) = pyLookupField(data, "additional_type", "additionalType")
+            val field4 = if (has4) pyOptionalList(raw4, "additional_type")?.map { item -> pyRequireString(item, "additional_type") } else null
+            val (has5, raw5) = pyLookupField(data, "usage_info", "usageInfo")
+            val field5 = if (has5) pyOptionalModel(raw5, "usage_info", "SensitiveUsage", SensitiveUsage::modelValidate) else null
+            return SensitiveUsageEntity(
+                type = field0,
+                atType = field1,
+                atContext = field2,
+                atId = field3,
+                additionalType = field4,
+                usageInfo = field5,
+            )
+        }
+    }
+}

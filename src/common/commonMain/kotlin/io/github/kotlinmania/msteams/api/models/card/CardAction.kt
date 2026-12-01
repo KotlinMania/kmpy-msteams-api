@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.card
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireEnumOrString
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -43,4 +49,53 @@ open class CardAction(
      * Alternate image text to be used in place of the `image` field
      */
     val imageAltText: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, "image", image, byAlias, excludeNone)
+        pyPutDump(result, "text", text, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "displayText" else "display_text", displayText, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "channelData" else "channel_data", channelData, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "imageAltText" else "image_alt_text", imageAltText, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): CardAction {
+            val (has0, raw0) = pyLookupField(data, "type")
+            if (!has0) throw PyValidationException("Missing required field: type")
+            val field0 = pyRequireEnumOrString(CardActionType.entries, raw0, "type", "CardActionType")
+            val (has1, raw1) = pyLookupField(data, "title")
+            if (!has1) throw PyValidationException("Missing required field: title")
+            val field1 = pyRequireString(raw1, "title")
+            val (has2, raw2) = pyLookupField(data, "image")
+            val field2 = if (has2) pyOptionalString(raw2, "image") else null
+            val (has3, raw3) = pyLookupField(data, "text")
+            val field3 = if (has3) pyOptionalString(raw3, "text") else null
+            val (has4, raw4) = pyLookupField(data, "display_text", "displayText")
+            val field4 = if (has4) pyOptionalString(raw4, "display_text") else null
+            val (has5, raw5) = pyLookupField(data, "value")
+            val field5 = if (has5) raw5 else null
+            val (has6, raw6) = pyLookupField(data, "channel_data", "channelData")
+            val field6 = if (has6) raw6 else null
+            val (has7, raw7) = pyLookupField(data, "image_alt_text", "imageAltText")
+            val field7 = if (has7) pyOptionalString(raw7, "image_alt_text") else null
+            return CardAction(
+                type = field0,
+                title = field1,
+                image = field2,
+                text = field3,
+                displayText = field4,
+                value = field5,
+                channelData = field6,
+                imageAltText = field7,
+            )
+        }
+    }
+}

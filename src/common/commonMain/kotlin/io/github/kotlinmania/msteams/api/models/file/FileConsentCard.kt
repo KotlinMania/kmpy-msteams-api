@@ -5,6 +5,14 @@ package io.github.kotlinmania.msteams.api.models.file
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireEnumOrString
+import io.github.kotlinmania.msteams.api.models.Action
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -31,7 +39,38 @@ open class FileConsentCard(
      * field of Activity.
      */
     val declineContext: Any? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "description", description, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "sizeInBytes" else "size_in_bytes", sizeInBytes, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "acceptContext" else "accept_context", acceptContext, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "declineContext" else "decline_context", declineContext, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): FileConsentCard {
+            val (has0, raw0) = pyLookupField(data, "description")
+            val field0 = if (has0) pyOptionalString(raw0, "description") else null
+            val (has1, raw1) = pyLookupField(data, "size_in_bytes", "sizeInBytes")
+            val field1 = if (has1) pyOptionalInt(raw1, "size_in_bytes") else null
+            val (has2, raw2) = pyLookupField(data, "accept_context", "acceptContext")
+            val field2 = if (has2) raw2 else null
+            val (has3, raw3) = pyLookupField(data, "decline_context", "declineContext")
+            val field3 = if (has3) raw3 else null
+            return FileConsentCard(
+                description = field0,
+                sizeInBytes = field1,
+                acceptContext = field2,
+                declineContext = field3,
+            )
+        }
+    }
+}
 
 /**
  * Represents the value of the invoke activity sent when the user acts on a file consent card
@@ -49,4 +88,32 @@ open class FileConsentCardResponse(
      * If the user accepted the file, contains information about the file to be uploaded.
      */
     val uploadInfo: FileUploadInfo? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "action", action, byAlias, excludeNone)
+        pyPutDump(result, "context", context, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "uploadInfo" else "upload_info", uploadInfo, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): FileConsentCardResponse {
+            val (has0, raw0) = pyLookupField(data, "action")
+            if (!has0) throw PyValidationException("Missing required field: action")
+            val field0 = pyRequireEnumOrString(Action.entries, raw0, "action", "Action")
+            val (has1, raw1) = pyLookupField(data, "context")
+            val field1 = if (has1) raw1 else null
+            val (has2, raw2) = pyLookupField(data, "upload_info", "uploadInfo")
+            val field2 = if (has2) pyOptionalModel(raw2, "upload_info", "FileUploadInfo", FileUploadInfo::modelValidate) else null
+            return FileConsentCardResponse(
+                action = field0,
+                context = field1,
+                uploadInfo = field2,
+            )
+        }
+    }
+}

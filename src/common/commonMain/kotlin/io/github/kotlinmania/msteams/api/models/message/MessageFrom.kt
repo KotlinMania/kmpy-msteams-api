@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -24,4 +27,31 @@ open class MessageFrom(
      * Represents details of the conversation.
      */
     val conversation: MessageConversation? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "user", user, byAlias, excludeNone)
+        pyPutDump(result, "application", application, byAlias, excludeNone)
+        pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessageFrom {
+            val (has0, raw0) = pyLookupField(data, "user")
+            val field0 = if (has0) pyOptionalModel(raw0, "user", "MessageUser", MessageUser::modelValidate) else null
+            val (has1, raw1) = pyLookupField(data, "application")
+            val field1 = if (has1) pyOptionalModel(raw1, "application", "MessageApp", MessageApp::modelValidate) else null
+            val (has2, raw2) = pyLookupField(data, "conversation")
+            val field2 = if (has2) pyOptionalModel(raw2, "conversation", "MessageConversation", MessageConversation::modelValidate) else null
+            return MessageFrom(
+                user = field0,
+                application = field1,
+                conversation = field2,
+            )
+        }
+    }
+}

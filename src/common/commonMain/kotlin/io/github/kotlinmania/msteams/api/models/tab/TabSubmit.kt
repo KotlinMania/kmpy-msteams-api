@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.tab
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -15,7 +19,26 @@ open class TabSubmitData(
      * Should currently be `tab/submit`.
      */
     val type: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TabSubmitData {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyOptionalString(raw0, "type") else null
+            return TabSubmitData(
+                type = field0,
+            )
+        }
+    }
+}
 
 /**
  * Invoke ('tab/submit') request value payload.
@@ -33,4 +56,31 @@ open class TabSubmit(
      * The data for this tab submit request.
      */
     val data: TabSubmitData? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tabContext" else "tab_context", tabContext, byAlias, excludeNone)
+        pyPutDump(result, "context", context, byAlias, excludeNone)
+        pyPutDump(result, "data", data, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TabSubmit {
+            val (has0, raw0) = pyLookupField(data, "tab_context", "tabContext")
+            val field0 = if (has0) pyOptionalModel(raw0, "tab_context", "TabEntityContext", TabEntityContext::modelValidate) else null
+            val (has1, raw1) = pyLookupField(data, "context")
+            val field1 = if (has1) pyOptionalModel(raw1, "context", "TabContext", TabContext::modelValidate) else null
+            val (has2, raw2) = pyLookupField(data, "data")
+            val field2 = if (has2) pyOptionalModel(raw2, "data", "TabSubmitData", TabSubmitData::modelValidate) else null
+            return TabSubmit(
+                tabContext = field0,
+                context = field1,
+                data = field2,
+            )
+        }
+    }
+}

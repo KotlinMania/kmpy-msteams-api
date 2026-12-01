@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireInt
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +29,32 @@ open class MessageMention(
      * Provides more details on the mentioned entity.
      */
     val mentioned: MessageFrom? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "mentionText" else "mention_text", mentionText, byAlias, excludeNone)
+        pyPutDump(result, "mentioned", mentioned, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessageMention {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireInt(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "mention_text", "mentionText")
+            val field1 = if (has1) pyOptionalString(raw1, "mention_text") else null
+            val (has2, raw2) = pyLookupField(data, "mentioned")
+            val field2 = if (has2) pyOptionalModel(raw2, "mentioned", "MessageFrom", MessageFrom::modelValidate) else null
+            return MessageMention(
+                id = field0,
+                mentionText = field1,
+                mentioned = field2,
+            )
+        }
+    }
+}

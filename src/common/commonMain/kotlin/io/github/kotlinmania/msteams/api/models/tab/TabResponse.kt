@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.tab
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 typealias TabResponseType = String
@@ -25,7 +31,34 @@ open class TabResponsePayload(
      * The Suggested Actions for this card tab.
      */
     val suggestedActions: TabSuggestedActions? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "suggestedActions" else "suggested_actions", suggestedActions, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TabResponsePayload {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyOptionalString(raw0, "type") else null
+            val (has1, raw1) = pyLookupField(data, "value")
+            val field1 = if (has1) pyOptionalModel(raw1, "value", "TabResponseCards", TabResponseCards::modelValidate) else null
+            val (has2, raw2) = pyLookupField(data, "suggested_actions", "suggestedActions")
+            val field2 = if (has2) pyOptionalModel(raw2, "suggested_actions", "TabSuggestedActions", TabSuggestedActions::modelValidate) else null
+            return TabResponsePayload(
+                type = field0,
+                value = field1,
+                suggestedActions = field2,
+            )
+        }
+    }
+}
 
 /**
  * Envelope for Card Tab Response Payload.
@@ -35,4 +68,24 @@ open class TabResponse(
      * The response to the tab/fetch message.
      */
     val tab: TabResponsePayload,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "tab", tab, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TabResponse {
+            val (has0, raw0) = pyLookupField(data, "tab")
+            if (!has0) throw PyValidationException("Missing required field: tab")
+            val field0 = pyRequireModel(raw0, "tab", "TabResponsePayload", TabResponsePayload::modelValidate)
+            return TabResponse(
+                tab = field0,
+            )
+        }
+    }
+}

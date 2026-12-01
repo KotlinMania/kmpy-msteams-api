@@ -5,12 +5,14 @@ package io.github.kotlinmania.msteams.api.models.attachment
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValueEnum
+
 /**
  * Enum for attachment layout types.
  */
 enum class AttachmentLayout(
-    val value: String,
-) {
+    override val value: String,
+) : PyValueEnum<String> {
     LIST("list"),
     CAROUSEL("carousel"),
 }

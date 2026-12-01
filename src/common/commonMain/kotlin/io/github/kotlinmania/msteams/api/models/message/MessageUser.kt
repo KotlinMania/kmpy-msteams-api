@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalEnumOrString
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +29,32 @@ open class MessageUser(
      * The plaintext display name of the user.
      */
     val displayName: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "userIdentityType" else "user_identity_type", userIdentityType, byAlias, excludeNone)
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "displayName" else "display_name", displayName, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessageUser {
+            val (has0, raw0) = pyLookupField(data, "user_identity_type", "userIdentityType")
+            val field0 = if (has0) pyOptionalEnumOrString(UserIdentityType.entries, raw0, "user_identity_type", "UserIdentityType") else null
+            val (has1, raw1) = pyLookupField(data, "id")
+            if (!has1) throw PyValidationException("Missing required field: id")
+            val field1 = pyRequireString(raw1, "id")
+            val (has2, raw2) = pyLookupField(data, "display_name", "displayName")
+            val field2 = if (has2) pyOptionalString(raw2, "display_name") else null
+            return MessageUser(
+                userIdentityType = field0,
+                id = field1,
+                displayName = field2,
+            )
+        }
+    }
+}

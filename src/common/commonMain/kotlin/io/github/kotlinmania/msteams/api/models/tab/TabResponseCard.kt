@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.tab
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireList
+import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -15,7 +21,27 @@ open class TabResponseCard(
      * The adaptive card for this card tab response.
      */
     val card: Map<String, Any?>,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "card", card, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TabResponseCard {
+            val (has0, raw0) = pyLookupField(data, "card")
+            if (!has0) throw PyValidationException("Missing required field: card")
+            val field0 = pyRequireMap(raw0, "card")
+            return TabResponseCard(
+                card = field0,
+            )
+        }
+    }
+}
 
 /**
  * Envelope for cards for a TabResponse.
@@ -25,4 +51,24 @@ open class TabResponseCards(
      * Adaptive cards for this card tab response.
      */
     val cards: List<TabResponseCard>,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "cards", cards, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TabResponseCards {
+            val (has0, raw0) = pyLookupField(data, "cards")
+            if (!has0) throw PyValidationException("Missing required field: cards")
+            val field0 = pyRequireList(raw0, "cards").map { item -> pyRequireModel(item, "cards", "TabResponseCard", TabResponseCard::modelValidate) }
+            return TabResponseCards(
+                cards = field0,
+            )
+        }
+    }
+}

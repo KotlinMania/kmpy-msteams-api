@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.meetings
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.ConversationAccount
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.TeamsChannelAccount
@@ -29,4 +32,31 @@ open class MeetingParticipant(
      * The conversation account for the meeting.
      */
     val conversation: ConversationAccount? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "user", user, byAlias, excludeNone)
+        pyPutDump(result, "meeting", meeting, byAlias, excludeNone)
+        pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingParticipant {
+            val (has0, raw0) = pyLookupField(data, "user")
+            val field0 = if (has0) pyOptionalModel(raw0, "user", "TeamsChannelAccount", TeamsChannelAccount::modelValidate) else null
+            val (has1, raw1) = pyLookupField(data, "meeting")
+            val field1 = if (has1) pyOptionalModel(raw1, "meeting", "Meeting", Meeting::modelValidate) else null
+            val (has2, raw2) = pyLookupField(data, "conversation")
+            val field2 = if (has2) pyOptionalModel(raw2, "conversation", "ConversationAccount", ConversationAccount::modelValidate) else null
+            return MeetingParticipant(
+                user = field0,
+                meeting = field1,
+                conversation = field2,
+            )
+        }
+    }
+}

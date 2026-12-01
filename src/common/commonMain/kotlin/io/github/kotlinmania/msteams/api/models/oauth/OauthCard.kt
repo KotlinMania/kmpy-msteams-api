@@ -5,6 +5,13 @@ package io.github.kotlinmania.msteams.api.models.oauth
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.card.CardAction
 import io.github.kotlinmania.msteams.api.models.token.TokenPostResource
@@ -31,4 +38,41 @@ open class OAuthCard(
      */
     val tokenPostResource: TokenPostResource? = null,
     val buttons: List<CardAction>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "text", text, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tokenExchangeResource" else "token_exchange_resource", tokenExchangeResource, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tokenPostResource" else "token_post_resource", tokenPostResource, byAlias, excludeNone)
+        pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): OAuthCard {
+            val (has0, raw0) = pyLookupField(data, "text")
+            if (!has0) throw PyValidationException("Missing required field: text")
+            val field0 = pyRequireString(raw0, "text")
+            val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
+            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            val field1 = pyRequireString(raw1, "connection_name")
+            val (has2, raw2) = pyLookupField(data, "token_exchange_resource", "tokenExchangeResource")
+            val field2 = if (has2) pyOptionalModel(raw2, "token_exchange_resource", "TokenExchangeResource", TokenExchangeResource::modelValidate) else null
+            val (has3, raw3) = pyLookupField(data, "token_post_resource", "tokenPostResource")
+            val field3 = if (has3) pyOptionalModel(raw3, "token_post_resource", "TokenPostResource", TokenPostResource::modelValidate) else null
+            val (has4, raw4) = pyLookupField(data, "buttons")
+            val field4 = if (has4) pyOptionalList(raw4, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
+            return OAuthCard(
+                text = field0,
+                connectionName = field1,
+                tokenExchangeResource = field2,
+                tokenPostResource = field3,
+                buttons = field4,
+            )
+        }
+    }
+}

@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.token
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireBool
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -27,4 +32,39 @@ open class TokenStatus(
      * The display name of the service provider for which this Token belongs to.
      */
     val serviceProviderDisplayName: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "channelId" else "channel_id", channelId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "hasToken" else "has_token", hasToken, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "serviceProviderDisplayName" else "service_provider_display_name", serviceProviderDisplayName, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TokenStatus {
+            val (has0, raw0) = pyLookupField(data, "channel_id", "channelId")
+            if (!has0) throw PyValidationException("Missing required field: channel_id")
+            val field0 = pyRequireString(raw0, "channel_id")
+            val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
+            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            val field1 = pyRequireString(raw1, "connection_name")
+            val (has2, raw2) = pyLookupField(data, "has_token", "hasToken")
+            if (!has2) throw PyValidationException("Missing required field: has_token")
+            val field2 = pyRequireBool(raw2, "has_token")
+            val (has3, raw3) = pyLookupField(data, "service_provider_display_name", "serviceProviderDisplayName")
+            if (!has3) throw PyValidationException("Missing required field: service_provider_display_name")
+            val field3 = pyRequireString(raw3, "service_provider_display_name")
+            return TokenStatus(
+                channelId = field0,
+                connectionName = field1,
+                hasToken = field2,
+                serviceProviderDisplayName = field3,
+            )
+        }
+    }
+}

@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.entity
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
+
 /**
  * Base message entity following schema.org Message schema
  */
@@ -26,4 +31,39 @@ open class MessageEntity(
      * Additional contnet type tags
      */
     open val additionalType: List<String>? = null,
-) : EntityBase(type = type)
+) : EntityBase(type = type) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@context" else "at_context", atContext, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "additionalType" else "additional_type", additionalType, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessageEntity {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyRequireString(raw0, "type") else "https://schema.org/Message"
+            val (has1, raw1) = pyLookupField(data, "at_type", "@type")
+            val field1 = if (has1) pyRequireString(raw1, "at_type") else "Message"
+            val (has2, raw2) = pyLookupField(data, "at_context", "@context")
+            val field2 = if (has2) pyRequireString(raw2, "at_context") else "https://schema.org"
+            val (has3, raw3) = pyLookupField(data, "at_id", "@id")
+            val field3 = if (has3) pyRequireString(raw3, "at_id") else ""
+            val (has4, raw4) = pyLookupField(data, "additional_type", "additionalType")
+            val field4 = if (has4) pyOptionalList(raw4, "additional_type")?.map { item -> pyRequireString(item, "additional_type") } else null
+            return MessageEntity(
+                type = field0,
+                atType = field1,
+                atContext = field2,
+                atId = field3,
+                additionalType = field4,
+            )
+        }
+    }
+}

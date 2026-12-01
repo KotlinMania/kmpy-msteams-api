@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.config
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CacheInfo
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
@@ -24,4 +29,32 @@ open class ConfigResponse(
      * The type of response 'config'.
      */
     val responseType: String = "config",
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "cacheInfo" else "cache_info", cacheInfo, byAlias, excludeNone)
+        pyPutDump(result, "config", config, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "responseType" else "response_type", responseType, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ConfigResponse {
+            val (has0, raw0) = pyLookupField(data, "cache_info", "cacheInfo")
+            val field0 = if (has0) pyOptionalModel(raw0, "cache_info", "CacheInfo", CacheInfo::modelValidate) else null
+            val (has1, raw1) = pyLookupField(data, "config")
+            if (!has1) throw PyValidationException("Missing required field: config")
+            val field1 = (raw1 ?: throw PyValidationException("Field 'config' cannot be null"))
+            val (has2, raw2) = pyLookupField(data, "response_type", "responseType")
+            val field2 = if (has2) pyRequireString(raw2, "response_type") else "config"
+            return ConfigResponse(
+                cacheInfo = field0,
+                config = field1,
+                responseType = field2,
+            )
+        }
+    }
+}

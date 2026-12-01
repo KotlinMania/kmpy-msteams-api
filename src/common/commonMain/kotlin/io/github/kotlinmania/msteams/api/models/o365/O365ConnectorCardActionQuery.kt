@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.o365
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -22,4 +25,27 @@ open class O365ConnectorCardActionQuery(
      * button triggered, defined in O365ConnectorCardActionBase.
      */
     val actionId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "body", body, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "actionId" else "action_id", actionId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): O365ConnectorCardActionQuery {
+            val (has0, raw0) = pyLookupField(data, "body")
+            val field0 = if (has0) pyOptionalString(raw0, "body") else null
+            val (has1, raw1) = pyLookupField(data, "action_id", "actionId")
+            val field1 = if (has1) pyOptionalString(raw1, "action_id") else null
+            return O365ConnectorCardActionQuery(
+                body = field0,
+                actionId = field1,
+            )
+        }
+    }
+}

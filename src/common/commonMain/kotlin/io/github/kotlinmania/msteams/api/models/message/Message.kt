@@ -5,7 +5,18 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalBool
+import io.github.kotlinmania.kmpy.lang.pyOptionalEnumOrString
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.msteams.api.models.Importance
 import io.github.kotlinmania.msteams.api.models.attachment.Attachment
 
 /**
@@ -81,4 +92,88 @@ open class Message(
      * Reactions for the message.
      */
     val reactions: List<MessageReaction>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "replyToId" else "reply_to_id", replyToId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "messageType" else "message_type", messageType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "createdDateTime" else "created_date_time", createdDateTime, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "lastModifiedDateTime" else "last_modified_date_time", lastModifiedDateTime, byAlias, excludeNone)
+        pyPutDump(result, "deleted", deleted, byAlias, excludeNone)
+        pyPutDump(result, "subject", subject, byAlias, excludeNone)
+        pyPutDump(result, "summary", summary, byAlias, excludeNone)
+        pyPutDump(result, "importance", importance, byAlias, excludeNone)
+        pyPutDump(result, "locale", locale, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "linkToMessage" else "link_to_message", linkToMessage, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "from" else "from_", from, byAlias, excludeNone)
+        pyPutDump(result, "body", body, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "attachmentLayout" else "attachment_layout", attachmentLayout, byAlias, excludeNone)
+        pyPutDump(result, "attachments", attachments, byAlias, excludeNone)
+        pyPutDump(result, "mentions", mentions, byAlias, excludeNone)
+        pyPutDump(result, "reactions", reactions, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): Message {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "reply_to_id", "replyToId")
+            val field1 = if (has1) pyOptionalString(raw1, "reply_to_id") else null
+            val (has2, raw2) = pyLookupField(data, "message_type", "messageType")
+            val field2 = if (has2) pyOptionalString(raw2, "message_type") else "message"
+            val (has3, raw3) = pyLookupField(data, "created_date_time", "createdDateTime")
+            val field3 = if (has3) pyOptionalString(raw3, "created_date_time") else null
+            val (has4, raw4) = pyLookupField(data, "last_modified_date_time", "lastModifiedDateTime")
+            val field4 = if (has4) pyOptionalString(raw4, "last_modified_date_time") else null
+            val (has5, raw5) = pyLookupField(data, "deleted")
+            val field5 = if (has5) pyOptionalBool(raw5, "deleted") else null
+            val (has6, raw6) = pyLookupField(data, "subject")
+            val field6 = if (has6) pyOptionalString(raw6, "subject") else null
+            val (has7, raw7) = pyLookupField(data, "summary")
+            val field7 = if (has7) pyOptionalString(raw7, "summary") else null
+            val (has8, raw8) = pyLookupField(data, "importance")
+            val field8 = if (has8) pyOptionalEnumOrString(Importance.entries, raw8, "importance", "Importance") else null
+            val (has9, raw9) = pyLookupField(data, "locale")
+            val field9 = if (has9) pyOptionalString(raw9, "locale") else null
+            val (has10, raw10) = pyLookupField(data, "link_to_message", "linkToMessage")
+            val field10 = if (has10) pyOptionalString(raw10, "link_to_message") else null
+            val (has11, raw11) = pyLookupField(data, "from_", "from")
+            val field11 = if (has11) pyOptionalModel(raw11, "from_", "MessageFrom", MessageFrom::modelValidate) else null
+            val (has12, raw12) = pyLookupField(data, "body")
+            val field12 = if (has12) pyOptionalModel(raw12, "body", "MessageBody", MessageBody::modelValidate) else null
+            val (has13, raw13) = pyLookupField(data, "attachment_layout", "attachmentLayout")
+            val field13 = if (has13) pyOptionalString(raw13, "attachment_layout") else null
+            val (has14, raw14) = pyLookupField(data, "attachments")
+            val field14 = if (has14) pyOptionalList(raw14, "attachments")?.map { item -> pyRequireModel(item, "attachments", "Attachment", Attachment::modelValidate) } else null
+            val (has15, raw15) = pyLookupField(data, "mentions")
+            val field15 = if (has15) pyOptionalList(raw15, "mentions")?.map { item -> pyRequireModel(item, "mentions", "MessageMention", MessageMention::modelValidate) } else null
+            val (has16, raw16) = pyLookupField(data, "reactions")
+            val field16 = if (has16) pyOptionalList(raw16, "reactions")?.map { item -> pyRequireModel(item, "reactions", "MessageReaction", MessageReaction::modelValidate) } else null
+            return Message(
+                id = field0,
+                replyToId = field1,
+                messageType = field2,
+                createdDateTime = field3,
+                lastModifiedDateTime = field4,
+                deleted = field5,
+                subject = field6,
+                summary = field7,
+                importance = field8,
+                locale = field9,
+                linkToMessage = field10,
+                from = field11,
+                body = field12,
+                attachmentLayout = field13,
+                attachments = field14,
+                mentions = field15,
+                reactions = field16,
+            )
+        }
+    }
+}

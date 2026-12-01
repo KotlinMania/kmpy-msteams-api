@@ -5,12 +5,14 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValueEnum
+
 /**
  * Enum for application identity types.
  */
 enum class ApplicationIdentityType(
-    val value: String,
-) {
+    override val value: String,
+) : PyValueEnum<String> {
     AAD_APPLICATION("aadApplication"),
     BOT("BOT"),
     TENANT_BOT("tenantBot"),

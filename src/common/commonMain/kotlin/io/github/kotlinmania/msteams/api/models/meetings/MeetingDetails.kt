@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.meetings
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -39,4 +44,52 @@ open class MeetingDetails(
      * The meeting's scheduled end time, in UTC.
      */
     val scheduledEndTime: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "joinUrl" else "join_url", joinUrl, byAlias, excludeNone)
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "msGraphResourceId" else "ms_graph_resource_id", msGraphResourceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "scheduledStartTime" else "scheduled_start_time", scheduledStartTime, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "scheduledEndTime" else "scheduled_end_time", scheduledEndTime, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingDetails {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "type")
+            if (!has1) throw PyValidationException("Missing required field: type")
+            val field1 = pyRequireString(raw1, "type")
+            val (has2, raw2) = pyLookupField(data, "join_url", "joinUrl")
+            if (!has2) throw PyValidationException("Missing required field: join_url")
+            val field2 = pyRequireString(raw2, "join_url")
+            val (has3, raw3) = pyLookupField(data, "title")
+            if (!has3) throw PyValidationException("Missing required field: title")
+            val field3 = pyRequireString(raw3, "title")
+            val (has4, raw4) = pyLookupField(data, "ms_graph_resource_id", "msGraphResourceId")
+            if (!has4) throw PyValidationException("Missing required field: ms_graph_resource_id")
+            val field4 = pyRequireString(raw4, "ms_graph_resource_id")
+            val (has5, raw5) = pyLookupField(data, "scheduled_start_time", "scheduledStartTime")
+            val field5 = if (has5) pyOptionalString(raw5, "scheduled_start_time") else null
+            val (has6, raw6) = pyLookupField(data, "scheduled_end_time", "scheduledEndTime")
+            val field6 = if (has6) pyOptionalString(raw6, "scheduled_end_time") else null
+            return MeetingDetails(
+                id = field0,
+                type = field1,
+                joinUrl = field2,
+                title = field3,
+                msGraphResourceId = field4,
+                scheduledStartTime = field5,
+                scheduledEndTime = field6,
+            )
+        }
+    }
+}

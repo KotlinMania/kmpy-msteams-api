@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.signin
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.token.TokenPostResource
 import io.github.kotlinmania.msteams.api.models.tokenexchange.TokenExchangeResource
@@ -25,4 +29,31 @@ open class SignInUrlResponse(
      * The token post resource.
      */
     val tokenPostResource: TokenPostResource? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "signInLink" else "sign_in_link", signInLink, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tokenExchangeResource" else "token_exchange_resource", tokenExchangeResource, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tokenPostResource" else "token_post_resource", tokenPostResource, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SignInUrlResponse {
+            val (has0, raw0) = pyLookupField(data, "sign_in_link", "signInLink")
+            val field0 = if (has0) pyOptionalString(raw0, "sign_in_link") else null
+            val (has1, raw1) = pyLookupField(data, "token_exchange_resource", "tokenExchangeResource")
+            val field1 = if (has1) pyOptionalModel(raw1, "token_exchange_resource", "TokenExchangeResource", TokenExchangeResource::modelValidate) else null
+            val (has2, raw2) = pyLookupField(data, "token_post_resource", "tokenPostResource")
+            val field2 = if (has2) pyOptionalModel(raw2, "token_post_resource", "TokenPostResource", TokenPostResource::modelValidate) else null
+            return SignInUrlResponse(
+                signInLink = field0,
+                tokenExchangeResource = field1,
+                tokenPostResource = field2,
+            )
+        }
+    }
+}

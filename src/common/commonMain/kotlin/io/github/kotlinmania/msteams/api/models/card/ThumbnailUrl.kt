@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.card
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -19,4 +23,29 @@ open class ThumbnailUrl(
      * HTML alt text to include on this thumbnail image
      */
     val alt: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "url", url, byAlias, excludeNone)
+        pyPutDump(result, "alt", alt, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ThumbnailUrl {
+            val (has0, raw0) = pyLookupField(data, "url")
+            if (!has0) throw PyValidationException("Missing required field: url")
+            val field0 = pyRequireString(raw0, "url")
+            val (has1, raw1) = pyLookupField(data, "alt")
+            if (!has1) throw PyValidationException("Missing required field: alt")
+            val field1 = pyRequireString(raw1, "alt")
+            return ThumbnailUrl(
+                url = field0,
+                alt = field1,
+            )
+        }
+    }
+}

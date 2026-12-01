@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.meetings
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.ConversationAccount
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.TeamsChannelAccount
@@ -29,4 +33,35 @@ open class MeetingInfo(
      * The organizer's user information.
      */
     val organizer: TeamsChannelAccount? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "details", details, byAlias, excludeNone)
+        pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
+        pyPutDump(result, "organizer", organizer, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingInfo {
+            val (has0, raw0) = pyLookupField(data, "id")
+            val field0 = if (has0) pyOptionalString(raw0, "id") else null
+            val (has1, raw1) = pyLookupField(data, "details")
+            val field1 = if (has1) pyOptionalModel(raw1, "details", "MeetingDetails", MeetingDetails::modelValidate) else null
+            val (has2, raw2) = pyLookupField(data, "conversation")
+            val field2 = if (has2) pyOptionalModel(raw2, "conversation", "ConversationAccount", ConversationAccount::modelValidate) else null
+            val (has3, raw3) = pyLookupField(data, "organizer")
+            val field3 = if (has3) pyOptionalModel(raw3, "organizer", "TeamsChannelAccount", TeamsChannelAccount::modelValidate) else null
+            return MeetingInfo(
+                id = field0,
+                details = field1,
+                conversation = field2,
+                organizer = field3,
+            )
+        }
+    }
+}

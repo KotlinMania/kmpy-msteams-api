@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +29,32 @@ open class MessageReaction(
      * The user with which the reaction is associated.
      */
     val user: MessageUser? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "createdDateTime" else "created_date_time", createdDateTime, byAlias, excludeNone)
+        pyPutDump(result, "user", user, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessageReaction {
+            val (has0, raw0) = pyLookupField(data, "type")
+            if (!has0) throw PyValidationException("Missing required field: type")
+            val field0 = pyRequireString(raw0, "type")
+            val (has1, raw1) = pyLookupField(data, "created_date_time", "createdDateTime")
+            val field1 = if (has1) pyOptionalString(raw1, "created_date_time") else null
+            val (has2, raw2) = pyLookupField(data, "user")
+            val field2 = if (has2) pyOptionalModel(raw2, "user", "MessageUser", MessageUser::modelValidate) else null
+            return MessageReaction(
+                type = field0,
+                createdDateTime = field1,
+                user = field2,
+            )
+        }
+    }
+}

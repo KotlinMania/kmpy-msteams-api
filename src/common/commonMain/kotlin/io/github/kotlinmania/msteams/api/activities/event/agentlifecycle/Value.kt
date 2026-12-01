@@ -5,6 +5,14 @@ package io.github.kotlinmania.msteams.api.activities.event.agentlifecycle
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,7 +31,34 @@ open class AgentLifecycleManager(
      * The manager's display name.
      */
     val displayName: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
+        pyPutDump(result, "email", email, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "displayName" else "display_name", displayName, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgentLifecycleManager {
+            val (has0, raw0) = pyLookupField(data, "user_id", "userId")
+            val field0 = if (has0) pyOptionalString(raw0, "user_id") else null
+            val (has1, raw1) = pyLookupField(data, "email")
+            val field1 = if (has1) pyOptionalString(raw1, "email") else null
+            val (has2, raw2) = pyLookupField(data, "display_name", "displayName")
+            val field2 = if (has2) pyOptionalString(raw2, "display_name") else null
+            return AgentLifecycleManager(
+                userId = field0,
+                email = field1,
+                displayName = field2,
+            )
+        }
+    }
+}
 
 /**
  * Manager reference carried by the ``AgenticUserManagerUpdated`` event.
@@ -33,7 +68,26 @@ open class AgentLifecycleManagerRef(
      * The Entra object ID of the manager.
      */
     val managerId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "managerId" else "manager_id", managerId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgentLifecycleManagerRef {
+            val (has0, raw0) = pyLookupField(data, "manager_id", "managerId")
+            val field0 = if (has0) pyOptionalString(raw0, "manager_id") else null
+            return AgentLifecycleManagerRef(
+                managerId = field0,
+            )
+        }
+    }
+}
 
 /**
  * A single property change carried by the ``AgenticUserIdentityUpdated`` service event.
@@ -47,7 +101,31 @@ open class AgentLifecycleUpdatedProperty(
      * The new value of the property.
      */
     val propertyValue: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "propertyName" else "property_name", propertyName, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "propertyValue" else "property_value", propertyValue, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgentLifecycleUpdatedProperty {
+            val (has0, raw0) = pyLookupField(data, "property_name", "propertyName")
+            if (!has0) throw PyValidationException("Missing required field: property_name")
+            val field0 = pyRequireString(raw0, "property_name")
+            val (has1, raw1) = pyLookupField(data, "property_value", "propertyValue")
+            val field1 = if (has1) pyOptionalString(raw1, "property_value") else null
+            return AgentLifecycleUpdatedProperty(
+                propertyName = field0,
+                propertyValue = field1,
+            )
+        }
+    }
+}
 
 /**
  * Fields shared by every agentLifecycle event payload.
@@ -73,7 +151,42 @@ open class AgentLifecycleValueBase(
      * Monotonic version of the agentic user state, when provided by the service.
      */
     open val version: Int? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgentLifecycleValueBase {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            return AgentLifecycleValueBase(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserIdentityCreated`` event.
@@ -93,7 +206,54 @@ open class AgenticUserIdentityCreatedValue(
      * When the agentic user identity expires.
      */
     val expirationDateTime: String? = null,
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        pyPutDump(result, "manager", manager, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "expirationDateTime" else "expiration_date_time", expirationDateTime, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserIdentityCreatedValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserIdentityCreated"
+            val (has6, raw6) = pyLookupField(data, "manager")
+            val field6 = if (has6) pyOptionalModel(raw6, "manager", "AgentLifecycleManager", AgentLifecycleManager::modelValidate) else null
+            val (has7, raw7) = pyLookupField(data, "expiration_date_time", "expirationDateTime")
+            val field7 = if (has7) pyOptionalString(raw7, "expiration_date_time") else null
+            return AgenticUserIdentityCreatedValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+                manager = field6,
+                expirationDateTime = field7,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserIdentityUpdated`` event.
@@ -109,7 +269,51 @@ open class AgenticUserIdentityUpdatedValue(
      * The property that changed.
      */
     val updatedProperty: AgentLifecycleUpdatedProperty,
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "updatedProperty" else "updated_property", updatedProperty, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserIdentityUpdatedValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserIdentityUpdated"
+            val (has6, raw6) = pyLookupField(data, "updated_property", "updatedProperty")
+            if (!has6) throw PyValidationException("Missing required field: updated_property")
+            val field6 = pyRequireModel(raw6, "updated_property", "AgentLifecycleUpdatedProperty", AgentLifecycleUpdatedProperty::modelValidate)
+            return AgenticUserIdentityUpdatedValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+                updatedProperty = field6,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserManagerUpdated`` event.
@@ -125,7 +329,50 @@ open class AgenticUserManagerUpdatedValue(
      * The new manager reference. Absent when the manager was removed.
      */
     val manager: AgentLifecycleManagerRef? = null,
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        pyPutDump(result, "manager", manager, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserManagerUpdatedValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserManagerUpdated"
+            val (has6, raw6) = pyLookupField(data, "manager")
+            val field6 = if (has6) pyOptionalModel(raw6, "manager", "AgentLifecycleManagerRef", AgentLifecycleManagerRef::modelValidate) else null
+            return AgenticUserManagerUpdatedValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+                manager = field6,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserEnabled`` event.
@@ -137,7 +384,46 @@ open class AgenticUserEnabledValue(
     agentIdentityBlueprintId: String? = null,
     version: Int? = null,
     val eventType: String = "agenticUserEnabled",
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserEnabledValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserEnabled"
+            return AgenticUserEnabledValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserDisabled`` event.
@@ -149,7 +435,46 @@ open class AgenticUserDisabledValue(
     agentIdentityBlueprintId: String? = null,
     version: Int? = null,
     val eventType: String = "agenticUserDisabled",
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserDisabledValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserDisabled"
+            return AgenticUserDisabledValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserDeleted`` event.
@@ -165,7 +490,50 @@ open class AgenticUserDeletedValue(
      * The reason the agentic user was deleted (e.g. ``UserSoftDelete``, ``UserHardDelete``).
      */
     val deletionReason: String? = null,
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "deletionReason" else "deletion_reason", deletionReason, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserDeletedValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserDeleted"
+            val (has6, raw6) = pyLookupField(data, "deletion_reason", "deletionReason")
+            val field6 = if (has6) pyOptionalString(raw6, "deletion_reason") else null
+            return AgenticUserDeletedValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+                deletionReason = field6,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserUndeleted`` event.
@@ -177,7 +545,46 @@ open class AgenticUserUndeletedValue(
     agentIdentityBlueprintId: String? = null,
     version: Int? = null,
     val eventType: String = "agenticUserUndeleted",
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserUndeletedValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserUndeleted"
+            return AgenticUserUndeletedValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+            )
+        }
+    }
+}
 
 /**
  * Payload for the ``agenticUserWorkloadOnboardingUpdated`` event.
@@ -197,4 +604,51 @@ open class AgenticUserWorkloadOnboardingUpdatedValue(
      * The onboarding state for the workload (e.g. ``succeeded``).
      */
     val workloadOnboardingState: String? = null,
-) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version)
+) : AgentLifecycleValueBase(tenantId = tenantId, agenticUserId = agenticUserId, agenticAppInstanceId = agenticAppInstanceId, agentIdentityBlueprintId = agentIdentityBlueprintId, version = version) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppInstanceId" else "agentic_app_instance_id", agenticAppInstanceId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agentIdentityBlueprintId" else "agent_identity_blueprint_id", agentIdentityBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, "version", version, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "eventType" else "event_type", eventType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "workloadName" else "workload_name", workloadName, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "workloadOnboardingState" else "workload_onboarding_state", workloadOnboardingState, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AgenticUserWorkloadOnboardingUpdatedValue {
+            val (has0, raw0) = pyLookupField(data, "tenant_id", "tenantId")
+            val field0 = if (has0) pyOptionalString(raw0, "tenant_id") else null
+            val (has1, raw1) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field1 = if (has1) pyOptionalString(raw1, "agentic_user_id") else null
+            val (has2, raw2) = pyLookupField(data, "agentic_app_instance_id", "agenticAppInstanceId")
+            val field2 = if (has2) pyOptionalString(raw2, "agentic_app_instance_id") else null
+            val (has3, raw3) = pyLookupField(data, "agent_identity_blueprint_id", "agentIdentityBlueprintId")
+            val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
+            val (has4, raw4) = pyLookupField(data, "version")
+            val field4 = if (has4) pyOptionalInt(raw4, "version") else null
+            val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
+            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserWorkloadOnboardingUpdated"
+            val (has6, raw6) = pyLookupField(data, "workload_name", "workloadName")
+            val field6 = if (has6) pyOptionalString(raw6, "workload_name") else null
+            val (has7, raw7) = pyLookupField(data, "workload_onboarding_state", "workloadOnboardingState")
+            val field7 = if (has7) pyOptionalString(raw7, "workload_onboarding_state") else null
+            return AgenticUserWorkloadOnboardingUpdatedValue(
+                tenantId = field0,
+                agenticUserId = field1,
+                agenticAppInstanceId = field2,
+                agentIdentityBlueprintId = field3,
+                version = field4,
+                eventType = field5,
+                workloadName = field6,
+                workloadOnboardingState = field7,
+            )
+        }
+    }
+}

@@ -5,12 +5,14 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValueEnum
+
 /**
  * Enum for user identity types.
  */
 enum class Importance(
-    val value: String,
-) {
+    override val value: String,
+) : PyValueEnum<String> {
     LOW("low"),
     NORMAL("normal"),
     HIGH("high"),

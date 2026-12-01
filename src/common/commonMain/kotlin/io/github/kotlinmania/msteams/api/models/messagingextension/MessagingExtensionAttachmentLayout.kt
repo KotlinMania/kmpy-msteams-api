@@ -5,12 +5,14 @@ package io.github.kotlinmania.msteams.api.models.messagingextension
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValueEnum
+
 /**
  * Enum for messaging extension attachment layout types.
  */
 enum class MessagingExtensionAttachmentLayout(
-    val value: String,
-) {
+    override val value: String,
+) : PyValueEnum<String> {
     LIST("list"),
     GRID("grid"),
 }

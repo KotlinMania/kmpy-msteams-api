@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.htmlwidget
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 // py experimental: ExperimentalTeamsHtmlWidget
@@ -26,4 +30,28 @@ open class CallToolRequest(
      * Handlers should ignore it, validate arguments, never throw, and not authorize from activity.from.
      */
     val arguments: Any? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, "arguments", arguments, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): CallToolRequest {
+            val (has0, raw0) = pyLookupField(data, "name")
+            if (!has0) throw PyValidationException("Missing required field: name")
+            val field0 = pyRequireString(raw0, "name")
+            val (has1, raw1) = pyLookupField(data, "arguments")
+            val field1 = if (has1) raw1 else null
+            return CallToolRequest(
+                name = field0,
+                arguments = field1,
+            )
+        }
+    }
+}

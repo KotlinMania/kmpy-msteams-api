@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.file
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 val FILE_DOWNLOAD_INFO_CONTENT_TYPE: String = "application/vnd.microsoft.teams.file.download.info"
@@ -31,4 +34,35 @@ open class FileDownloadInfo(
      * changed between reads. Read-only; populated when Teams provides it with the file.
      */
     val etag: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "downloadUrl" else "download_url", downloadUrl, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "uniqueId" else "unique_id", uniqueId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "fileType" else "file_type", fileType, byAlias, excludeNone)
+        pyPutDump(result, "etag", etag, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): FileDownloadInfo {
+            val (has0, raw0) = pyLookupField(data, "download_url", "downloadUrl")
+            val field0 = if (has0) pyOptionalString(raw0, "download_url") else null
+            val (has1, raw1) = pyLookupField(data, "unique_id", "uniqueId")
+            val field1 = if (has1) pyOptionalString(raw1, "unique_id") else null
+            val (has2, raw2) = pyLookupField(data, "file_type", "fileType")
+            val field2 = if (has2) pyOptionalString(raw2, "file_type") else null
+            val (has3, raw3) = pyLookupField(data, "etag")
+            val field3 = if (has3) pyOptionalString(raw3, "etag") else null
+            return FileDownloadInfo(
+                downloadUrl = field0,
+                uniqueId = field1,
+                fileType = field2,
+                etag = field3,
+            )
+        }
+    }
+}

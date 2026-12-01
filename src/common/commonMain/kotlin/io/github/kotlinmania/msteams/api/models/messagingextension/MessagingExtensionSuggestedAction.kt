@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.messagingextension
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.card.CardAction
 
@@ -16,4 +20,23 @@ open class MessagingExtensionSuggestedAction(
      * Actions
      */
     val actions: List<CardAction>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "actions", actions, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessagingExtensionSuggestedAction {
+            val (has0, raw0) = pyLookupField(data, "actions")
+            val field0 = if (has0) pyOptionalList(raw0, "actions")?.map { item -> pyRequireModel(item, "actions", "CardAction", CardAction::modelValidate) } else null
+            return MessagingExtensionSuggestedAction(
+                actions = field0,
+            )
+        }
+    }
+}

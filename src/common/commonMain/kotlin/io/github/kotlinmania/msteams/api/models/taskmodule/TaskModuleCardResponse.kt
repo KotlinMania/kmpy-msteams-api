@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+
 /**
  * Tab response to 'task/submit'.
  */
@@ -14,4 +18,27 @@ open class TaskModuleCardResponse(
      * JSON for Adaptive cards to appear in the tab.
      */
     val value: String? = null,
-) : TaskModuleResponseBase(type = type)
+) : TaskModuleResponseBase(type = type) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TaskModuleCardResponse {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyOptionalString(raw0, "type") else null
+            val (has1, raw1) = pyLookupField(data, "value")
+            val field1 = if (has1) pyOptionalString(raw1, "value") else null
+            return TaskModuleCardResponse(
+                type = field0,
+                value = field1,
+            )
+        }
+    }
+}

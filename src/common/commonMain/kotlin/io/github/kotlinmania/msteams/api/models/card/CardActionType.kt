@@ -5,12 +5,14 @@ package io.github.kotlinmania.msteams.api.models.card
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValueEnum
+
 /**
  * Available card action types.
  */
 enum class CardActionType(
-    val value: String,
-) {
+    override val value: String,
+) : PyValueEnum<String> {
     OPEN_URL("openUrl"),
     IM_BACK("imBack"),
     POST_BACK("postBack"),

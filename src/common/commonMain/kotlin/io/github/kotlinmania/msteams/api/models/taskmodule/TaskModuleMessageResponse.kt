@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
+
 /**
  * Task Module response with message action.
  */
@@ -17,5 +22,29 @@ open class TaskModuleMessageResponse(
      * Teams will display the value of value in a popup message box.
      */
     val value: String,
-) : TaskModuleResponseBase(type = type)
+) : TaskModuleResponseBase(type = type) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TaskModuleMessageResponse {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyRequireString(raw0, "type") else "message"
+            val (has1, raw1) = pyLookupField(data, "value")
+            if (!has1) throw PyValidationException("Missing required field: value")
+            val field1 = pyRequireString(raw1, "value")
+            return TaskModuleMessageResponse(
+                type = field0,
+                value = field1,
+            )
+        }
+    }
+}
 //

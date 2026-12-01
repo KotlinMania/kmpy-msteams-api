@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.channeldata
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -15,4 +18,23 @@ open class ChannelDataSettings(
      * Information about the selected Teams channel.
      */
     val selectedChannel: ChannelInfo? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "selectedChannel" else "selected_channel", selectedChannel, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ChannelDataSettings {
+            val (has0, raw0) = pyLookupField(data, "selected_channel", "selectedChannel")
+            val field0 = if (has0) pyOptionalModel(raw0, "selected_channel", "ChannelInfo", ChannelInfo::modelValidate) else null
+            return ChannelDataSettings(
+                selectedChannel = field0,
+            )
+        }
+    }
+}

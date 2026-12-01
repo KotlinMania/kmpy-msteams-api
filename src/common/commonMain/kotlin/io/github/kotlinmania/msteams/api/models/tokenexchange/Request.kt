@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.tokenexchange
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -19,4 +22,27 @@ open class TokenExchangeRequest(
      * The token to exchange.
      */
     val token: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "uri", uri, byAlias, excludeNone)
+        pyPutDump(result, "token", token, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TokenExchangeRequest {
+            val (has0, raw0) = pyLookupField(data, "uri")
+            val field0 = if (has0) pyOptionalString(raw0, "uri") else null
+            val (has1, raw1) = pyLookupField(data, "token")
+            val field1 = if (has1) pyOptionalString(raw1, "token") else null
+            return TokenExchangeRequest(
+                uri = field0,
+                token = field1,
+            )
+        }
+    }
+}

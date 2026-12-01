@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.adaptivecard
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 typealias AdaptiveCardInvokeActionType = String
@@ -30,4 +36,37 @@ open class AdaptiveCardInvokeAction(
      * The data of this adaptive card action invoke.
      */
     val data: Map<String, Any?>,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "verb", verb, byAlias, excludeNone)
+        pyPutDump(result, "data", data, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AdaptiveCardInvokeAction {
+            val (has0, raw0) = pyLookupField(data, "type")
+            if (!has0) throw PyValidationException("Missing required field: type")
+            val field0 = pyRequireString(raw0, "type")
+            val (has1, raw1) = pyLookupField(data, "id")
+            val field1 = if (has1) pyOptionalString(raw1, "id") else null
+            val (has2, raw2) = pyLookupField(data, "verb")
+            val field2 = if (has2) pyOptionalString(raw2, "verb") else null
+            val (has3, raw3) = pyLookupField(data, "data")
+            if (!has3) throw PyValidationException("Missing required field: data")
+            val field3 = pyRequireMap(raw3, "data")
+            return AdaptiveCardInvokeAction(
+                type = field0,
+                id = field1,
+                verb = field2,
+                data = field3,
+            )
+        }
+    }
+}

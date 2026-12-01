@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.conversation
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +28,32 @@ open class ConversationResource(
      * Service endpoint where operations concerning the conversation may be performed
      */
     val serviceUrl: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "activityId" else "activity_id", activityId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ConversationResource {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "activity_id", "activityId")
+            val field1 = if (has1) pyOptionalString(raw1, "activity_id") else null
+            val (has2, raw2) = pyLookupField(data, "service_url", "serviceUrl")
+            val field2 = if (has2) pyOptionalString(raw2, "service_url") else null
+            return ConversationResource(
+                id = field0,
+                activityId = field1,
+                serviceUrl = field2,
+            )
+        }
+    }
+}

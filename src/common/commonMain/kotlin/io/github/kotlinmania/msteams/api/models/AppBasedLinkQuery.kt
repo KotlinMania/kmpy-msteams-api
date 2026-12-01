@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+
 /**
  * An interface representing AppBasedLinkQuery.
  * Invoke request body type for app-based link query.
@@ -18,4 +22,27 @@ open class AppBasedLinkQuery(
      * State is the magic code for Oauth flow
      */
     val state: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "url", url, byAlias, excludeNone)
+        pyPutDump(result, "state", state, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AppBasedLinkQuery {
+            val (has0, raw0) = pyLookupField(data, "url")
+            val field0 = if (has0) pyOptionalString(raw0, "url") else null
+            val (has1, raw1) = pyLookupField(data, "state")
+            val field1 = if (has1) pyOptionalString(raw1, "state") else null
+            return AppBasedLinkQuery(
+                url = field0,
+                state = field1,
+            )
+        }
+    }
+}

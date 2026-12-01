@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -15,4 +18,23 @@ open class TaskModuleResponseBase(
      * Choice of action options when responding to the task/submit message.
      */
     open val type: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TaskModuleResponseBase {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyOptionalString(raw0, "type") else null
+            return TaskModuleResponseBase(
+                type = field0,
+            )
+        }
+    }
+}

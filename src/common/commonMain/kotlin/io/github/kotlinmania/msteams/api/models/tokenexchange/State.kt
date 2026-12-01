@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.tokenexchange
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.conversation.ConversationReference
 
@@ -28,4 +34,38 @@ open class TokenExchangeState(
      * The URL of the bot messaging endpoint.
      */
     val msAppId: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
+        pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "relatesTo" else "relates_to", relatesTo, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "msAppId" else "ms_app_id", msAppId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TokenExchangeState {
+            val (has0, raw0) = pyLookupField(data, "connection_name", "connectionName")
+            if (!has0) throw PyValidationException("Missing required field: connection_name")
+            val field0 = pyRequireString(raw0, "connection_name")
+            val (has1, raw1) = pyLookupField(data, "conversation")
+            if (!has1) throw PyValidationException("Missing required field: conversation")
+            val field1 = pyRequireModel(raw1, "conversation", "ConversationReference", ConversationReference::modelValidate)
+            val (has2, raw2) = pyLookupField(data, "relates_to", "relatesTo")
+            val field2 = if (has2) pyOptionalModel(raw2, "relates_to", "ConversationReference", ConversationReference::modelValidate) else null
+            val (has3, raw3) = pyLookupField(data, "ms_app_id", "msAppId")
+            if (!has3) throw PyValidationException("Missing required field: ms_app_id")
+            val field3 = pyRequireString(raw3, "ms_app_id")
+            return TokenExchangeState(
+                connectionName = field0,
+                conversation = field1,
+                relatesTo = field2,
+                msAppId = field3,
+            )
+        }
+    }
+}

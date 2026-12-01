@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.card
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -19,4 +24,28 @@ open class MediaUrl(
      * Optional profile hint to the client to differentiate multiple MediaUrl objects from each other
      */
     val profile: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "url", url, byAlias, excludeNone)
+        pyPutDump(result, "profile", profile, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MediaUrl {
+            val (has0, raw0) = pyLookupField(data, "url")
+            if (!has0) throw PyValidationException("Missing required field: url")
+            val field0 = pyRequireString(raw0, "url")
+            val (has1, raw1) = pyLookupField(data, "profile")
+            val field1 = if (has1) pyOptionalString(raw1, "profile") else null
+            return MediaUrl(
+                url = field0,
+                profile = field1,
+            )
+        }
+    }
+}

@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.file
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -31,4 +34,39 @@ open class FileUploadInfo(
      * Type of the file.
      */
     val fileType: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "uploadUrl" else "upload_url", uploadUrl, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "contentUrl" else "content_url", contentUrl, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "uniqueId" else "unique_id", uniqueId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "fileType" else "file_type", fileType, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): FileUploadInfo {
+            val (has0, raw0) = pyLookupField(data, "name")
+            val field0 = if (has0) pyOptionalString(raw0, "name") else null
+            val (has1, raw1) = pyLookupField(data, "upload_url", "uploadUrl")
+            val field1 = if (has1) pyOptionalString(raw1, "upload_url") else null
+            val (has2, raw2) = pyLookupField(data, "content_url", "contentUrl")
+            val field2 = if (has2) pyOptionalString(raw2, "content_url") else null
+            val (has3, raw3) = pyLookupField(data, "unique_id", "uniqueId")
+            val field3 = if (has3) pyOptionalString(raw3, "unique_id") else null
+            val (has4, raw4) = pyLookupField(data, "file_type", "fileType")
+            val field4 = if (has4) pyOptionalString(raw4, "file_type") else null
+            return FileUploadInfo(
+                name = field0,
+                uploadUrl = field1,
+                contentUrl = field2,
+                uniqueId = field3,
+                fileType = field4,
+            )
+        }
+    }
+}

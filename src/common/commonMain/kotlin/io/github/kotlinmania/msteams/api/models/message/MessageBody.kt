@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 typealias MessageBodyContentType = String
@@ -25,4 +28,31 @@ open class MessageBody(
      * The text content of the body after stripping HTML tags.
      */
     val textContent: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
+        pyPutDump(result, "content", content, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "textContent" else "text_content", textContent, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessageBody {
+            val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
+            val field0 = if (has0) pyOptionalString(raw0, "content_type") else null
+            val (has1, raw1) = pyLookupField(data, "content")
+            val field1 = if (has1) pyOptionalString(raw1, "content") else null
+            val (has2, raw2) = pyLookupField(data, "text_content", "textContent")
+            val field2 = if (has2) pyOptionalString(raw2, "text_content") else null
+            return MessageBody(
+                contentType = field0,
+                content = field1,
+                textContent = field2,
+            )
+        }
+    }
+}

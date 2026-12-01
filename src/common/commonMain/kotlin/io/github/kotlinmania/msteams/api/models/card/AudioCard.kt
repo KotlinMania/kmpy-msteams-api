@@ -5,6 +5,14 @@ package io.github.kotlinmania.msteams.api.models.card
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalBool
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+
 /**
  * Audio card
  *
@@ -24,4 +32,67 @@ open class AudioCard(
     aspect: String? = null,
     duration: String? = null,
     value: Any? = null,
-) : MediaCard(title = title, subtitle = subtitle, text = text, image = image, media = media, buttons = buttons, shareable = shareable, autoLoop = autoLoop, autoStart = autoStart, aspect = aspect, duration = duration, value = value)
+) : MediaCard(title = title, subtitle = subtitle, text = text, image = image, media = media, buttons = buttons, shareable = shareable, autoLoop = autoLoop, autoStart = autoStart, aspect = aspect, duration = duration, value = value) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, "subtitle", subtitle, byAlias, excludeNone)
+        pyPutDump(result, "text", text, byAlias, excludeNone)
+        pyPutDump(result, "image", image, byAlias, excludeNone)
+        pyPutDump(result, "media", media, byAlias, excludeNone)
+        pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
+        pyPutDump(result, "shareable", shareable, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "autoLoop" else "auto_loop", autoLoop, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "autoStart" else "auto_start", autoStart, byAlias, excludeNone)
+        pyPutDump(result, "aspect", aspect, byAlias, excludeNone)
+        pyPutDump(result, "duration", duration, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AudioCard {
+            val (has0, raw0) = pyLookupField(data, "title")
+            val field0 = if (has0) pyOptionalString(raw0, "title") else null
+            val (has1, raw1) = pyLookupField(data, "subtitle")
+            val field1 = if (has1) pyOptionalString(raw1, "subtitle") else null
+            val (has2, raw2) = pyLookupField(data, "text")
+            val field2 = if (has2) pyOptionalString(raw2, "text") else null
+            val (has3, raw3) = pyLookupField(data, "image")
+            val field3 = if (has3) pyOptionalModel(raw3, "image", "ThumbnailUrl", ThumbnailUrl::modelValidate) else null
+            val (has4, raw4) = pyLookupField(data, "media")
+            val field4 = if (has4) pyOptionalList(raw4, "media")?.map { item -> pyRequireModel(item, "media", "MediaUrl", MediaUrl::modelValidate) } else null
+            val (has5, raw5) = pyLookupField(data, "buttons")
+            val field5 = if (has5) pyOptionalList(raw5, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
+            val (has6, raw6) = pyLookupField(data, "shareable")
+            val field6 = if (has6) pyOptionalBool(raw6, "shareable") else null
+            val (has7, raw7) = pyLookupField(data, "auto_loop", "autoLoop")
+            val field7 = if (has7) pyOptionalBool(raw7, "auto_loop") else null
+            val (has8, raw8) = pyLookupField(data, "auto_start", "autoStart")
+            val field8 = if (has8) pyOptionalBool(raw8, "auto_start") else null
+            val (has9, raw9) = pyLookupField(data, "aspect")
+            val field9 = if (has9) pyOptionalString(raw9, "aspect") else null
+            val (has10, raw10) = pyLookupField(data, "duration")
+            val field10 = if (has10) pyOptionalString(raw10, "duration") else null
+            val (has11, raw11) = pyLookupField(data, "value")
+            val field11 = if (has11) raw11 else null
+            return AudioCard(
+                title = field0,
+                subtitle = field1,
+                text = field2,
+                image = field3,
+                media = field4,
+                buttons = field5,
+                shareable = field6,
+                autoLoop = field7,
+                autoStart = field8,
+                aspect = field9,
+                duration = field10,
+                value = field11,
+            )
+        }
+    }
+}

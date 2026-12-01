@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.file
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -24,4 +27,31 @@ open class FileInfoCard(
      * Populated from the storage service's upload response.
      */
     val etag: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "uniqueId" else "unique_id", uniqueId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "fileType" else "file_type", fileType, byAlias, excludeNone)
+        pyPutDump(result, "etag", etag, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): FileInfoCard {
+            val (has0, raw0) = pyLookupField(data, "unique_id", "uniqueId")
+            val field0 = if (has0) pyOptionalString(raw0, "unique_id") else null
+            val (has1, raw1) = pyLookupField(data, "file_type", "fileType")
+            val field1 = if (has1) pyOptionalString(raw1, "file_type") else null
+            val (has2, raw2) = pyLookupField(data, "etag")
+            val field2 = if (has2) pyOptionalString(raw2, "etag") else null
+            return FileInfoCard(
+                uniqueId = field0,
+                fileType = field1,
+                etag = field2,
+            )
+        }
+    }
+}

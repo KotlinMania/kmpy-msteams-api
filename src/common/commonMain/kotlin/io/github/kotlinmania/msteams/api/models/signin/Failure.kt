@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.signin
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -22,4 +25,27 @@ open class SignInFailure(
      * The error message for the sign-in failure
      */
     val message: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "code", code, byAlias, excludeNone)
+        pyPutDump(result, "message", message, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SignInFailure {
+            val (has0, raw0) = pyLookupField(data, "code")
+            val field0 = if (has0) pyOptionalString(raw0, "code") else null
+            val (has1, raw1) = pyLookupField(data, "message")
+            val field1 = if (has1) pyOptionalString(raw1, "message") else null
+            return SignInFailure(
+                code = field0,
+                message = field1,
+            )
+        }
+    }
+}

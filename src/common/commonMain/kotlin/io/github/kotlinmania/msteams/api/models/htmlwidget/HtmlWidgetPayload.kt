@@ -5,6 +5,14 @@ package io.github.kotlinmania.msteams.api.models.htmlwidget
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalMap
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 // py experimental: ExperimentalTeamsHtmlWidget
@@ -31,7 +39,38 @@ open class HtmlWidgetSecurityPolicy(
      * Allowed base URIs for the document.
      */
     val baseUriDomains: List<String>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "connectDomains" else "connect_domains", connectDomains, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "resourceDomains" else "resource_domains", resourceDomains, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "frameDomains" else "frame_domains", frameDomains, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "baseUriDomains" else "base_uri_domains", baseUriDomains, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): HtmlWidgetSecurityPolicy {
+            val (has0, raw0) = pyLookupField(data, "connect_domains", "connectDomains")
+            val field0 = if (has0) pyOptionalList(raw0, "connect_domains")?.map { item -> pyRequireString(item, "connect_domains") } else null
+            val (has1, raw1) = pyLookupField(data, "resource_domains", "resourceDomains")
+            val field1 = if (has1) pyOptionalList(raw1, "resource_domains")?.map { item -> pyRequireString(item, "resource_domains") } else null
+            val (has2, raw2) = pyLookupField(data, "frame_domains", "frameDomains")
+            val field2 = if (has2) pyOptionalList(raw2, "frame_domains")?.map { item -> pyRequireString(item, "frame_domains") } else null
+            val (has3, raw3) = pyLookupField(data, "base_uri_domains", "baseUriDomains")
+            val field3 = if (has3) pyOptionalList(raw3, "base_uri_domains")?.map { item -> pyRequireString(item, "base_uri_domains") } else null
+            return HtmlWidgetSecurityPolicy(
+                connectDomains = field0,
+                resourceDomains = field1,
+                frameDomains = field2,
+                baseUriDomains = field3,
+            )
+        }
+    }
+}
 
 // py experimental: ExperimentalTeamsHtmlWidget
 open class HtmlWidgetPermissions(
@@ -51,7 +90,38 @@ open class HtmlWidgetPermissions(
      * Request clipboard write access. Presence means permission is requested.
      */
     val clipboardWrite: Map<String, Any?>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "camera", camera, byAlias, excludeNone)
+        pyPutDump(result, "microphone", microphone, byAlias, excludeNone)
+        pyPutDump(result, "geolocation", geolocation, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "clipboardWrite" else "clipboard_write", clipboardWrite, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): HtmlWidgetPermissions {
+            val (has0, raw0) = pyLookupField(data, "camera")
+            val field0 = if (has0) pyOptionalMap(raw0, "camera") else null
+            val (has1, raw1) = pyLookupField(data, "microphone")
+            val field1 = if (has1) pyOptionalMap(raw1, "microphone") else null
+            val (has2, raw2) = pyLookupField(data, "geolocation")
+            val field2 = if (has2) pyOptionalMap(raw2, "geolocation") else null
+            val (has3, raw3) = pyLookupField(data, "clipboard_write", "clipboardWrite")
+            val field3 = if (has3) pyOptionalMap(raw3, "clipboard_write") else null
+            return HtmlWidgetPermissions(
+                camera = field0,
+                microphone = field1,
+                geolocation = field2,
+                clipboardWrite = field3,
+            )
+        }
+    }
+}
 
 // py experimental: ExperimentalTeamsHtmlWidget
 open class HtmlWidgetPayload(
@@ -105,4 +175,66 @@ open class HtmlWidgetPayload(
      * The Teams client reads it as correlationId and also returns it to the bot.
      */
     val correlationId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, "description", description, byAlias, excludeNone)
+        pyPutDump(result, "html", html, byAlias, excludeNone)
+        pyPutDump(result, "domain", domain, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "securityPolicy" else "security_policy", securityPolicy, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "toolInput" else "tool_input", toolInput, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "toolOutput" else "tool_output", toolOutput, byAlias, excludeNone)
+        pyPutDump(result, "permissions", permissions, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "mcpUrl" else "mcp_url", mcpUrl, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "correlationId" else "correlation_id", correlationId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): HtmlWidgetPayload {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyRequireString(raw0, "type") else "widget/mcp-ui"
+            val (has1, raw1) = pyLookupField(data, "name")
+            if (!has1) throw PyValidationException("Missing required field: name")
+            val field1 = pyRequireString(raw1, "name")
+            val (has2, raw2) = pyLookupField(data, "description")
+            val field2 = if (has2) pyOptionalString(raw2, "description") else null
+            val (has3, raw3) = pyLookupField(data, "html")
+            if (!has3) throw PyValidationException("Missing required field: html")
+            val field3 = pyRequireString(raw3, "html")
+            val (has4, raw4) = pyLookupField(data, "domain")
+            if (!has4) throw PyValidationException("Missing required field: domain")
+            val field4 = pyRequireString(raw4, "domain")
+            val (has5, raw5) = pyLookupField(data, "security_policy", "securityPolicy")
+            val field5 = if (has5) pyOptionalModel(raw5, "security_policy", "HtmlWidgetSecurityPolicy", HtmlWidgetSecurityPolicy::modelValidate) else null
+            val (has6, raw6) = pyLookupField(data, "tool_input", "toolInput")
+            val field6 = if (has6) raw6 else null
+            val (has7, raw7) = pyLookupField(data, "tool_output", "toolOutput")
+            val field7 = if (has7) raw7 else null
+            val (has8, raw8) = pyLookupField(data, "permissions")
+            val field8 = if (has8) pyOptionalModel(raw8, "permissions", "HtmlWidgetPermissions", HtmlWidgetPermissions::modelValidate) else null
+            val (has9, raw9) = pyLookupField(data, "mcp_url", "mcpUrl")
+            val field9 = if (has9) pyOptionalString(raw9, "mcp_url") else null
+            val (has10, raw10) = pyLookupField(data, "correlation_id", "correlationId")
+            val field10 = if (has10) pyOptionalString(raw10, "correlation_id") else null
+            return HtmlWidgetPayload(
+                type = field0,
+                name = field1,
+                description = field2,
+                html = field3,
+                domain = field4,
+                securityPolicy = field5,
+                toolInput = field6,
+                toolOutput = field7,
+                permissions = field8,
+                mcpUrl = field9,
+                correlationId = field10,
+            )
+        }
+    }
+}

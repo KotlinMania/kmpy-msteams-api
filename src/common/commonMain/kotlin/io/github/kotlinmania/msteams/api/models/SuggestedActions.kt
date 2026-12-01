@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireList
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.card.CardAction
 
 /**
@@ -20,4 +26,29 @@ open class SuggestedActions(
      * Actions that can be shown to the user.
      */
     val actions: List<CardAction>,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "to", to, byAlias, excludeNone)
+        pyPutDump(result, "actions", actions, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SuggestedActions {
+            val (has0, raw0) = pyLookupField(data, "to")
+            if (!has0) throw PyValidationException("Missing required field: to")
+            val field0 = pyRequireList(raw0, "to").map { item -> pyRequireString(item, "to") }
+            val (has1, raw1) = pyLookupField(data, "actions")
+            if (!has1) throw PyValidationException("Missing required field: actions")
+            val field1 = pyRequireList(raw1, "actions").map { item -> pyRequireModel(item, "actions", "CardAction", CardAction::modelValidate) }
+            return SuggestedActions(
+                to = field0,
+                actions = field1,
+            )
+        }
+    }
+}

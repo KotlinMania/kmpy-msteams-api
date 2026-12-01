@@ -5,6 +5,13 @@ package io.github.kotlinmania.msteams.api.models.messagingextension
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -19,7 +26,30 @@ open class MessagingExtensionQueryOptions(
      * Number of entities to fetch
      */
     val count: Int? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "skip", skip, byAlias, excludeNone)
+        pyPutDump(result, "count", count, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessagingExtensionQueryOptions {
+            val (has0, raw0) = pyLookupField(data, "skip")
+            val field0 = if (has0) pyOptionalInt(raw0, "skip") else null
+            val (has1, raw1) = pyLookupField(data, "count")
+            val field1 = if (has1) pyOptionalInt(raw1, "count") else null
+            return MessagingExtensionQueryOptions(
+                skip = field0,
+                count = field1,
+            )
+        }
+    }
+}
 
 /**
  * Messaging extension query
@@ -41,4 +71,35 @@ open class MessagingExtensionQuery(
      * State parameter passed back to the bot after authentication/configuration flow
      */
     val state: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "commandId" else "command_id", commandId, byAlias, excludeNone)
+        pyPutDump(result, "parameters", parameters, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "queryOptions" else "query_options", queryOptions, byAlias, excludeNone)
+        pyPutDump(result, "state", state, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessagingExtensionQuery {
+            val (has0, raw0) = pyLookupField(data, "command_id", "commandId")
+            val field0 = if (has0) pyOptionalString(raw0, "command_id") else null
+            val (has1, raw1) = pyLookupField(data, "parameters")
+            val field1 = if (has1) pyOptionalList(raw1, "parameters")?.map { item -> pyRequireModel(item, "parameters", "MessagingExtensionParameter", MessagingExtensionParameter::modelValidate) } else null
+            val (has2, raw2) = pyLookupField(data, "query_options", "queryOptions")
+            val field2 = if (has2) pyOptionalModel(raw2, "query_options", "MessagingExtensionQueryOptions", MessagingExtensionQueryOptions::modelValidate) else null
+            val (has3, raw3) = pyLookupField(data, "state")
+            val field3 = if (has3) pyOptionalString(raw3, "state") else null
+            return MessagingExtensionQuery(
+                commandId = field0,
+                parameters = field1,
+                queryOptions = field2,
+                state = field3,
+            )
+        }
+    }
+}

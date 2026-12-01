@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.messagingextension
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.attachment.Attachment
 
 /**
@@ -20,4 +24,43 @@ open class MessagingExtensionAttachment(
      * Preview attachment
      */
     val preview: Attachment? = null,
-) : Attachment(contentType = contentType, contentUrl = contentUrl, content = content, name = name, thumbnailUrl = thumbnailUrl)
+) : Attachment(contentType = contentType, contentUrl = contentUrl, content = content, name = name, thumbnailUrl = thumbnailUrl) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "contentUrl" else "content_url", contentUrl, byAlias, excludeNone)
+        pyPutDump(result, "content", content, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "thumbnailUrl" else "thumbnail_url", thumbnailUrl, byAlias, excludeNone)
+        pyPutDump(result, "preview", preview, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MessagingExtensionAttachment {
+            val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
+            val field0 = if (has0) pyOptionalString(raw0, "content_type") else null
+            val (has1, raw1) = pyLookupField(data, "content_url", "contentUrl")
+            val field1 = if (has1) pyOptionalString(raw1, "content_url") else null
+            val (has2, raw2) = pyLookupField(data, "content")
+            val field2 = if (has2) raw2 else null
+            val (has3, raw3) = pyLookupField(data, "name")
+            val field3 = if (has3) pyOptionalString(raw3, "name") else null
+            val (has4, raw4) = pyLookupField(data, "thumbnail_url", "thumbnailUrl")
+            val field4 = if (has4) pyOptionalString(raw4, "thumbnail_url") else null
+            val (has5, raw5) = pyLookupField(data, "preview")
+            val field5 = if (has5) pyOptionalModel(raw5, "preview", "Attachment", Attachment::modelValidate) else null
+            return MessagingExtensionAttachment(
+                contentType = field0,
+                contentUrl = field1,
+                content = field2,
+                name = field3,
+                thumbnailUrl = field4,
+                preview = field5,
+            )
+        }
+    }
+}

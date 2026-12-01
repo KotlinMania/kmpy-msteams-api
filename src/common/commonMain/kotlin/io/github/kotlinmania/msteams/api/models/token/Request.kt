@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.token
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -19,4 +24,29 @@ open class TokenRequest(
      * A collection of settings for the specific provider for this request.
      */
     val settings: Map<String, Any?>,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "provider", provider, byAlias, excludeNone)
+        pyPutDump(result, "settings", settings, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TokenRequest {
+            val (has0, raw0) = pyLookupField(data, "provider")
+            if (!has0) throw PyValidationException("Missing required field: provider")
+            val field0 = pyRequireString(raw0, "provider")
+            val (has1, raw1) = pyLookupField(data, "settings")
+            if (!has1) throw PyValidationException("Missing required field: settings")
+            val field1 = pyRequireMap(raw1, "settings")
+            return TokenRequest(
+                provider = field0,
+                settings = field1,
+            )
+        }
+    }
+}

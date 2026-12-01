@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CacheInfo
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
@@ -20,4 +23,27 @@ open class TaskModuleResponse(
      * The cache info for this response.
      */
     val cacheInfo: CacheInfo? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "task", task, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "cacheInfo" else "cache_info", cacheInfo, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TaskModuleResponse {
+            val (has0, raw0) = pyLookupField(data, "task")
+            val field0 = if (has0) raw0 else null
+            val (has1, raw1) = pyLookupField(data, "cache_info", "cacheInfo")
+            val field1 = if (has1) pyOptionalModel(raw1, "cache_info", "CacheInfo", CacheInfo::modelValidate) else null
+            return TaskModuleResponse(
+                task = field0,
+                cacheInfo = field1,
+            )
+        }
+    }
+}

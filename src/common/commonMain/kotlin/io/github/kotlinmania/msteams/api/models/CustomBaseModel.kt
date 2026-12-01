@@ -5,10 +5,15 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyModelDumpable
 import io.github.kotlinmania.kmpy.lang.pyToCamel
 
-@Suppress("UtilityClassWithPublicConstructor")
-abstract class CustomBaseModel {
+abstract class CustomBaseModel : PyModelDumpable {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> = emptyMap()
+
     companion object {
         /**
          * Handles deserialization aliasing

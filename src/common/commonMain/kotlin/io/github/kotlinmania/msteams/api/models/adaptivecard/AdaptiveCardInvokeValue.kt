@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.adaptivecard
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 typealias AdaptiveCardInvokeTrigger = String
@@ -30,4 +35,36 @@ open class AdaptiveCardInvokeValue(
      * What triggered the action
      */
     val trigger: AdaptiveCardInvokeTrigger? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "action", action, byAlias, excludeNone)
+        pyPutDump(result, "authentication", authentication, byAlias, excludeNone)
+        pyPutDump(result, "state", state, byAlias, excludeNone)
+        pyPutDump(result, "trigger", trigger, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): AdaptiveCardInvokeValue {
+            val (has0, raw0) = pyLookupField(data, "action")
+            if (!has0) throw PyValidationException("Missing required field: action")
+            val field0 = pyRequireModel(raw0, "action", "AdaptiveCardInvokeAction", AdaptiveCardInvokeAction::modelValidate)
+            val (has1, raw1) = pyLookupField(data, "authentication")
+            val field1 = if (has1) raw1?.let { it as? AdaptiveCardAuthentication ?: throw PyValidationException("Field 'authentication' expected AdaptiveCardAuthentication") } else null
+            val (has2, raw2) = pyLookupField(data, "state")
+            val field2 = if (has2) pyOptionalString(raw2, "state") else null
+            val (has3, raw3) = pyLookupField(data, "trigger")
+            val field3 = if (has3) pyOptionalString(raw3, "trigger") else null
+            return AdaptiveCardInvokeValue(
+                action = field0,
+                authentication = field1,
+                state = field2,
+                trigger = field3,
+            )
+        }
+    }
+}

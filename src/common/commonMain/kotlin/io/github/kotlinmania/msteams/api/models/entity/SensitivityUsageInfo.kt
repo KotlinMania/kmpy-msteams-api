@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.entity
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -34,4 +40,40 @@ open class SensitivityUsageInfo(
      * Applies to the message-level label and requires `at_id`.
      */
     val position: Int? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, "description", description, byAlias, excludeNone)
+        pyPutDump(result, "position", position, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SensitivityUsageInfo {
+            val (has0, raw0) = pyLookupField(data, "at_type", "@type")
+            val field0 = if (has0) pyRequireString(raw0, "at_type") else "CreativeWork"
+            val (has1, raw1) = pyLookupField(data, "at_id", "@id")
+            if (!has1) throw PyValidationException("Missing required field: at_id")
+            val field1 = pyRequireString(raw1, "at_id")
+            val (has2, raw2) = pyLookupField(data, "name")
+            val field2 = if (has2) pyOptionalString(raw2, "name") else null
+            val (has3, raw3) = pyLookupField(data, "description")
+            val field3 = if (has3) pyOptionalString(raw3, "description") else null
+            val (has4, raw4) = pyLookupField(data, "position")
+            val field4 = if (has4) pyOptionalInt(raw4, "position") else null
+            return SensitivityUsageInfo(
+                atType = field0,
+                atId = field1,
+                name = field2,
+                description = field3,
+                position = field4,
+            )
+        }
+    }
+}

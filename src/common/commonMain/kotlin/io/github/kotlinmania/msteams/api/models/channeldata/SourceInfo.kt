@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.channeldata
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -21,4 +24,23 @@ open class SourceInfo(
      * The name of the source, for example `message` or `compose`.
      */
     val name: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SourceInfo {
+            val (has0, raw0) = pyLookupField(data, "name")
+            val field0 = if (has0) pyOptionalString(raw0, "name") else null
+            return SourceInfo(
+                name = field0,
+            )
+        }
+    }
+}

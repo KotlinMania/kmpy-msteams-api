@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.channeldata
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -18,7 +22,26 @@ open class EncryptedChatInfo(
      * The encrypted id of the chat scope.
      */
     val id: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): EncryptedChatInfo {
+            val (has0, raw0) = pyLookupField(data, "id")
+            val field0 = if (has0) pyOptionalString(raw0, "id") else null
+            return EncryptedChatInfo(
+                id = field0,
+            )
+        }
+    }
+}
 
 /**
  * Identifies the chat scope that contains an inbound activity.
@@ -39,4 +62,27 @@ open class ChatInfo(
      * The encrypted form of the chat scope's id.
      */
     val encrypted: EncryptedChatInfo? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "encrypted", encrypted, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ChatInfo {
+            val (has0, raw0) = pyLookupField(data, "id")
+            val field0 = if (has0) pyOptionalString(raw0, "id") else null
+            val (has1, raw1) = pyLookupField(data, "encrypted")
+            val field1 = if (has1) pyOptionalModel(raw1, "encrypted", "EncryptedChatInfo", EncryptedChatInfo::modelValidate) else null
+            return ChatInfo(
+                id = field0,
+                encrypted = field1,
+            )
+        }
+    }
+}

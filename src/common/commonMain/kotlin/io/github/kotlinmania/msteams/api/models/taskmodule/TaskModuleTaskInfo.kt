@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.attachment.Attachment
 
@@ -34,7 +40,42 @@ open class BaseTaskModuleTaskInfo(
      * If a client doesn't support task module feature, this URL opens in browser.
      */
     open val completionBotId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, "height", height, byAlias, excludeNone)
+        pyPutDump(result, "width", width, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "fallbackUrl" else "fallback_url", fallbackUrl, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "completionBotId" else "completion_bot_id", completionBotId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): BaseTaskModuleTaskInfo {
+            val (has0, raw0) = pyLookupField(data, "title")
+            val field0 = if (has0) pyOptionalString(raw0, "title") else null
+            val (has1, raw1) = pyLookupField(data, "height")
+            val field1 = if (has1) raw1 else null
+            val (has2, raw2) = pyLookupField(data, "width")
+            val field2 = if (has2) raw2 else null
+            val (has3, raw3) = pyLookupField(data, "fallback_url", "fallbackUrl")
+            val field3 = if (has3) pyOptionalString(raw3, "fallback_url") else null
+            val (has4, raw4) = pyLookupField(data, "completion_bot_id", "completionBotId")
+            val field4 = if (has4) pyOptionalString(raw4, "completion_bot_id") else null
+            return BaseTaskModuleTaskInfo(
+                title = field0,
+                height = field1,
+                width = field2,
+                fallbackUrl = field3,
+                completionBotId = field4,
+            )
+        }
+    }
+}
 
 /**
  * Task module info for card type.
@@ -49,7 +90,47 @@ open class CardTaskModuleTaskInfo(
      * The JSON for the Adaptive card to appear in the task module.
      */
     val card: Attachment,
-) : BaseTaskModuleTaskInfo(title = title, height = height, width = width, fallbackUrl = fallbackUrl, completionBotId = completionBotId)
+) : BaseTaskModuleTaskInfo(title = title, height = height, width = width, fallbackUrl = fallbackUrl, completionBotId = completionBotId) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, "height", height, byAlias, excludeNone)
+        pyPutDump(result, "width", width, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "fallbackUrl" else "fallback_url", fallbackUrl, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "completionBotId" else "completion_bot_id", completionBotId, byAlias, excludeNone)
+        pyPutDump(result, "card", card, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): CardTaskModuleTaskInfo {
+            val (has0, raw0) = pyLookupField(data, "title")
+            val field0 = if (has0) pyOptionalString(raw0, "title") else null
+            val (has1, raw1) = pyLookupField(data, "height")
+            val field1 = if (has1) raw1 else null
+            val (has2, raw2) = pyLookupField(data, "width")
+            val field2 = if (has2) raw2 else null
+            val (has3, raw3) = pyLookupField(data, "fallback_url", "fallbackUrl")
+            val field3 = if (has3) pyOptionalString(raw3, "fallback_url") else null
+            val (has4, raw4) = pyLookupField(data, "completion_bot_id", "completionBotId")
+            val field4 = if (has4) pyOptionalString(raw4, "completion_bot_id") else null
+            val (has5, raw5) = pyLookupField(data, "card")
+            if (!has5) throw PyValidationException("Missing required field: card")
+            val field5 = pyRequireModel(raw5, "card", "Attachment", Attachment::modelValidate)
+            return CardTaskModuleTaskInfo(
+                title = field0,
+                height = field1,
+                width = field2,
+                fallbackUrl = field3,
+                completionBotId = field4,
+                card = field5,
+            )
+        }
+    }
+}
 
 /**
  * Task module info for URL type.
@@ -64,6 +145,46 @@ open class UrlTaskModuleTaskInfo(
      * The URL of what is loaded as an iframe inside the task module.
      */
     val url: String,
-) : BaseTaskModuleTaskInfo(title = title, height = height, width = width, fallbackUrl = fallbackUrl, completionBotId = completionBotId)
+) : BaseTaskModuleTaskInfo(title = title, height = height, width = width, fallbackUrl = fallbackUrl, completionBotId = completionBotId) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, "height", height, byAlias, excludeNone)
+        pyPutDump(result, "width", width, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "fallbackUrl" else "fallback_url", fallbackUrl, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "completionBotId" else "completion_bot_id", completionBotId, byAlias, excludeNone)
+        pyPutDump(result, "url", url, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): UrlTaskModuleTaskInfo {
+            val (has0, raw0) = pyLookupField(data, "title")
+            val field0 = if (has0) pyOptionalString(raw0, "title") else null
+            val (has1, raw1) = pyLookupField(data, "height")
+            val field1 = if (has1) raw1 else null
+            val (has2, raw2) = pyLookupField(data, "width")
+            val field2 = if (has2) raw2 else null
+            val (has3, raw3) = pyLookupField(data, "fallback_url", "fallbackUrl")
+            val field3 = if (has3) pyOptionalString(raw3, "fallback_url") else null
+            val (has4, raw4) = pyLookupField(data, "completion_bot_id", "completionBotId")
+            val field4 = if (has4) pyOptionalString(raw4, "completion_bot_id") else null
+            val (has5, raw5) = pyLookupField(data, "url")
+            if (!has5) throw PyValidationException("Missing required field: url")
+            val field5 = pyRequireString(raw5, "url")
+            return UrlTaskModuleTaskInfo(
+                title = field0,
+                height = field1,
+                width = field2,
+                fallbackUrl = field3,
+                completionBotId = field4,
+                url = field5,
+            )
+        }
+    }
+}
 
 typealias TaskModuleTaskInfo = Any

@@ -5,6 +5,14 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalBool
+import io.github.kotlinmania.kmpy.lang.pyOptionalMap
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
+
 typealias AccountType = String
 
 typealias AccountRole = String
@@ -78,6 +86,78 @@ open class Account(
             }
             return AgenticIdentity(agenticAppBlueprintId = agenticAppBlueprintId, agenticAppId = agenticAppId, agenticUserId = agenticUserId, tenantId = tenantId)
         }
+
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "aadObjectId" else "aad_object_id", aadObjectId, byAlias, excludeNone)
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "properties", properties, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "isTargeted" else "is_targeted", isTargeted, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, "email", email, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "userRole" else "user_role", userRole, byAlias, excludeNone)
+        pyPutDump(result, "role", role, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppId" else "agentic_app_id", agenticAppId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "agenticAppBlueprintId" else "agentic_app_blueprint_id", agenticAppBlueprintId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "callbackUri" else "callback_uri", callbackUri, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): Account {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "aad_object_id", "aadObjectId")
+            val field1 = if (has1) pyOptionalString(raw1, "aad_object_id") else null
+            val (has2, raw2) = pyLookupField(data, "type")
+            val field2 = if (has2) pyOptionalString(raw2, "type") else null
+            val (has3, raw3) = pyLookupField(data, "properties")
+            val field3 = if (has3) pyOptionalMap(raw3, "properties") else null
+            val (has4, raw4) = pyLookupField(data, "is_targeted", "isTargeted")
+            val field4 = if (has4) pyOptionalBool(raw4, "is_targeted") else null
+            val (has5, raw5) = pyLookupField(data, "name")
+            val field5 = if (has5) pyOptionalString(raw5, "name") else null
+            val (has6, raw6) = pyLookupField(data, "email")
+            val field6 = if (has6) pyOptionalString(raw6, "email") else null
+            val (has7, raw7) = pyLookupField(data, "user_role", "userRole")
+            val field7 = if (has7) pyOptionalString(raw7, "user_role") else null
+            val (has8, raw8) = pyLookupField(data, "role")
+            val field8 = if (has8) pyOptionalString(raw8, "role") else null
+            val (has9, raw9) = pyLookupField(data, "agentic_user_id", "agenticUserId")
+            val field9 = if (has9) pyOptionalString(raw9, "agentic_user_id") else null
+            val (has10, raw10) = pyLookupField(data, "agentic_app_id", "agenticAppId")
+            val field10 = if (has10) pyOptionalString(raw10, "agentic_app_id") else null
+            val (has11, raw11) = pyLookupField(data, "agentic_app_blueprint_id", "agenticAppBlueprintId")
+            val field11 = if (has11) pyOptionalString(raw11, "agentic_app_blueprint_id") else null
+            val (has12, raw12) = pyLookupField(data, "callback_uri", "callbackUri")
+            val field12 = if (has12) pyOptionalString(raw12, "callback_uri") else null
+            val (has13, raw13) = pyLookupField(data, "tenant_id", "tenantId")
+            val field13 = if (has13) pyOptionalString(raw13, "tenant_id") else null
+            return Account(
+                id = field0,
+                aadObjectId = field1,
+                type = field2,
+                properties = field3,
+                isTargeted = field4,
+                name = field5,
+                email = field6,
+                userRole = field7,
+                role = field8,
+                agenticUserId = field9,
+                agenticAppId = field10,
+                agenticAppBlueprintId = field11,
+                callbackUri = field12,
+                tenantId = field13,
+            )
+        }
+    }
 }
 
 /**
@@ -126,7 +206,63 @@ open class TeamsChannelAccount(
      * Custom properties associated with the account.
      */
     val properties: Map<String, Any?>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "aadObjectId" else "aad_object_id", aadObjectId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "userRole" else "user_role", userRole, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "givenName" else "given_name", givenName, byAlias, excludeNone)
+        pyPutDump(result, "surname", surname, byAlias, excludeNone)
+        pyPutDump(result, "email", email, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "userPrincipalName" else "user_principal_name", userPrincipalName, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, "properties", properties, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TeamsChannelAccount {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "name")
+            val field1 = if (has1) pyOptionalString(raw1, "name") else null
+            val (has2, raw2) = pyLookupField(data, "aad_object_id", "aadObjectId")
+            val field2 = if (has2) pyOptionalString(raw2, "aad_object_id") else null
+            val (has3, raw3) = pyLookupField(data, "user_role", "userRole")
+            val field3 = if (has3) pyOptionalString(raw3, "user_role") else null
+            val (has4, raw4) = pyLookupField(data, "given_name", "givenName")
+            val field4 = if (has4) pyOptionalString(raw4, "given_name") else null
+            val (has5, raw5) = pyLookupField(data, "surname")
+            val field5 = if (has5) pyOptionalString(raw5, "surname") else null
+            val (has6, raw6) = pyLookupField(data, "email")
+            val field6 = if (has6) pyOptionalString(raw6, "email") else null
+            val (has7, raw7) = pyLookupField(data, "user_principal_name", "userPrincipalName")
+            val field7 = if (has7) pyOptionalString(raw7, "user_principal_name") else null
+            val (has8, raw8) = pyLookupField(data, "tenant_id", "tenantId")
+            val field8 = if (has8) pyOptionalString(raw8, "tenant_id") else null
+            val (has9, raw9) = pyLookupField(data, "properties")
+            val field9 = if (has9) pyOptionalMap(raw9, "properties") else null
+            return TeamsChannelAccount(
+                id = field0,
+                name = field1,
+                aadObjectId = field2,
+                userRole = field3,
+                givenName = field4,
+                surname = field5,
+                email = field6,
+                userPrincipalName = field7,
+                tenantId = field8,
+                properties = field9,
+            )
+        }
+    }
+}
 
 /**
  * Represents a Teams conversation account.
@@ -152,4 +288,40 @@ open class ConversationAccount(
      * Whether this is a group conversation.
      */
     val isGroup: Boolean? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "conversationType" else "conversation_type", conversationType, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "isGroup" else "is_group", isGroup, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ConversationAccount {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "tenant_id", "tenantId")
+            val field1 = if (has1) pyOptionalString(raw1, "tenant_id") else null
+            val (has2, raw2) = pyLookupField(data, "conversation_type", "conversationType")
+            val field2 = if (has2) pyOptionalString(raw2, "conversation_type") else null
+            val (has3, raw3) = pyLookupField(data, "name")
+            val field3 = if (has3) pyOptionalString(raw3, "name") else null
+            val (has4, raw4) = pyLookupField(data, "is_group", "isGroup")
+            val field4 = if (has4) pyOptionalBool(raw4, "is_group") else null
+            return ConversationAccount(
+                id = field0,
+                tenantId = field1,
+                conversationType = field2,
+                name = field3,
+                isGroup = field4,
+            )
+        }
+    }
+}

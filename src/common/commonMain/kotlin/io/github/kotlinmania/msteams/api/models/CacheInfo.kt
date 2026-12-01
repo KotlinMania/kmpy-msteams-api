@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+
 /**
  * A cache info object which notifies Teams how long an object should be cached for.
  */
@@ -17,4 +22,27 @@ open class CacheInfo(
      * The time in seconds for which the cached object should remain in the cache.
      */
     val cacheDuration: Int? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "cacheType" else "cache_type", cacheType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "cacheDuration" else "cache_duration", cacheDuration, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): CacheInfo {
+            val (has0, raw0) = pyLookupField(data, "cache_type", "cacheType")
+            val field0 = if (has0) pyOptionalString(raw0, "cache_type") else null
+            val (has1, raw1) = pyLookupField(data, "cache_duration", "cacheDuration")
+            val field1 = if (has1) pyOptionalInt(raw1, "cache_duration") else null
+            return CacheInfo(
+                cacheType = field0,
+                cacheDuration = field1,
+            )
+        }
+    }
+}

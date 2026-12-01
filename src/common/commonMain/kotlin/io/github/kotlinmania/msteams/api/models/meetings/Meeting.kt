@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.meetings
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalBool
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -20,4 +24,27 @@ open class Meeting(
      * Indicates if the participant is in the meeting.
      */
     val inMeeting: Boolean? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "role", role, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "inMeeting" else "in_meeting", inMeeting, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): Meeting {
+            val (has0, raw0) = pyLookupField(data, "role")
+            val field0 = if (has0) pyOptionalString(raw0, "role") else null
+            val (has1, raw1) = pyLookupField(data, "in_meeting", "inMeeting")
+            val field1 = if (has1) pyOptionalBool(raw1, "in_meeting") else null
+            return Meeting(
+                role = field0,
+                inMeeting = field1,
+            )
+        }
+    }
+}

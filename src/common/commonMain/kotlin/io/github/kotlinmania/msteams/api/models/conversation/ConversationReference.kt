@@ -5,6 +5,13 @@ package io.github.kotlinmania.msteams.api.models.conversation
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.Account
 import io.github.kotlinmania.msteams.api.models.ChannelID
 import io.github.kotlinmania.msteams.api.models.ConversationAccount
@@ -44,4 +51,51 @@ open class ConversationReference(
      * Service endpoint where operations concerning the referenced conversation may be performed
      */
     val serviceUrl: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "activityId" else "activity_id", activityId, byAlias, excludeNone)
+        pyPutDump(result, "user", user, byAlias, excludeNone)
+        pyPutDump(result, "locale", locale, byAlias, excludeNone)
+        pyPutDump(result, "bot", bot, byAlias, excludeNone)
+        pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "channelId" else "channel_id", channelId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ConversationReference {
+            val (has0, raw0) = pyLookupField(data, "activity_id", "activityId")
+            val field0 = if (has0) pyOptionalString(raw0, "activity_id") else null
+            val (has1, raw1) = pyLookupField(data, "user")
+            val field1 = if (has1) pyOptionalModel(raw1, "user", "Account", Account::modelValidate) else null
+            val (has2, raw2) = pyLookupField(data, "locale")
+            val field2 = if (has2) pyOptionalString(raw2, "locale") else null
+            val (has3, raw3) = pyLookupField(data, "bot")
+            if (!has3) throw PyValidationException("Missing required field: bot")
+            val field3 = pyRequireModel(raw3, "bot", "Account", Account::modelValidate)
+            val (has4, raw4) = pyLookupField(data, "conversation")
+            if (!has4) throw PyValidationException("Missing required field: conversation")
+            val field4 = pyRequireModel(raw4, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
+            val (has5, raw5) = pyLookupField(data, "channel_id", "channelId")
+            if (!has5) throw PyValidationException("Missing required field: channel_id")
+            val field5 = pyRequireString(raw5, "channel_id")
+            val (has6, raw6) = pyLookupField(data, "service_url", "serviceUrl")
+            if (!has6) throw PyValidationException("Missing required field: service_url")
+            val field6 = pyRequireString(raw6, "service_url")
+            return ConversationReference(
+                activityId = field0,
+                user = field1,
+                locale = field2,
+                bot = field3,
+                conversation = field4,
+                channelId = field5,
+                serviceUrl = field6,
+            )
+        }
+    }
+}

@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.card
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -35,4 +41,43 @@ open class BasicCard(
      * This action will be activated when user taps on the card itself
      */
     open val tap: CardAction? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, "subtitle", subtitle, byAlias, excludeNone)
+        pyPutDump(result, "text", text, byAlias, excludeNone)
+        pyPutDump(result, "images", images, byAlias, excludeNone)
+        pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
+        pyPutDump(result, "tap", tap, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): BasicCard {
+            val (has0, raw0) = pyLookupField(data, "title")
+            val field0 = if (has0) pyOptionalString(raw0, "title") else null
+            val (has1, raw1) = pyLookupField(data, "subtitle")
+            val field1 = if (has1) pyOptionalString(raw1, "subtitle") else null
+            val (has2, raw2) = pyLookupField(data, "text")
+            val field2 = if (has2) pyOptionalString(raw2, "text") else null
+            val (has3, raw3) = pyLookupField(data, "images")
+            val field3 = if (has3) pyOptionalList(raw3, "images")?.map { item -> pyRequireModel(item, "images", "CardImage", CardImage::modelValidate) } else null
+            val (has4, raw4) = pyLookupField(data, "buttons")
+            val field4 = if (has4) pyOptionalList(raw4, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
+            val (has5, raw5) = pyLookupField(data, "tap")
+            val field5 = if (has5) pyOptionalModel(raw5, "tap", "CardAction", CardAction::modelValidate) else null
+            return BasicCard(
+                title = field0,
+                subtitle = field1,
+                text = field2,
+                images = field3,
+                buttons = field4,
+                tap = field5,
+            )
+        }
+    }
+}

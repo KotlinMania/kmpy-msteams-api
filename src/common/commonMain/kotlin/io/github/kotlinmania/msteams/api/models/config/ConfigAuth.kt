@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.config
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.SuggestedActions
 
@@ -20,4 +24,27 @@ open class ConfigAuth(
      * Type of the Bot Config Auth
      */
     val type: String = "auth",
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "suggestedActions" else "suggested_actions", suggestedActions, byAlias, excludeNone)
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ConfigAuth {
+            val (has0, raw0) = pyLookupField(data, "suggested_actions", "suggestedActions")
+            val field0 = if (has0) pyOptionalModel(raw0, "suggested_actions", "SuggestedActions", SuggestedActions::modelValidate) else null
+            val (has1, raw1) = pyLookupField(data, "type")
+            val field1 = if (has1) pyRequireString(raw1, "type") else "auth"
+            return ConfigAuth(
+                suggestedActions = field0,
+                type = field1,
+            )
+        }
+    }
+}

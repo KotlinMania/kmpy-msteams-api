@@ -5,6 +5,13 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
+
 /**
  * Details related to a team.
  */
@@ -37,4 +44,48 @@ open class TeamDetails(
      * Azure Active Directory (AAD) tenant ID for the team.
      */
     val tenantId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "aadGroupId" else "aad_group_id", aadGroupId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "channelCount" else "channel_count", channelCount, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "memberCount" else "member_count", memberCount, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TeamDetails {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "name")
+            val field1 = if (has1) pyOptionalString(raw1, "name") else null
+            val (has2, raw2) = pyLookupField(data, "type")
+            val field2 = if (has2) pyOptionalString(raw2, "type") else null
+            val (has3, raw3) = pyLookupField(data, "aad_group_id", "aadGroupId")
+            val field3 = if (has3) pyOptionalString(raw3, "aad_group_id") else null
+            val (has4, raw4) = pyLookupField(data, "channel_count", "channelCount")
+            val field4 = if (has4) pyOptionalInt(raw4, "channel_count") else null
+            val (has5, raw5) = pyLookupField(data, "member_count", "memberCount")
+            val field5 = if (has5) pyOptionalInt(raw5, "member_count") else null
+            val (has6, raw6) = pyLookupField(data, "tenant_id", "tenantId")
+            val field6 = if (has6) pyOptionalString(raw6, "tenant_id") else null
+            return TeamDetails(
+                id = field0,
+                name = field1,
+                type = field2,
+                aadGroupId = field3,
+                channelCount = field4,
+                memberCount = field5,
+                tenantId = field6,
+            )
+        }
+    }
+}

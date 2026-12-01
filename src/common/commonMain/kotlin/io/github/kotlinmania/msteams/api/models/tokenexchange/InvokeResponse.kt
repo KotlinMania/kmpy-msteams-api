@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.tokenexchange
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +27,34 @@ open class TokenExchangeInvokeResponse(
      * The details of why the token exchange failed
      */
     val failureDetail: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "failureDetail" else "failure_detail", failureDetail, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TokenExchangeInvokeResponse {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
+            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            val field1 = pyRequireString(raw1, "connection_name")
+            val (has2, raw2) = pyLookupField(data, "failure_detail", "failureDetail")
+            if (!has2) throw PyValidationException("Missing required field: failure_detail")
+            val field2 = pyRequireString(raw2, "failure_detail")
+            return TokenExchangeInvokeResponse(
+                id = field0,
+                connectionName = field1,
+                failureDetail = field2,
+            )
+        }
+    }
+}

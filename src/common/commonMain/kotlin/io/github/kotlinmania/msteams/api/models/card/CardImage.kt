@@ -5,6 +5,12 @@ package io.github.kotlinmania.msteams.api.models.card
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +29,32 @@ open class CardImage(
      * Action assigned to specific Attachment
      */
     val tap: CardAction? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "url", url, byAlias, excludeNone)
+        pyPutDump(result, "alt", alt, byAlias, excludeNone)
+        pyPutDump(result, "tap", tap, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): CardImage {
+            val (has0, raw0) = pyLookupField(data, "url")
+            if (!has0) throw PyValidationException("Missing required field: url")
+            val field0 = pyRequireString(raw0, "url")
+            val (has1, raw1) = pyLookupField(data, "alt")
+            val field1 = if (has1) pyOptionalString(raw1, "alt") else null
+            val (has2, raw2) = pyLookupField(data, "tap")
+            val field2 = if (has2) pyOptionalModel(raw2, "tap", "CardAction", CardAction::modelValidate) else null
+            return CardImage(
+                url = field0,
+                alt = field1,
+                tap = field2,
+            )
+        }
+    }
+}

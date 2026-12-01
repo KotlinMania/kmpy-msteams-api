@@ -5,6 +5,13 @@ package io.github.kotlinmania.msteams.api.models.search
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 typealias SearchInvokeType = String
@@ -21,7 +28,30 @@ open class SearchInvokeOptions(
      * The number of search results that should be returned.
      */
     val top: Int? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "skip", skip, byAlias, excludeNone)
+        pyPutDump(result, "top", top, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SearchInvokeOptions {
+            val (has0, raw0) = pyLookupField(data, "skip")
+            val field0 = if (has0) pyOptionalInt(raw0, "skip") else null
+            val (has1, raw1) = pyLookupField(data, "top")
+            val field1 = if (has1) pyOptionalInt(raw1, "top") else null
+            return SearchInvokeOptions(
+                skip = field0,
+                top = field1,
+            )
+        }
+    }
+}
 
 /**
  * Defines the structure that arrives in the Activity.Value for an Invoke activity with
@@ -50,4 +80,40 @@ open class SearchInvokeValue(
      * The identifier of the dataset from which to fetch the choices, as authored on the Adaptive Card 'Data.Query'.
      */
     val dataset: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "kind", kind, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "queryText" else "query_text", queryText, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "queryOptions" else "query_options", queryOptions, byAlias, excludeNone)
+        pyPutDump(result, "context", context, byAlias, excludeNone)
+        pyPutDump(result, "dataset", dataset, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SearchInvokeValue {
+            val (has0, raw0) = pyLookupField(data, "kind")
+            val field0 = if (has0) pyOptionalString(raw0, "kind") else null
+            val (has1, raw1) = pyLookupField(data, "query_text", "queryText")
+            if (!has1) throw PyValidationException("Missing required field: query_text")
+            val field1 = pyRequireString(raw1, "query_text")
+            val (has2, raw2) = pyLookupField(data, "query_options", "queryOptions")
+            val field2 = if (has2) pyOptionalModel(raw2, "query_options", "SearchInvokeOptions", SearchInvokeOptions::modelValidate) else null
+            val (has3, raw3) = pyLookupField(data, "context")
+            val field3 = if (has3) raw3 else null
+            val (has4, raw4) = pyLookupField(data, "dataset")
+            val field4 = if (has4) pyOptionalString(raw4, "dataset") else null
+            return SearchInvokeValue(
+                kind = field0,
+                queryText = field1,
+                queryOptions = field2,
+                context = field3,
+                dataset = field4,
+            )
+        }
+    }
+}

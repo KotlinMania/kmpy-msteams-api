@@ -5,6 +5,15 @@ package io.github.kotlinmania.msteams.api.models.meetings
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalMap
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireList
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -27,7 +36,39 @@ open class MeetingNotificationSurface(
      * The tab entity ID, required for 'meetingTabIcon' surfaces.
      */
     val tabEntityId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "surface", surface, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
+        pyPutDump(result, "content", content, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tabEntityId" else "tab_entity_id", tabEntityId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingNotificationSurface {
+            val (has0, raw0) = pyLookupField(data, "surface")
+            if (!has0) throw PyValidationException("Missing required field: surface")
+            val field0 = pyRequireString(raw0, "surface")
+            val (has1, raw1) = pyLookupField(data, "content_type", "contentType")
+            val field1 = if (has1) pyOptionalString(raw1, "content_type") else null
+            val (has2, raw2) = pyLookupField(data, "content")
+            val field2 = if (has2) pyOptionalMap(raw2, "content") else null
+            val (has3, raw3) = pyLookupField(data, "tab_entity_id", "tabEntityId")
+            val field3 = if (has3) pyOptionalString(raw3, "tab_entity_id") else null
+            return MeetingNotificationSurface(
+                surface = field0,
+                contentType = field1,
+                content = field2,
+                tabEntityId = field3,
+            )
+        }
+    }
+}
 
 /**
  * The value of a targeted meeting notification.
@@ -41,7 +82,32 @@ open class MeetingNotificationValue(
      * The surfaces to send the notification to.
      */
     val surfaces: List<MeetingNotificationSurface>,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "recipients", recipients, byAlias, excludeNone)
+        pyPutDump(result, "surfaces", surfaces, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingNotificationValue {
+            val (has0, raw0) = pyLookupField(data, "recipients")
+            if (!has0) throw PyValidationException("Missing required field: recipients")
+            val field0 = pyRequireList(raw0, "recipients").map { item -> pyRequireString(item, "recipients") }
+            val (has1, raw1) = pyLookupField(data, "surfaces")
+            if (!has1) throw PyValidationException("Missing required field: surfaces")
+            val field1 = pyRequireList(raw1, "surfaces").map { item -> pyRequireModel(item, "surfaces", "MeetingNotificationSurface", MeetingNotificationSurface::modelValidate) }
+            return MeetingNotificationValue(
+                recipients = field0,
+                surfaces = field1,
+            )
+        }
+    }
+}
 
 /**
  * Parameters for sending a meeting notification.
@@ -55,7 +121,31 @@ open class MeetingNotificationParams(
      * The notification value containing recipients and surfaces.
      */
     val value: MeetingNotificationValue,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingNotificationParams {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyRequireString(raw0, "type") else "targetedMeetingNotification"
+            val (has1, raw1) = pyLookupField(data, "value")
+            if (!has1) throw PyValidationException("Missing required field: value")
+            val field1 = pyRequireModel(raw1, "value", "MeetingNotificationValue", MeetingNotificationValue::modelValidate)
+            return MeetingNotificationParams(
+                type = field0,
+                value = field1,
+            )
+        }
+    }
+}
 
 /**
  * Information about a recipient that failed to receive a meeting notification.
@@ -73,7 +163,34 @@ open class MeetingNotificationRecipientFailure(
      * The reason for the failure.
      */
     val failureReason: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "recipientMri" else "recipient_mri", recipientMri, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "errorCode" else "error_code", errorCode, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "failureReason" else "failure_reason", failureReason, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingNotificationRecipientFailure {
+            val (has0, raw0) = pyLookupField(data, "recipient_mri", "recipientMri")
+            val field0 = if (has0) pyOptionalString(raw0, "recipient_mri") else null
+            val (has1, raw1) = pyLookupField(data, "error_code", "errorCode")
+            val field1 = if (has1) pyOptionalString(raw1, "error_code") else null
+            val (has2, raw2) = pyLookupField(data, "failure_reason", "failureReason")
+            val field2 = if (has2) pyOptionalString(raw2, "failure_reason") else null
+            return MeetingNotificationRecipientFailure(
+                recipientMri = field0,
+                errorCode = field1,
+                failureReason = field2,
+            )
+        }
+    }
+}
 
 /**
  * Response from a meeting notification request when some or all recipients failed (HTTP 207).
@@ -84,4 +201,23 @@ open class MeetingNotificationResponse(
      * Information about recipients that failed to receive the notification.
      */
     val recipientsFailureInfo: List<MeetingNotificationRecipientFailure>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "recipientsFailureInfo" else "recipients_failure_info", recipientsFailureInfo, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): MeetingNotificationResponse {
+            val (has0, raw0) = pyLookupField(data, "recipients_failure_info", "recipientsFailureInfo")
+            val field0 = if (has0) pyOptionalList(raw0, "recipients_failure_info")?.map { item -> pyRequireModel(item, "recipients_failure_info", "MeetingNotificationRecipientFailure", MeetingNotificationRecipientFailure::modelValidate) } else null
+            return MeetingNotificationResponse(
+                recipientsFailureInfo = field0,
+            )
+        }
+    }
+}

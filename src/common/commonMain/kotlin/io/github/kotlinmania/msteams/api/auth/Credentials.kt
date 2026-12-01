@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.auth
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 typealias TokenScope = Any
@@ -57,7 +62,36 @@ open class ClientCredentials(
      * The tenant ID. This should only be passed in for single tenant apps.
      */
     val tenantId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "clientSecret" else "client_secret", clientSecret, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ClientCredentials {
+            val (has0, raw0) = pyLookupField(data, "client_id", "clientId")
+            if (!has0) throw PyValidationException("Missing required field: client_id")
+            val field0 = pyRequireString(raw0, "client_id")
+            val (has1, raw1) = pyLookupField(data, "client_secret", "clientSecret")
+            if (!has1) throw PyValidationException("Missing required field: client_secret")
+            val field1 = pyRequireString(raw1, "client_secret")
+            val (has2, raw2) = pyLookupField(data, "tenant_id", "tenantId")
+            val field2 = if (has2) pyOptionalString(raw2, "tenant_id") else null
+            return ClientCredentials(
+                clientId = field0,
+                clientSecret = field1,
+                tenantId = field2,
+            )
+        }
+    }
+}
 
 /**
  * Credentials for authentication of an app via any external auth method.
@@ -75,7 +109,36 @@ open class TokenCredentials(
      * A callable for app-only tokens, or a named token provider for app-only and agentic grants.
      */
     val token: TokenProvider,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, "token", token, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TokenCredentials {
+            val (has0, raw0) = pyLookupField(data, "client_id", "clientId")
+            if (!has0) throw PyValidationException("Missing required field: client_id")
+            val field0 = pyRequireString(raw0, "client_id")
+            val (has1, raw1) = pyLookupField(data, "tenant_id", "tenantId")
+            val field1 = if (has1) pyOptionalString(raw1, "tenant_id") else null
+            val (has2, raw2) = pyLookupField(data, "token")
+            if (!has2) throw PyValidationException("Missing required field: token")
+            val field2 = (raw2 ?: throw PyValidationException("Field 'token' cannot be null"))
+            return TokenCredentials(
+                clientId = field0,
+                tenantId = field1,
+                token = field2,
+            )
+        }
+    }
+}
 
 /**
  * Credentials for authentication using Azure User-Assigned Managed Identity.
@@ -89,7 +152,31 @@ open class ManagedIdentityCredentials(
      * The tenant ID.
      */
     val tenantId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ManagedIdentityCredentials {
+            val (has0, raw0) = pyLookupField(data, "client_id", "clientId")
+            if (!has0) throw PyValidationException("Missing required field: client_id")
+            val field0 = pyRequireString(raw0, "client_id")
+            val (has1, raw1) = pyLookupField(data, "tenant_id", "tenantId")
+            val field1 = if (has1) pyOptionalString(raw1, "tenant_id") else null
+            return ManagedIdentityCredentials(
+                clientId = field0,
+                tenantId = field1,
+            )
+        }
+    }
+}
 
 /**
  * Credentials for authentication using Federated Identity Credentials with Managed Identity.
@@ -112,7 +199,40 @@ open class FederatedIdentityCredentials(
      * The tenant ID.
      */
     val tenantId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "managedIdentityType" else "managed_identity_type", managedIdentityType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "managedIdentityClientId" else "managed_identity_client_id", managedIdentityClientId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): FederatedIdentityCredentials {
+            val (has0, raw0) = pyLookupField(data, "client_id", "clientId")
+            if (!has0) throw PyValidationException("Missing required field: client_id")
+            val field0 = pyRequireString(raw0, "client_id")
+            val (has1, raw1) = pyLookupField(data, "managed_identity_type", "managedIdentityType")
+            if (!has1) throw PyValidationException("Missing required field: managed_identity_type")
+            val field1 = pyRequireString(raw1, "managed_identity_type")
+            val (has2, raw2) = pyLookupField(data, "managed_identity_client_id", "managedIdentityClientId")
+            val field2 = if (has2) pyOptionalString(raw2, "managed_identity_client_id") else null
+            val (has3, raw3) = pyLookupField(data, "tenant_id", "tenantId")
+            val field3 = if (has3) pyOptionalString(raw3, "tenant_id") else null
+            return FederatedIdentityCredentials(
+                clientId = field0,
+                managedIdentityType = field1,
+                managedIdentityClientId = field2,
+                tenantId = field3,
+            )
+        }
+    }
+}
 
 // Union type for credentials
 typealias Credentials = Any

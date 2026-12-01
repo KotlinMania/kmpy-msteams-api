@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.channeldata
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalBool
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +27,31 @@ open class NotificationInfo(
      * the value of the notification's external resource url
      */
     val externalResourceUrl: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "alert", alert, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "alertInMeeting" else "alert_in_meeting", alertInMeeting, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "externalResourceUrl" else "external_resource_url", externalResourceUrl, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): NotificationInfo {
+            val (has0, raw0) = pyLookupField(data, "alert")
+            val field0 = if (has0) pyOptionalBool(raw0, "alert") else null
+            val (has1, raw1) = pyLookupField(data, "alert_in_meeting", "alertInMeeting")
+            val field1 = if (has1) pyOptionalBool(raw1, "alert_in_meeting") else null
+            val (has2, raw2) = pyLookupField(data, "external_resource_url", "externalResourceUrl")
+            val field2 = if (has2) pyOptionalString(raw2, "external_resource_url") else null
+            return NotificationInfo(
+                alert = field0,
+                alertInMeeting = field1,
+                externalResourceUrl = field2,
+            )
+        }
+    }
+}

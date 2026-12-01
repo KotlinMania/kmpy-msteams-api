@@ -5,6 +5,14 @@ package io.github.kotlinmania.msteams.api.models.conversation
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalBool
+import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.Account
 import io.github.kotlinmania.msteams.api.models.ConversationType
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
@@ -37,4 +45,45 @@ open class Conversation(
      * List of members in this conversation
      */
     val members: List<Account>? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "conversationType" else "conversation_type", conversationType, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "isGroup" else "is_group", isGroup, byAlias, excludeNone)
+        pyPutDump(result, "members", members, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): Conversation {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "tenant_id", "tenantId")
+            val field1 = if (has1) pyOptionalString(raw1, "tenant_id") else null
+            val (has2, raw2) = pyLookupField(data, "conversation_type", "conversationType")
+            if (!has2) throw PyValidationException("Missing required field: conversation_type")
+            val field2 = pyRequireString(raw2, "conversation_type")
+            val (has3, raw3) = pyLookupField(data, "name")
+            val field3 = if (has3) pyOptionalString(raw3, "name") else null
+            val (has4, raw4) = pyLookupField(data, "is_group", "isGroup")
+            val field4 = if (has4) pyOptionalBool(raw4, "is_group") else null
+            val (has5, raw5) = pyLookupField(data, "members")
+            val field5 = if (has5) pyOptionalList(raw5, "members")?.map { item -> pyRequireModel(item, "members", "Account", Account::modelValidate) } else null
+            return Conversation(
+                id = field0,
+                tenantId = field1,
+                conversationType = field2,
+                name = field3,
+                isGroup = field4,
+                members = field5,
+            )
+        }
+    }
+}

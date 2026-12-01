@@ -5,12 +5,14 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValueEnum
+
 /**
  * Enum for user identity types.
  */
 enum class UserIdentityType(
-    val value: String,
-) {
+    override val value: String,
+) : PyValueEnum<String> {
     AAD_USER("aadUser"),
     ON_PREMISE_AAD_USER("onPremiseAadUser"),
     ANONYMOUS_GUEST("anonymousGuest"),

@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.entity
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
+
 /**
  * Client information entity
  */
@@ -29,4 +34,39 @@ open class ClientInfoEntity(
      * Client timezone (ex America/New_York)
      */
     val timezone: String? = null,
-) : EntityBase(type = type)
+) : EntityBase(type = type) {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "locale", locale, byAlias, excludeNone)
+        pyPutDump(result, "country", country, byAlias, excludeNone)
+        pyPutDump(result, "platform", platform, byAlias, excludeNone)
+        pyPutDump(result, "timezone", timezone, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ClientInfoEntity {
+            val (has0, raw0) = pyLookupField(data, "type")
+            val field0 = if (has0) pyRequireString(raw0, "type") else "clientInfo"
+            val (has1, raw1) = pyLookupField(data, "locale")
+            val field1 = if (has1) pyOptionalString(raw1, "locale") else null
+            val (has2, raw2) = pyLookupField(data, "country")
+            val field2 = if (has2) pyOptionalString(raw2, "country") else null
+            val (has3, raw3) = pyLookupField(data, "platform")
+            val field3 = if (has3) pyOptionalString(raw3, "platform") else null
+            val (has4, raw4) = pyLookupField(data, "timezone")
+            val field4 = if (has4) pyOptionalString(raw4, "timezone") else null
+            return ClientInfoEntity(
+                type = field0,
+                locale = field1,
+                country = field2,
+                platform = field3,
+                timezone = field4,
+            )
+        }
+    }
+}

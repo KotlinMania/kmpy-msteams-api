@@ -5,6 +5,10 @@ package io.github.kotlinmania.msteams.api.models.channeldata
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalInt
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.TeamType
 
@@ -37,4 +41,43 @@ open class TeamInfo(
      * The Azure AD Teams group ID.
      */
     val aadGroupId: String? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "teamType" else "team_type", teamType, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "memberCount" else "member_count", memberCount, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "channelCount" else "channel_count", channelCount, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "aadGroupId" else "aad_group_id", aadGroupId, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): TeamInfo {
+            val (has0, raw0) = pyLookupField(data, "id")
+            val field0 = if (has0) pyOptionalString(raw0, "id") else null
+            val (has1, raw1) = pyLookupField(data, "name")
+            val field1 = if (has1) pyOptionalString(raw1, "name") else null
+            val (has2, raw2) = pyLookupField(data, "team_type", "teamType")
+            val field2 = if (has2) pyOptionalString(raw2, "team_type") else null
+            val (has3, raw3) = pyLookupField(data, "member_count", "memberCount")
+            val field3 = if (has3) pyOptionalInt(raw3, "member_count") else null
+            val (has4, raw4) = pyLookupField(data, "channel_count", "channelCount")
+            val field4 = if (has4) pyOptionalInt(raw4, "channel_count") else null
+            val (has5, raw5) = pyLookupField(data, "aad_group_id", "aadGroupId")
+            val field5 = if (has5) pyOptionalString(raw5, "aad_group_id") else null
+            return TeamInfo(
+                id = field0,
+                name = field1,
+                teamType = field2,
+                memberCount = field3,
+                channelCount = field4,
+                aadGroupId = field5,
+            )
+        }
+    }
+}

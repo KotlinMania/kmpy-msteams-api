@@ -5,6 +5,11 @@ package io.github.kotlinmania.msteams.api.models.signin
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -23,4 +28,33 @@ open class SignInExchangeToken(
      * The connection name
      */
     val connectionName: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "token", token, byAlias, excludeNone)
+        pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SignInExchangeToken {
+            val (has0, raw0) = pyLookupField(data, "id")
+            if (!has0) throw PyValidationException("Missing required field: id")
+            val field0 = pyRequireString(raw0, "id")
+            val (has1, raw1) = pyLookupField(data, "token")
+            val field1 = if (has1) pyOptionalString(raw1, "token") else null
+            val (has2, raw2) = pyLookupField(data, "connection_name", "connectionName")
+            if (!has2) throw PyValidationException("Missing required field: connection_name")
+            val field2 = pyRequireString(raw2, "connection_name")
+            return SignInExchangeToken(
+                id = field0,
+                token = field1,
+                connectionName = field2,
+            )
+        }
+    }
+}

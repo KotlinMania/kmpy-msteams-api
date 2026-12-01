@@ -5,6 +5,13 @@ package io.github.kotlinmania.msteams.api.models.search
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireInt
+import io.github.kotlinmania.kmpy.lang.pyRequireList
+import io.github.kotlinmania.kmpy.lang.pyRequireModel
+import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 /**
@@ -20,7 +27,32 @@ open class SearchInvokeResult(
      * The value submitted when the result is selected.
      */
     val value: String,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "title", title, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SearchInvokeResult {
+            val (has0, raw0) = pyLookupField(data, "title")
+            if (!has0) throw PyValidationException("Missing required field: title")
+            val field0 = pyRequireString(raw0, "title")
+            val (has1, raw1) = pyLookupField(data, "value")
+            if (!has1) throw PyValidationException("Missing required field: value")
+            val field1 = pyRequireString(raw1, "value")
+            return SearchInvokeResult(
+                title = field0,
+                value = field1,
+            )
+        }
+    }
+}
 
 /**
  * The value payload of a SearchResponse.
@@ -30,7 +62,27 @@ open class SearchInvokeResponseValue(
      * The list of search results.
      */
     val results: List<SearchInvokeResult>,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "results", results, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SearchInvokeResponseValue {
+            val (has0, raw0) = pyLookupField(data, "results")
+            if (!has0) throw PyValidationException("Missing required field: results")
+            val field0 = pyRequireList(raw0, "results").map { item -> pyRequireModel(item, "results", "SearchInvokeResult", SearchInvokeResult::modelValidate) }
+            return SearchInvokeResponseValue(
+                results = field0,
+            )
+        }
+    }
+}
 
 /**
  * Defines the structure returned as the result of an Invoke activity with Name of
@@ -49,4 +101,32 @@ open class SearchResponse(
      * The response value.
      */
     val value: SearchInvokeResponseValue,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        pyPutDump(result, "value", value, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): SearchResponse {
+            val (has0, raw0) = pyLookupField(data, "status_code", "statusCode")
+            val field0 = if (has0) pyRequireInt(raw0, "status_code") else 200
+            val (has1, raw1) = pyLookupField(data, "type")
+            val field1 = if (has1) pyRequireString(raw1, "type") else "application/vnd.microsoft.search.searchResponse"
+            val (has2, raw2) = pyLookupField(data, "value")
+            if (!has2) throw PyValidationException("Missing required field: value")
+            val field2 = pyRequireModel(raw2, "value", "SearchInvokeResponseValue", SearchInvokeResponseValue::modelValidate)
+            return SearchResponse(
+                statusCode = field0,
+                type = field1,
+                value = field2,
+            )
+        }
+    }
+}

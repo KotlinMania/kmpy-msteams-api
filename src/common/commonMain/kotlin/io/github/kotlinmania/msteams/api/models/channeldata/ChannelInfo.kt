@@ -5,6 +5,9 @@ package io.github.kotlinmania.msteams.api.models.channeldata
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalString
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
 typealias ChannelType = String
@@ -25,4 +28,31 @@ open class ChannelInfo(
      * The type of the channel. Valid values are standard, shared and private.
      */
     val type: ChannelType? = null,
-) : CustomBaseModel()
+) : CustomBaseModel() {
+    override fun modelDump(
+        byAlias: Boolean,
+        excludeNone: Boolean,
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        pyPutDump(result, "id", id, byAlias, excludeNone)
+        pyPutDump(result, "name", name, byAlias, excludeNone)
+        pyPutDump(result, "type", type, byAlias, excludeNone)
+        return result
+    }
+
+    companion object {
+        fun modelValidate(data: Map<String, Any?>): ChannelInfo {
+            val (has0, raw0) = pyLookupField(data, "id")
+            val field0 = if (has0) pyOptionalString(raw0, "id") else null
+            val (has1, raw1) = pyLookupField(data, "name")
+            val field1 = if (has1) pyOptionalString(raw1, "name") else null
+            val (has2, raw2) = pyLookupField(data, "type")
+            val field2 = if (has2) pyOptionalString(raw2, "type") else null
+            return ChannelInfo(
+                id = field0,
+                name = field1,
+                type = field2,
+            )
+        }
+    }
+}
