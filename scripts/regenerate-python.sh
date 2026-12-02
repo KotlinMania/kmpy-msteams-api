@@ -8,6 +8,7 @@ provenance_prefix="upstream-python: teams.py v2.2.1 packages/api/src/microsoft_t
 modules=(
     api/activities/event/agent_lifecycle/value.py
     api/auth/caller.py
+    api/auth/cloud_environment.py
     api/auth/credentials.py
     api/auth/token.py
     api/models/account.py
@@ -53,10 +54,15 @@ modules=(
     api/models/entity/ai_message_entity.py
     api/models/entity/client_info_entity.py
     api/models/entity/entity_base.py
+    api/models/entity/mention_entity.py
     api/models/entity/message_entity.py
     api/models/entity/product_info_entity.py
+    api/models/entity/quoted_reply_entity.py
     api/models/entity/sensitive_usage_entity.py
     api/models/entity/sensitivity_usage_info.py
+    api/models/entity/stream_info_entity.py
+    api/models/entity/targeted_message_info_entity.py
+    api/models/entity/unknown_entity.py
     api/models/error.py
     api/models/file/file_consent_card.py
     api/models/file/file_download_info.py

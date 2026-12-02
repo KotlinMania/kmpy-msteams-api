@@ -53,7 +53,7 @@ interface TokenProtocol {
      * Returns:
      *     True if the token is expired, False otherwise.
      */
-    fun isExpired(bufferMs: Int): Boolean // py name: is_expired
+    fun isExpired(bufferMs: Int = 5 * 60 * 1000): Boolean // py name: is_expired
 
     /**
      * String form of the token.

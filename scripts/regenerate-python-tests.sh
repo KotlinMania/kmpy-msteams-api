@@ -9,6 +9,7 @@ provenance_prefix="upstream-python-test: teams.py v2.2.1 packages/api/tests/"
 tests=(
     unit/test_card_action.py
     unit/test_conversation_type.py
+    unit/test_quoted_reply_entity.py
 )
 check=false
 while (($#)); do
