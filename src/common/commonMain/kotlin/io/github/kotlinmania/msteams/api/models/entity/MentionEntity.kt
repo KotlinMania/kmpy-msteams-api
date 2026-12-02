@@ -9,8 +9,8 @@ import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireModel
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.Account
 
 /**
@@ -44,7 +44,7 @@ open class MentionEntity(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MentionEntity {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "mention"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("mention")) else "mention"
             val (has1, raw1) = pyLookupField(data, "mentioned")
             if (!has1) throw PyValidationException("Missing required field: mentioned")
             val field1 = pyRequireModel(raw1, "mentioned", "Account", Account::modelValidate)

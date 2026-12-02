@@ -7,7 +7,7 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireString
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 
 /**
  * Task Module Response with continue action.
@@ -35,7 +35,7 @@ open class TaskModuleContinueResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TaskModuleContinueResponse {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "continue"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("continue")) else "continue"
             val (has1, raw1) = pyLookupField(data, "value")
             val field1 = if (has1) raw1 else null
             return TaskModuleContinueResponse(

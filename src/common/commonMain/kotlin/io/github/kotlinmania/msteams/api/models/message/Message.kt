@@ -10,6 +10,7 @@ import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalBool
 import io.github.kotlinmania.kmpy.lang.pyOptionalEnumOrString
 import io.github.kotlinmania.kmpy.lang.pyOptionalList
+import io.github.kotlinmania.kmpy.lang.pyOptionalLiteralString
 import io.github.kotlinmania.kmpy.lang.pyOptionalModel
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
@@ -126,7 +127,7 @@ open class Message(
             val (has1, raw1) = pyLookupField(data, "reply_to_id", "replyToId")
             val field1 = if (has1) pyOptionalString(raw1, "reply_to_id") else null
             val (has2, raw2) = pyLookupField(data, "message_type", "messageType")
-            val field2 = if (has2) pyOptionalString(raw2, "message_type") else "message"
+            val field2 = if (has2) pyOptionalLiteralString(raw2, "message_type", listOf("message")) else "message"
             val (has3, raw3) = pyLookupField(data, "created_date_time", "createdDateTime")
             val field3 = if (has3) pyOptionalString(raw3, "created_date_time") else null
             val (has4, raw4) = pyLookupField(data, "last_modified_date_time", "lastModifiedDateTime")

@@ -9,7 +9,7 @@ import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalModel
 import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireString
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.msteams.api.models.CacheInfo
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
@@ -49,7 +49,7 @@ open class ConfigResponse(
             if (!has1) throw PyValidationException("Missing required field: config")
             val field1 = (raw1 ?: throw PyValidationException("Field 'config' cannot be null"))
             val (has2, raw2) = pyLookupField(data, "response_type", "responseType")
-            val field2 = if (has2) pyRequireString(raw2, "response_type") else "config"
+            val field2 = if (has2) pyRequireLiteralString(raw2, "response_type", listOf("config")) else "config"
             return ConfigResponse(
                 cacheInfo = field0,
                 config = field1,

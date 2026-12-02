@@ -8,7 +8,7 @@ package io.github.kotlinmania.msteams.api.models.config
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalModel
 import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireString
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.SuggestedActions
 
@@ -40,7 +40,7 @@ open class ConfigAuth(
             val (has0, raw0) = pyLookupField(data, "suggested_actions", "suggestedActions")
             val field0 = if (has0) pyOptionalModel(raw0, "suggested_actions", "SuggestedActions", SuggestedActions::modelValidate) else null
             val (has1, raw1) = pyLookupField(data, "type")
-            val field1 = if (has1) pyRequireString(raw1, "type") else "auth"
+            val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("auth")) else "auth"
             return ConfigAuth(
                 suggestedActions = field0,
                 type = field1,

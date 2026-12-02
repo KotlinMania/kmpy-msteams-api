@@ -8,6 +8,7 @@ package io.github.kotlinmania.msteams.api.models.entity
 import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 
 /**
@@ -36,7 +37,7 @@ open class TargetedMessageInfoEntity(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TargetedMessageInfoEntity {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "targetedMessageInfo"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("targetedMessageInfo")) else "targetedMessageInfo"
             val (has1, raw1) = pyLookupField(data, "message_id", "messageId")
             if (!has1) throw PyValidationException("Missing required field: message_id")
             val field1 = pyRequireString(raw1, "message_id")

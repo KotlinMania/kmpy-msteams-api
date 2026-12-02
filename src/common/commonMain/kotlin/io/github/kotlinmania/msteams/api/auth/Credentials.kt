@@ -9,6 +9,7 @@ import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 
@@ -219,7 +220,7 @@ open class FederatedIdentityCredentials(
             val field0 = pyRequireString(raw0, "client_id")
             val (has1, raw1) = pyLookupField(data, "managed_identity_type", "managedIdentityType")
             if (!has1) throw PyValidationException("Missing required field: managed_identity_type")
-            val field1 = pyRequireString(raw1, "managed_identity_type")
+            val field1 = pyRequireLiteralString(raw1, "managed_identity_type", listOf("system", "user"))
             val (has2, raw2) = pyLookupField(data, "managed_identity_client_id", "managedIdentityClientId")
             val field2 = if (has2) pyOptionalString(raw2, "managed_identity_client_id") else null
             val (has3, raw3) = pyLookupField(data, "tenant_id", "tenantId")

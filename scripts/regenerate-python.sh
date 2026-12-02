@@ -30,9 +30,11 @@ modules=(
     api/models/card/hero_card.py
     api/models/card/media_card.py
     api/models/card/media_url.py
+    api/models/card/thumbnail_card.py
     api/models/card/thumbnail_url.py
     api/models/card/video_card.py
     api/models/channel_data/app_info.py
+    api/models/channel_data/channel_data.py
     api/models/channel_data/channel_info.py
     api/models/channel_data/chat_info.py
     api/models/channel_data/feedback_loop.py
@@ -48,14 +50,18 @@ modules=(
     api/models/conversation/conversation.py
     api/models/conversation/conversation_reference.py
     api/models/conversation/conversation_resource.py
+    api/models/conversation/paged_members_result.py
     api/models/conversation_type.py
     api/models/custom_base_model.py
     api/models/delivery_mode.py
     api/models/entity/ai_message_entity.py
+    api/models/entity/citation_entity.py
     api/models/entity/client_info_entity.py
+    api/models/entity/entity.py
     api/models/entity/entity_base.py
     api/models/entity/mention_entity.py
     api/models/entity/message_entity.py
+    api/models/entity/plan_info_entity.py
     api/models/entity/product_info_entity.py
     api/models/entity/quoted_reply_entity.py
     api/models/entity/sensitive_usage_entity.py
@@ -69,7 +75,9 @@ modules=(
     api/models/file/file_info_card.py
     api/models/file/file_upload_info.py
     api/models/html_widget/call_tool_request.py
+    api/models/html_widget/call_tool_result.py
     api/models/html_widget/html_widget_payload.py
+    api/models/html_widget/update_model_context.py
     api/models/importance.py
     api/models/input_hint.py
     api/models/meetings/meeting.py
@@ -99,6 +107,7 @@ modules=(
     api/models/reaction_feedback.py
     api/models/search/search_response.py
     api/models/search/search_value.py
+    api/models/sign_in/card.py
     api/models/sign_in/exchange_token.py
     api/models/sign_in/failure.py
     api/models/sign_in/response.py
@@ -124,6 +133,7 @@ modules=(
     api/models/text_format.py
     api/models/token/post_resource.py
     api/models/token/request.py
+    api/models/token/response.py
     api/models/token/status.py
     api/models/token_exchange/invoke_request.py
     api/models/token_exchange/invoke_response.py

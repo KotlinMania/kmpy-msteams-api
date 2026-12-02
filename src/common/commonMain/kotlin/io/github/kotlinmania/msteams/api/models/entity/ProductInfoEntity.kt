@@ -8,6 +8,7 @@ package io.github.kotlinmania.msteams.api.models.entity
 import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 
 /**
@@ -39,7 +40,7 @@ open class ProductInfoEntity(
             if (!has0) throw PyValidationException("Missing required field: id")
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "type")
-            val field1 = if (has1) pyRequireString(raw1, "type") else "ProductInfo"
+            val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("ProductInfo")) else "ProductInfo"
             return ProductInfoEntity(
                 id = field0,
                 type = field1,

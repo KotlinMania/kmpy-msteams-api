@@ -11,6 +11,7 @@ import io.github.kotlinmania.kmpy.lang.pyOptionalInt
 import io.github.kotlinmania.kmpy.lang.pyOptionalModel
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
@@ -236,7 +237,7 @@ open class AgenticUserIdentityCreatedValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserIdentityCreated"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserIdentityCreated")) else "agenticUserIdentityCreated"
             val (has6, raw6) = pyLookupField(data, "manager")
             val field6 = if (has6) pyOptionalModel(raw6, "manager", "AgentLifecycleManager", AgentLifecycleManager::modelValidate) else null
             val (has7, raw7) = pyLookupField(data, "expiration_date_time", "expirationDateTime")
@@ -298,7 +299,7 @@ open class AgenticUserIdentityUpdatedValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserIdentityUpdated"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserIdentityUpdated")) else "agenticUserIdentityUpdated"
             val (has6, raw6) = pyLookupField(data, "updated_property", "updatedProperty")
             if (!has6) throw PyValidationException("Missing required field: updated_property")
             val field6 = pyRequireModel(raw6, "updated_property", "AgentLifecycleUpdatedProperty", AgentLifecycleUpdatedProperty::modelValidate)
@@ -358,7 +359,7 @@ open class AgenticUserManagerUpdatedValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserManagerUpdated"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserManagerUpdated")) else "agenticUserManagerUpdated"
             val (has6, raw6) = pyLookupField(data, "manager")
             val field6 = if (has6) pyOptionalModel(raw6, "manager", "AgentLifecycleManagerRef", AgentLifecycleManagerRef::modelValidate) else null
             return AgenticUserManagerUpdatedValue(
@@ -412,7 +413,7 @@ open class AgenticUserEnabledValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserEnabled"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserEnabled")) else "agenticUserEnabled"
             return AgenticUserEnabledValue(
                 tenantId = field0,
                 agenticUserId = field1,
@@ -463,7 +464,7 @@ open class AgenticUserDisabledValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserDisabled"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserDisabled")) else "agenticUserDisabled"
             return AgenticUserDisabledValue(
                 tenantId = field0,
                 agenticUserId = field1,
@@ -519,7 +520,7 @@ open class AgenticUserDeletedValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserDeleted"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserDeleted")) else "agenticUserDeleted"
             val (has6, raw6) = pyLookupField(data, "deletion_reason", "deletionReason")
             val field6 = if (has6) pyOptionalString(raw6, "deletion_reason") else null
             return AgenticUserDeletedValue(
@@ -573,7 +574,7 @@ open class AgenticUserUndeletedValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserUndeleted"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserUndeleted")) else "agenticUserUndeleted"
             return AgenticUserUndeletedValue(
                 tenantId = field0,
                 agenticUserId = field1,
@@ -634,7 +635,7 @@ open class AgenticUserWorkloadOnboardingUpdatedValue(
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
-            val field5 = if (has5) pyRequireString(raw5, "event_type") else "agenticUserWorkloadOnboardingUpdated"
+            val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserWorkloadOnboardingUpdated")) else "agenticUserWorkloadOnboardingUpdated"
             val (has6, raw6) = pyLookupField(data, "workload_name", "workloadName")
             val field6 = if (has6) pyOptionalString(raw6, "workload_name") else null
             val (has7, raw7) = pyLookupField(data, "workload_onboarding_state", "workloadOnboardingState")

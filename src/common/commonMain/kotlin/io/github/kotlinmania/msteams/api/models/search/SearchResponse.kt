@@ -10,6 +10,7 @@ import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.kmpy.lang.pyRequireInt
 import io.github.kotlinmania.kmpy.lang.pyRequireList
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
@@ -118,7 +119,7 @@ open class SearchResponse(
             val (has0, raw0) = pyLookupField(data, "status_code", "statusCode")
             val field0 = if (has0) pyRequireInt(raw0, "status_code") else 200
             val (has1, raw1) = pyLookupField(data, "type")
-            val field1 = if (has1) pyRequireString(raw1, "type") else "application/vnd.microsoft.search.searchResponse"
+            val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.search.searchResponse")) else "application/vnd.microsoft.search.searchResponse"
             val (has2, raw2) = pyLookupField(data, "value")
             if (!has2) throw PyValidationException("Missing required field: value")
             val field2 = pyRequireModel(raw2, "value", "SearchInvokeResponseValue", SearchInvokeResponseValue::modelValidate)

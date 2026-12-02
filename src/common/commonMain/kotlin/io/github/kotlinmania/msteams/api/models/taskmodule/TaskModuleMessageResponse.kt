@@ -8,6 +8,7 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 
 /**
@@ -36,7 +37,7 @@ open class TaskModuleMessageResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TaskModuleMessageResponse {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "message"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("message")) else "message"
             val (has1, raw1) = pyLookupField(data, "value")
             if (!has1) throw PyValidationException("Missing required field: value")
             val field1 = pyRequireString(raw1, "value")

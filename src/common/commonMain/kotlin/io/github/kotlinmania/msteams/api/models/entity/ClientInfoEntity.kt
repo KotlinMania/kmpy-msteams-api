@@ -8,7 +8,7 @@ package io.github.kotlinmania.msteams.api.models.entity
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireString
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 
 /**
  * Client information entity
@@ -51,7 +51,7 @@ open class ClientInfoEntity(
     companion object {
         fun modelValidate(data: Map<String, Any?>): ClientInfoEntity {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "clientInfo"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("clientInfo")) else "clientInfo"
             val (has1, raw1) = pyLookupField(data, "locale")
             val field1 = if (has1) pyOptionalString(raw1, "locale") else null
             val (has2, raw2) = pyLookupField(data, "country")

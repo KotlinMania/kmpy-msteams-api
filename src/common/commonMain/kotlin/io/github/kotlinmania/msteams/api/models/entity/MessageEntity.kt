@@ -8,6 +8,7 @@ package io.github.kotlinmania.msteams.api.models.entity
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalList
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 
 /**
@@ -48,13 +49,13 @@ open class MessageEntity(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MessageEntity {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "https://schema.org/Message"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("https://schema.org/Message")) else "https://schema.org/Message"
             val (has1, raw1) = pyLookupField(data, "at_type", "@type")
-            val field1 = if (has1) pyRequireString(raw1, "at_type") else "Message"
+            val field1 = if (has1) pyRequireLiteralString(raw1, "at_type", listOf("Message")) else "Message"
             val (has2, raw2) = pyLookupField(data, "at_context", "@context")
-            val field2 = if (has2) pyRequireString(raw2, "at_context") else "https://schema.org"
+            val field2 = if (has2) pyRequireLiteralString(raw2, "at_context", listOf("https://schema.org")) else "https://schema.org"
             val (has3, raw3) = pyLookupField(data, "at_id", "@id")
-            val field3 = if (has3) pyRequireString(raw3, "at_id") else ""
+            val field3 = if (has3) pyRequireLiteralString(raw3, "at_id", listOf("")) else ""
             val (has4, raw4) = pyLookupField(data, "additional_type", "additionalType")
             val field4 = if (has4) pyOptionalList(raw4, "additional_type")?.map { item -> pyRequireString(item, "additional_type") } else null
             return MessageEntity(

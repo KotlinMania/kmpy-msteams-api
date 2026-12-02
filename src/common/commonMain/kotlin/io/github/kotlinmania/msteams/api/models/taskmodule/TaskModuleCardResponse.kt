@@ -6,6 +6,7 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 // Licensed under the MIT License.
 
 import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalLiteralString
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
 
@@ -32,7 +33,7 @@ open class TaskModuleCardResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TaskModuleCardResponse {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyOptionalString(raw0, "type") else null
+            val field0 = if (has0) pyOptionalLiteralString(raw0, "type", listOf("message", "continue")) else null
             val (has1, raw1) = pyLookupField(data, "value")
             val field1 = if (has1) pyOptionalString(raw1, "value") else null
             return TaskModuleCardResponse(

@@ -9,7 +9,7 @@ import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalInt
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireString
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.msteams.api.models.StreamType
 
 /**
@@ -51,7 +51,7 @@ open class StreamInfoEntity(
     companion object {
         fun modelValidate(data: Map<String, Any?>): StreamInfoEntity {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "streaminfo"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("streaminfo")) else "streaminfo"
             val (has1, raw1) = pyLookupField(data, "stream_id", "streamId")
             val field1 = if (has1) pyOptionalString(raw1, "stream_id") else null
             val (has2, raw2) = pyLookupField(data, "stream_type", "streamType")

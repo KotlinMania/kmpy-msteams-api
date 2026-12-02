@@ -6,16 +6,20 @@ package io.github.kotlinmania.msteams.api.models.htmlwidget
 // Licensed under the MIT License.
 
 import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.PyWarnings
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalList
 import io.github.kotlinmania.kmpy.lang.pyOptionalMap
 import io.github.kotlinmania.kmpy.lang.pyOptionalModel
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
+import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.msteams.common.ExperimentalWarning
 
 // py experimental: ExperimentalTeamsHtmlWidget
+
 /**
  * The security policy for an HTML widget, controlling allowed origins
  * for network requests, static resources, nested iframes, and base URIs.
@@ -40,6 +44,10 @@ open class HtmlWidgetSecurityPolicy(
      */
     val baseUriDomains: List<String>? = null,
 ) : CustomBaseModel() {
+    init {
+        PyWarnings.warn(ExperimentalWarning("HtmlWidgetSecurityPolicy is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -91,6 +99,10 @@ open class HtmlWidgetPermissions(
      */
     val clipboardWrite: Map<String, Any?>? = null,
 ) : CustomBaseModel() {
+    init {
+        PyWarnings.warn(ExperimentalWarning("HtmlWidgetPermissions is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -176,6 +188,10 @@ open class HtmlWidgetPayload(
      */
     val correlationId: String? = null,
 ) : CustomBaseModel() {
+    init {
+        PyWarnings.warn(ExperimentalWarning("HtmlWidgetPayload is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -198,7 +214,7 @@ open class HtmlWidgetPayload(
     companion object {
         fun modelValidate(data: Map<String, Any?>): HtmlWidgetPayload {
             val (has0, raw0) = pyLookupField(data, "type")
-            val field0 = if (has0) pyRequireString(raw0, "type") else "widget/mcp-ui"
+            val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("widget/mcp-ui")) else "widget/mcp-ui"
             val (has1, raw1) = pyLookupField(data, "name")
             if (!has1) throw PyValidationException("Missing required field: name")
             val field1 = pyRequireString(raw1, "name")

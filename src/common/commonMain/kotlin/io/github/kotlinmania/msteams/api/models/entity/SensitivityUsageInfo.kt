@@ -21,25 +21,25 @@ open class SensitivityUsageInfo(
     /**
      * The schema.org type. Defaults to 'CreativeWork'.
      */
-    val atType: String = "CreativeWork",
+    open val atType: String = "CreativeWork",
     /**
      * The Purview sensitivity label ID, a GUID such as `00000000-0000-0000-0000-000000000000`.
      * Teams resolves the label's display name and description from this ID.
      */
-    val atId: String,
+    open val atId: String,
     /**
      * Display name of the label. Used as a fallback when Teams cannot resolve `at_id`.
      */
-    val name: String? = null,
+    open val name: String? = null,
     /**
      * Description of the label.
      */
-    val description: String? = null,
+    open val description: String? = null,
     /**
      * Priority of the label, used to pick the most restrictive label.
      * Applies to the message-level label and requires `at_id`.
      */
-    val position: Int? = null,
+    open val position: Int? = null,
 ) : CustomBaseModel() {
     override fun modelDump(
         byAlias: Boolean,

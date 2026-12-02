@@ -6,12 +6,15 @@ package io.github.kotlinmania.msteams.api.models.htmlwidget
 // Licensed under the MIT License.
 
 import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.PyWarnings
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.msteams.common.ExperimentalWarning
 
 // py experimental: ExperimentalTeamsHtmlWidget
+
 /**
  * A request from a widget to call a tool on the bot.
  * Sent as the value of an htmlwidget/calltool invoke activity.
@@ -31,6 +34,10 @@ open class CallToolRequest(
      */
     val arguments: Any? = null,
 ) : CustomBaseModel() {
+    init {
+        PyWarnings.warn(ExperimentalWarning("CallToolRequest is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,

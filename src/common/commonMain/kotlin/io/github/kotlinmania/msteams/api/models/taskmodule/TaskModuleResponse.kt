@@ -7,6 +7,7 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalModel
+import io.github.kotlinmania.kmpy.lang.pyOptionalModelUnion2
 import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CacheInfo
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
@@ -37,7 +38,7 @@ open class TaskModuleResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TaskModuleResponse {
             val (has0, raw0) = pyLookupField(data, "task")
-            val field0 = if (has0) raw0 else null
+            val field0 = if (has0) pyOptionalModelUnion2(raw0, "task", "TaskModuleContinueResponse | TaskModuleMessageResponse", TaskModuleContinueResponse::modelValidate, TaskModuleMessageResponse::modelValidate) else null
             val (has1, raw1) = pyLookupField(data, "cache_info", "cacheInfo")
             val field1 = if (has1) pyOptionalModel(raw1, "cache_info", "CacheInfo", CacheInfo::modelValidate) else null
             return TaskModuleResponse(
