@@ -130,3 +130,12 @@ if (localTeamsCommon.resolve("settings.gradle.kts").isFile) {
         }
     }
 }
+
+val localPyJwt = settingsDir.resolve("../kmpy-pyjwt")
+if (localPyJwt.resolve("settings.gradle.kts").isFile) {
+    includeBuild(localPyJwt) {
+        dependencySubstitution {
+            substitute(module("io.github.kotlinmania:kmpy-pyjwt")).using(project(":"))
+        }
+    }
+}

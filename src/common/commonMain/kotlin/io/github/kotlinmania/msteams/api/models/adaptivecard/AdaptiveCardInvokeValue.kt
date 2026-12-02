@@ -7,10 +7,12 @@ package io.github.kotlinmania.msteams.api.models.adaptivecard
 
 import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
 import io.github.kotlinmania.kmpy.lang.pyOptionalString
 import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.kmpy.lang.pyRequireModel
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.msteams.api.models.tokenexchange.TokenExchangeInvokeRequest
 
 typealias AdaptiveCardInvokeTrigger = String
 
@@ -54,7 +56,7 @@ open class AdaptiveCardInvokeValue(
             if (!has0) throw PyValidationException("Missing required field: action")
             val field0 = pyRequireModel(raw0, "action", "AdaptiveCardInvokeAction", AdaptiveCardInvokeAction::modelValidate)
             val (has1, raw1) = pyLookupField(data, "authentication")
-            val field1 = if (has1) raw1?.let { it as? AdaptiveCardAuthentication ?: throw PyValidationException("Field 'authentication' expected AdaptiveCardAuthentication") } else null
+            val field1 = if (has1) pyOptionalModel(raw1, "authentication", "TokenExchangeInvokeRequest", TokenExchangeInvokeRequest::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "state")
             val field2 = if (has2) pyOptionalString(raw2, "state") else null
             val (has3, raw3) = pyLookupField(data, "trigger")

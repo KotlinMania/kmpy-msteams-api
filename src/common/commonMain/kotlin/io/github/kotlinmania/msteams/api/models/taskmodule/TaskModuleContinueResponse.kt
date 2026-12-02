@@ -20,7 +20,7 @@ open class TaskModuleContinueResponse(
     /**
      * The JSON for the Adaptive card to appear in the task module.
      */
-    val value: TaskModuleTaskInfo? = null,
+    val value: Any? = null,
 ) : TaskModuleResponseBase(type = type) {
     override fun modelDump(
         byAlias: Boolean,

@@ -84,7 +84,7 @@ open class Account(
             if (agenticAppBlueprintId == null) {
                 return null
             }
-            return AgenticIdentity(agenticAppBlueprintId = agenticAppBlueprintId, agenticAppId = agenticAppId, agenticUserId = agenticUserId, tenantId = tenantId)
+            return AgenticIdentity(agenticAppBlueprintId = checkNotNull(agenticAppBlueprintId), agenticAppId = agenticAppId, agenticUserId = agenticUserId, tenantId = tenantId)
         }
 
     override fun modelDump(

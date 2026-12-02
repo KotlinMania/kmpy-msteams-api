@@ -10,6 +10,7 @@ modules=(
     api/auth/caller.py
     api/auth/cloud_environment.py
     api/auth/credentials.py
+    api/auth/json_web_token.py
     api/auth/token.py
     api/models/account.py
     api/models/action.py

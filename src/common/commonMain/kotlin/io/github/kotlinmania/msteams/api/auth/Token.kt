@@ -42,7 +42,7 @@ interface TokenProtocol {
     /**
      * The expiration of the token since epoch in milliseconds.
      */
-    val expiration: Int?
+    val expiration: Long?
 
     /**
      * Check if the token is expired.

@@ -17,16 +17,16 @@ typealias TokenScope = Any
 
 typealias TokenValue = Any?
 
-typealias TokenResult = Any
+typealias TokenResult = Any?
 
-typealias BasicTokenProvider = (TokenScope, String?) -> TokenResult
+typealias BasicTokenProvider = (Any, String?) -> Any?
 
 /**
  * Named token capabilities for apps that need more than app-only tokens.
  */
 interface TokenProviderProtocol {
     // py name: get_app_token
-    fun getAppToken(scope: String, tenantId: String?): TokenResult
+    fun getAppToken(scope: String, tenantId: String?): Any?
 }
 
 /**
@@ -34,7 +34,7 @@ interface TokenProviderProtocol {
  */
 interface AgenticUserTokenProviderProtocol : TokenProviderProtocol {
     // py name: get_agentic_user_token
-    fun getAgenticUserToken(scope: String, agenticAppId: String, agenticUserId: String, tenantId: String?): TokenResult
+    fun getAgenticUserToken(scope: String, agenticAppId: String, agenticUserId: String, tenantId: String?): Any?
 }
 
 /**
@@ -42,7 +42,7 @@ interface AgenticUserTokenProviderProtocol : TokenProviderProtocol {
  */
 interface AgenticAppTokenProviderProtocol : TokenProviderProtocol {
     // py name: get_agentic_app_token
-    fun getAgenticAppToken(scope: String, agenticAppId: String, tenantId: String?): TokenResult
+    fun getAgenticAppToken(scope: String, agenticAppId: String, tenantId: String?): Any?
 }
 
 typealias TokenProvider = Any
@@ -109,7 +109,7 @@ open class TokenCredentials(
     /**
      * A callable for app-only tokens, or a named token provider for app-only and agentic grants.
      */
-    val token: TokenProvider,
+    val token: Any,
 ) : CustomBaseModel() {
     override fun modelDump(
         byAlias: Boolean,
