@@ -22,11 +22,11 @@ open class ChannelData(
     /**
      * Information about the channel in which the message was sent.
      */
-    val channel: ChannelInfo? = null,
+    open val channel: ChannelInfo? = null,
     /**
      * Information about the app that sent the message.
      */
-    val app: AppInfo? = null,
+    open val app: AppInfo? = null,
     /**
      * Information about the chat scope that contains the activity.
      *
@@ -40,7 +40,7 @@ open class ChannelData(
      * This API is in preview and may change in the future.
      * Diagnostic: ExperimentalTeamsThreading
      */
-    val chat: ChatInfo? = null,
+    open val chat: ChatInfo? = null,
     /**
      * The reply chain (thread) the activity belongs to, identified by its root message.
      *
@@ -51,31 +51,31 @@ open class ChannelData(
      * This API is in preview and may change in the future.
      * Diagnostic: ExperimentalTeamsThreading
      */
-    val replyChain: ReplyChainInfo? = null,
+    open val replyChain: ReplyChainInfo? = null,
     /**
      * Type of event.
      */
-    val eventType: String? = null,
+    open val eventType: String? = null,
     /**
      * Information about the team in which the message was sent.
      */
-    val team: TeamInfo? = null,
+    open val team: TeamInfo? = null,
     /**
      * Notification settings for the message.
      */
-    val notification: NotificationInfo? = null,
+    open val notification: NotificationInfo? = null,
     /**
      * Information about the tenant in which the message was sent.
      */
-    val tenant: TenantInfo? = null,
+    open val tenant: TenantInfo? = null,
     /**
      * Information about the tenant in which the message was sent.
      */
-    val meeting: MeetingInfo? = null,
+    open val meeting: MeetingInfo? = null,
     /**
      * Information about the settings in which the message was sent.
      */
-    val settings: ChannelDataSettings? = null,
+    open val settings: ChannelDataSettings? = null,
     /**
      * Where the activity was fired or invoked from.
      *
@@ -86,30 +86,30 @@ open class ChannelData(
      * This API is in preview and may change in the future.
      * Diagnostic: ExperimentalTeamsThreading
      */
-    val source: SourceInfo? = null,
+    open val source: SourceInfo? = null,
     /**
      * Legacy feedback loop flag. Setting this to True is equivalent to feedback_loop=FeedbackLoop(type="default").
      * Recommended to use feedback_loop directly. This field is normalized on model creation.
      */
-    var feedbackLoopEnabled: Boolean? = null,
+    open var feedbackLoopEnabled: Boolean? = null,
     /**
      * Feedback loop configuration. Set type to 'custom' to show a task module dialog.
      * Set to 'default' otherwise for standard feedback handling.
      */
-    var feedbackLoop: FeedbackLoop? = null,
+    open var feedbackLoop: FeedbackLoop? = null,
     /**
      * ID of the stream. Assigned after the initial update is sent.
      */
-    val streamId: String? = null,
+    open var streamId: String? = null,
     /**
      * The type of message being sent.
      */
-    val streamType: StreamType? = null,
+    open var streamType: StreamType? = null,
     /**
      * Sequence number of the message in the stream. Starts at 1 for the first message and
      * increments from there.
      */
-    val streamSequence: Int? = null,
+    open var streamSequence: Int? = null,
 ) : CustomBaseModel() {
     init {
         normalizeFeedback()
@@ -128,6 +128,41 @@ open class ChannelData(
             feedbackLoopEnabled = null
         }
         return this
+    }
+
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "channel" -> channel
+            "app" -> app
+            "chat" -> chat
+            "reply_chain", "replyChain" -> replyChain
+            "event_type", "eventType" -> eventType
+            "team" -> team
+            "notification" -> notification
+            "tenant" -> tenant
+            "meeting" -> meeting
+            "settings" -> settings
+            "source" -> source
+            "feedback_loop_enabled", "feedbackLoopEnabled" -> feedbackLoopEnabled
+            "feedback_loop", "feedbackLoop" -> feedbackLoop
+            "stream_id", "streamId" -> streamId
+            "stream_type", "streamType" -> streamType
+            "stream_sequence", "streamSequence" -> streamSequence
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        when (name) {
+            "feedback_loop_enabled", "feedbackLoopEnabled" -> feedbackLoopEnabled = pyOptionalBool(value, "feedback_loop_enabled")
+            "feedback_loop", "feedbackLoop" -> feedbackLoop = pyOptionalModel(value, "feedback_loop", "FeedbackLoop", FeedbackLoop::modelValidate)
+            "stream_id", "streamId" -> streamId = pyOptionalString(value, "stream_id")
+            "stream_type", "streamType" -> streamType = pyOptionalString(value, "stream_type")
+            "stream_sequence", "streamSequence" -> streamSequence = pyOptionalInt(value, "stream_sequence")
+            else -> super.pySetAttr(name, value)
+        }
     }
 
     override fun modelDump(
@@ -151,6 +186,9 @@ open class ChannelData(
         pyPutDump(result, if (byAlias) "streamId" else "stream_id", streamId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "streamType" else "stream_type", streamType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "streamSequence" else "stream_sequence", streamSequence, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -188,24 +226,61 @@ open class ChannelData(
             val field14 = if (has14) pyOptionalString(raw14, "stream_type") else null
             val (has15, raw15) = pyLookupField(data, "stream_sequence", "streamSequence")
             val field15 = if (has15) pyOptionalInt(raw15, "stream_sequence") else null
-            return ChannelData(
-                channel = field0,
-                app = field1,
-                chat = field2,
-                replyChain = field3,
-                eventType = field4,
-                team = field5,
-                notification = field6,
-                tenant = field7,
-                meeting = field8,
-                settings = field9,
-                source = field10,
-                feedbackLoopEnabled = field11,
-                feedbackLoop = field12,
-                streamId = field13,
-                streamType = field14,
-                streamSequence = field15,
-            )
+            val knownKeys =
+                setOf(
+                    "channel",
+                    "app",
+                    "chat",
+                    "reply_chain",
+                    "replyChain",
+                    "event_type",
+                    "eventType",
+                    "team",
+                    "notification",
+                    "tenant",
+                    "meeting",
+                    "settings",
+                    "source",
+                    "feedback_loop_enabled",
+                    "feedbackLoopEnabled",
+                    "feedback_loop",
+                    "feedbackLoop",
+                    "stream_id",
+                    "streamId",
+                    "stream_type",
+                    "streamType",
+                    "stream_sequence",
+                    "streamSequence",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ChannelData(
+                    channel = field0,
+                    app = field1,
+                    chat = field2,
+                    replyChain = field3,
+                    eventType = field4,
+                    team = field5,
+                    notification = field6,
+                    tenant = field7,
+                    meeting = field8,
+                    settings = field9,
+                    source = field10,
+                    feedbackLoopEnabled = field11,
+                    feedbackLoop = field12,
+                    streamId = field13,
+                    streamType = field14,
+                    streamSequence = field15,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -22,12 +22,28 @@ open class TabResponseCard(
      */
     val card: Map<String, Any?>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "card" -> card
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "card", card, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -36,9 +52,24 @@ open class TabResponseCard(
             val (has0, raw0) = pyLookupField(data, "card")
             if (!has0) throw PyValidationException("Missing required field: card")
             val field0 = pyRequireMap(raw0, "card")
-            return TabResponseCard(
-                card = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "card",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TabResponseCard(
+                    card = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -52,12 +83,28 @@ open class TabResponseCards(
      */
     val cards: List<TabResponseCard>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "cards" -> cards
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "cards", cards, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -66,9 +113,24 @@ open class TabResponseCards(
             val (has0, raw0) = pyLookupField(data, "cards")
             if (!has0) throw PyValidationException("Missing required field: cards")
             val field0 = pyRequireList(raw0, "cards").map { item -> pyRequireModel(item, "cards", "TabResponseCard", TabResponseCard::modelValidate) }
-            return TabResponseCards(
-                cards = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "cards",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TabResponseCards(
+                    cards = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

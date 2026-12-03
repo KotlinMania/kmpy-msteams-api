@@ -38,6 +38,20 @@ open class CallToolRequest(
         PyWarnings.warn(ExperimentalWarning("CallToolRequest is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "name" -> this.name
+            "arguments" -> arguments
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -45,6 +59,9 @@ open class CallToolRequest(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, "arguments", arguments, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -55,10 +72,26 @@ open class CallToolRequest(
             val field0 = pyRequireString(raw0, "name")
             val (has1, raw1) = pyLookupField(data, "arguments")
             val field1 = if (has1) raw1 else null
-            return CallToolRequest(
-                name = field0,
-                arguments = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "name",
+                    "arguments",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                CallToolRequest(
+                    name = field0,
+                    arguments = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

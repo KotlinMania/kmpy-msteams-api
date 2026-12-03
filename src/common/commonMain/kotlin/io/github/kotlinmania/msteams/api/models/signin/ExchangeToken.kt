@@ -29,6 +29,21 @@ open class SignInExchangeToken(
      */
     val connectionName: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "token" -> token
+            "connection_name", "connectionName" -> connectionName
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -37,6 +52,9 @@ open class SignInExchangeToken(
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "token", token, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,29 @@ open class SignInExchangeToken(
             val (has2, raw2) = pyLookupField(data, "connection_name", "connectionName")
             if (!has2) throw PyValidationException("Missing required field: connection_name")
             val field2 = pyRequireString(raw2, "connection_name")
-            return SignInExchangeToken(
-                id = field0,
-                token = field1,
-                connectionName = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "token",
+                    "connection_name",
+                    "connectionName",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SignInExchangeToken(
+                    id = field0,
+                    token = field1,
+                    connectionName = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

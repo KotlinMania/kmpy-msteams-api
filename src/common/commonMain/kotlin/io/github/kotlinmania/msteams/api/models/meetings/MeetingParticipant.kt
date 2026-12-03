@@ -33,6 +33,21 @@ open class MeetingParticipant(
      */
     val conversation: ConversationAccount? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "user" -> user
+            "meeting" -> meeting
+            "conversation" -> conversation
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -41,6 +56,9 @@ open class MeetingParticipant(
         pyPutDump(result, "user", user, byAlias, excludeNone)
         pyPutDump(result, "meeting", meeting, byAlias, excludeNone)
         pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -52,11 +70,28 @@ open class MeetingParticipant(
             val field1 = if (has1) pyOptionalModel(raw1, "meeting", "Meeting", Meeting::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "conversation")
             val field2 = if (has2) pyOptionalModel(raw2, "conversation", "ConversationAccount", ConversationAccount::modelValidate) else null
-            return MeetingParticipant(
-                user = field0,
-                meeting = field1,
-                conversation = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "user",
+                    "meeting",
+                    "conversation",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingParticipant(
+                    user = field0,
+                    meeting = field1,
+                    conversation = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

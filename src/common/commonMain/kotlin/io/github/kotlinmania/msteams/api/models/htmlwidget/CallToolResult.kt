@@ -31,6 +31,20 @@ open class McpUiTextContent(
      */
     val text: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "text" -> text
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +52,9 @@ open class McpUiTextContent(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "text", text, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -48,10 +65,26 @@ open class McpUiTextContent(
             val (has1, raw1) = pyLookupField(data, "text")
             if (!has1) throw PyValidationException("Missing required field: text")
             val field1 = pyRequireString(raw1, "text")
-            return McpUiTextContent(
-                type = field0,
-                text = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "text",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                McpUiTextContent(
+                    type = field0,
+                    text = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -73,6 +106,21 @@ open class McpUiImageContent(
      */
     val mimeType: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "data" -> data
+            "mime_type", "mimeType" -> mimeType
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -81,6 +129,9 @@ open class McpUiImageContent(
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "data", data, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "mimeType" else "mime_type", mimeType, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -94,11 +145,29 @@ open class McpUiImageContent(
             val (has2, raw2) = pyLookupField(data, "mime_type", "mimeType")
             if (!has2) throw PyValidationException("Missing required field: mime_type")
             val field2 = pyRequireString(raw2, "mime_type")
-            return McpUiImageContent(
-                type = field0,
-                data = field1,
-                mimeType = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "data",
+                    "mime_type",
+                    "mimeType",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                McpUiImageContent(
+                    type = field0,
+                    data = field1,
+                    mimeType = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -120,6 +189,21 @@ open class McpUiAudioContent(
      */
     val mimeType: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "data" -> data
+            "mime_type", "mimeType" -> mimeType
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -128,6 +212,9 @@ open class McpUiAudioContent(
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "data", data, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "mimeType" else "mime_type", mimeType, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -141,11 +228,29 @@ open class McpUiAudioContent(
             val (has2, raw2) = pyLookupField(data, "mime_type", "mimeType")
             if (!has2) throw PyValidationException("Missing required field: mime_type")
             val field2 = pyRequireString(raw2, "mime_type")
-            return McpUiAudioContent(
-                type = field0,
-                data = field1,
-                mimeType = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "data",
+                    "mime_type",
+                    "mimeType",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                McpUiAudioContent(
+                    type = field0,
+                    data = field1,
+                    mimeType = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -163,6 +268,20 @@ open class McpUiResourceContent(
      */
     val resource: Map<String, Any?>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "resource" -> resource
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -170,6 +289,9 @@ open class McpUiResourceContent(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "resource", resource, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -180,10 +302,26 @@ open class McpUiResourceContent(
             val (has1, raw1) = pyLookupField(data, "resource")
             if (!has1) throw PyValidationException("Missing required field: resource")
             val field1 = pyRequireMap(raw1, "resource")
-            return McpUiResourceContent(
-                type = field0,
-                resource = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "resource",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                McpUiResourceContent(
+                    type = field0,
+                    resource = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -232,6 +370,21 @@ open class McpUiCallToolResult(
         PyWarnings.warn(ExperimentalWarning("McpUiCallToolResult is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "content" -> content
+            "structured_content", "structuredContent" -> structuredContent
+            "is_error", "isError" -> isError
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -240,6 +393,9 @@ open class McpUiCallToolResult(
         pyPutDump(result, "content", content, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "structuredContent" else "structured_content", structuredContent, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "isError" else "is_error", isError, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -260,11 +416,30 @@ open class McpUiCallToolResult(
             val field1 = if (has1) defaultStructuredContent(raw1) else emptyMap<String, Any?>()
             val (has2, raw2) = pyLookupField(data, "is_error", "isError")
             val field2 = if (has2) pyRequireBool(defaultIsError(raw2), "is_error") else false
-            return McpUiCallToolResult(
-                content = field0,
-                structuredContent = field1,
-                isError = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "content",
+                    "structured_content",
+                    "structuredContent",
+                    "is_error",
+                    "isError",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                McpUiCallToolResult(
+                    content = field0,
+                    structuredContent = field1,
+                    isError = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -292,6 +467,20 @@ open class HtmlWidgetCallToolResponse(
         PyWarnings.warn(ExperimentalWarning("HtmlWidgetCallToolResponse is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "response_type", "responseType" -> responseType
+            "call_tool_result", "callToolResult" -> callToolResult
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -299,6 +488,9 @@ open class HtmlWidgetCallToolResponse(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "responseType" else "response_type", responseType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "callToolResult" else "call_tool_result", callToolResult, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -309,10 +501,28 @@ open class HtmlWidgetCallToolResponse(
             val (has1, raw1) = pyLookupField(data, "call_tool_result", "callToolResult")
             if (!has1) throw PyValidationException("Missing required field: call_tool_result")
             val field1 = pyRequireModel(raw1, "call_tool_result", "McpUiCallToolResult", McpUiCallToolResult::modelValidate)
-            return HtmlWidgetCallToolResponse(
-                responseType = field0,
-                callToolResult = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "response_type",
+                    "responseType",
+                    "call_tool_result",
+                    "callToolResult",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                HtmlWidgetCallToolResponse(
+                    responseType = field0,
+                    callToolResult = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

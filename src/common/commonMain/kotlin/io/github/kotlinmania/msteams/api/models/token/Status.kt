@@ -33,6 +33,22 @@ open class TokenStatus(
      */
     val serviceProviderDisplayName: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "channel_id", "channelId" -> channelId
+            "connection_name", "connectionName" -> connectionName
+            "has_token", "hasToken" -> hasToken
+            "service_provider_display_name", "serviceProviderDisplayName" -> serviceProviderDisplayName
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -42,6 +58,9 @@ open class TokenStatus(
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "hasToken" else "has_token", hasToken, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "serviceProviderDisplayName" else "service_provider_display_name", serviceProviderDisplayName, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -59,12 +78,34 @@ open class TokenStatus(
             val (has3, raw3) = pyLookupField(data, "service_provider_display_name", "serviceProviderDisplayName")
             if (!has3) throw PyValidationException("Missing required field: service_provider_display_name")
             val field3 = pyRequireString(raw3, "service_provider_display_name")
-            return TokenStatus(
-                channelId = field0,
-                connectionName = field1,
-                hasToken = field2,
-                serviceProviderDisplayName = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "channel_id",
+                    "channelId",
+                    "connection_name",
+                    "connectionName",
+                    "has_token",
+                    "hasToken",
+                    "service_provider_display_name",
+                    "serviceProviderDisplayName",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenStatus(
+                    channelId = field0,
+                    connectionName = field1,
+                    hasToken = field2,
+                    serviceProviderDisplayName = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

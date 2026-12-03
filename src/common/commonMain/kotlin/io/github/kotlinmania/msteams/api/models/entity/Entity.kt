@@ -36,7 +36,7 @@ fun entityDiscriminator(value: Any?): String {
                 return "sensitiveUsage"
             }
             val additionalType: Any? = (data["additionalType"] ?: data["additional_type"])
-            if (additionalType is List<*> && "AIGeneratedContent" in (additionalType as Iterable<*>)) {
+            if (additionalType is List<*> && "AIGeneratedContent" in additionalType) {
                 return "aiMessage"
             }
         }

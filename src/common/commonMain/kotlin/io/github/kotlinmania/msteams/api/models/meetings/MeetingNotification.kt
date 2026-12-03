@@ -37,6 +37,22 @@ open class MeetingNotificationSurface(
      */
     val tabEntityId: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "surface" -> surface
+            "content_type", "contentType" -> contentType
+            "content" -> content
+            "tab_entity_id", "tabEntityId" -> tabEntityId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -46,6 +62,9 @@ open class MeetingNotificationSurface(
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tabEntityId" else "tab_entity_id", tabEntityId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -60,12 +79,32 @@ open class MeetingNotificationSurface(
             val field2 = if (has2) pyOptionalMap(raw2, "content") else null
             val (has3, raw3) = pyLookupField(data, "tab_entity_id", "tabEntityId")
             val field3 = if (has3) pyOptionalString(raw3, "tab_entity_id") else null
-            return MeetingNotificationSurface(
-                surface = field0,
-                contentType = field1,
-                content = field2,
-                tabEntityId = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "surface",
+                    "content_type",
+                    "contentType",
+                    "content",
+                    "tab_entity_id",
+                    "tabEntityId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingNotificationSurface(
+                    surface = field0,
+                    contentType = field1,
+                    content = field2,
+                    tabEntityId = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -83,6 +122,20 @@ open class MeetingNotificationValue(
      */
     val surfaces: List<MeetingNotificationSurface>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "recipients" -> recipients
+            "surfaces" -> surfaces
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -90,6 +143,9 @@ open class MeetingNotificationValue(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "recipients", recipients, byAlias, excludeNone)
         pyPutDump(result, "surfaces", surfaces, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -101,10 +157,26 @@ open class MeetingNotificationValue(
             val (has1, raw1) = pyLookupField(data, "surfaces")
             if (!has1) throw PyValidationException("Missing required field: surfaces")
             val field1 = pyRequireList(raw1, "surfaces").map { item -> pyRequireModel(item, "surfaces", "MeetingNotificationSurface", MeetingNotificationSurface::modelValidate) }
-            return MeetingNotificationValue(
-                recipients = field0,
-                surfaces = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "recipients",
+                    "surfaces",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingNotificationValue(
+                    recipients = field0,
+                    surfaces = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -122,6 +194,20 @@ open class MeetingNotificationParams(
      */
     val value: MeetingNotificationValue,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "value" -> value
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -129,6 +215,9 @@ open class MeetingNotificationParams(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -139,10 +228,26 @@ open class MeetingNotificationParams(
             val (has1, raw1) = pyLookupField(data, "value")
             if (!has1) throw PyValidationException("Missing required field: value")
             val field1 = pyRequireModel(raw1, "value", "MeetingNotificationValue", MeetingNotificationValue::modelValidate)
-            return MeetingNotificationParams(
-                type = field0,
-                value = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "value",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingNotificationParams(
+                    type = field0,
+                    value = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -164,6 +269,21 @@ open class MeetingNotificationRecipientFailure(
      */
     val failureReason: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "recipient_mri", "recipientMri" -> recipientMri
+            "error_code", "errorCode" -> errorCode
+            "failure_reason", "failureReason" -> failureReason
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -172,6 +292,9 @@ open class MeetingNotificationRecipientFailure(
         pyPutDump(result, if (byAlias) "recipientMri" else "recipient_mri", recipientMri, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "errorCode" else "error_code", errorCode, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "failureReason" else "failure_reason", failureReason, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -183,11 +306,31 @@ open class MeetingNotificationRecipientFailure(
             val field1 = if (has1) pyOptionalString(raw1, "error_code") else null
             val (has2, raw2) = pyLookupField(data, "failure_reason", "failureReason")
             val field2 = if (has2) pyOptionalString(raw2, "failure_reason") else null
-            return MeetingNotificationRecipientFailure(
-                recipientMri = field0,
-                errorCode = field1,
-                failureReason = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "recipient_mri",
+                    "recipientMri",
+                    "error_code",
+                    "errorCode",
+                    "failure_reason",
+                    "failureReason",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingNotificationRecipientFailure(
+                    recipientMri = field0,
+                    errorCode = field1,
+                    failureReason = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -202,12 +345,28 @@ open class MeetingNotificationResponse(
      */
     val recipientsFailureInfo: List<MeetingNotificationRecipientFailure>? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "recipients_failure_info", "recipientsFailureInfo" -> recipientsFailureInfo
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "recipientsFailureInfo" else "recipients_failure_info", recipientsFailureInfo, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -215,9 +374,25 @@ open class MeetingNotificationResponse(
         fun modelValidate(data: Map<String, Any?>): MeetingNotificationResponse {
             val (has0, raw0) = pyLookupField(data, "recipients_failure_info", "recipientsFailureInfo")
             val field0 = if (has0) pyOptionalList(raw0, "recipients_failure_info")?.map { item -> pyRequireModel(item, "recipients_failure_info", "MeetingNotificationRecipientFailure", MeetingNotificationRecipientFailure::modelValidate) } else null
-            return MeetingNotificationResponse(
-                recipientsFailureInfo = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "recipients_failure_info",
+                    "recipientsFailureInfo",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingNotificationResponse(
+                    recipientsFailureInfo = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

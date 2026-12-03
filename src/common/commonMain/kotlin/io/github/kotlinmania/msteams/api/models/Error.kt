@@ -25,6 +25,20 @@ open class InnerHttpError(
      */
     val body: Any?,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "status_code", "statusCode" -> statusCode
+            "body" -> body
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -32,6 +46,9 @@ open class InnerHttpError(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "body", body, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -42,10 +59,27 @@ open class InnerHttpError(
             val field0 = pyRequireInt(raw0, "status_code")
             val (has1, raw1) = pyLookupField(data, "body")
             val field1 = if (has1) raw1 else null
-            return InnerHttpError(
-                statusCode = field0,
-                body = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "status_code",
+                    "statusCode",
+                    "body",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                InnerHttpError(
+                    statusCode = field0,
+                    body = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -67,6 +101,21 @@ open class HttpError(
      */
     val innerHttpError: InnerHttpError,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "code" -> code
+            "message" -> message
+            "inner_http_error", "innerHttpError" -> innerHttpError
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -75,6 +124,9 @@ open class HttpError(
         pyPutDump(result, "code", code, byAlias, excludeNone)
         pyPutDump(result, "message", message, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "innerHttpError" else "inner_http_error", innerHttpError, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -89,11 +141,29 @@ open class HttpError(
             val (has2, raw2) = pyLookupField(data, "inner_http_error", "innerHttpError")
             if (!has2) throw PyValidationException("Missing required field: inner_http_error")
             val field2 = pyRequireModel(raw2, "inner_http_error", "InnerHttpError", InnerHttpError::modelValidate)
-            return HttpError(
-                code = field0,
-                message = field1,
-                innerHttpError = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "code",
+                    "message",
+                    "inner_http_error",
+                    "innerHttpError",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                HttpError(
+                    code = field0,
+                    message = field1,
+                    innerHttpError = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -107,12 +177,28 @@ open class ErrorResponse(
      */
     val error: HttpError,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "error" -> error
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "error", error, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -121,9 +207,24 @@ open class ErrorResponse(
             val (has0, raw0) = pyLookupField(data, "error")
             if (!has0) throw PyValidationException("Missing required field: error")
             val field0 = pyRequireModel(raw0, "error", "HttpError", HttpError::modelValidate)
-            return ErrorResponse(
-                error = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "error",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ErrorResponse(
+                    error = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -28,6 +28,21 @@ open class MessageFrom(
      */
     val conversation: MessageConversation? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "user" -> user
+            "application" -> application
+            "conversation" -> conversation
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +51,9 @@ open class MessageFrom(
         pyPutDump(result, "user", user, byAlias, excludeNone)
         pyPutDump(result, "application", application, byAlias, excludeNone)
         pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -47,11 +65,28 @@ open class MessageFrom(
             val field1 = if (has1) pyOptionalModel(raw1, "application", "MessageApp", MessageApp::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "conversation")
             val field2 = if (has2) pyOptionalModel(raw2, "conversation", "MessageConversation", MessageConversation::modelValidate) else null
-            return MessageFrom(
-                user = field0,
-                application = field1,
-                conversation = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "user",
+                    "application",
+                    "conversation",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessageFrom(
+                    user = field0,
+                    application = field1,
+                    conversation = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

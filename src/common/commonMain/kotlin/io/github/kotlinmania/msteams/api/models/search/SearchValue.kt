@@ -29,6 +29,20 @@ open class SearchInvokeOptions(
      */
     val top: Int? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "skip" -> skip
+            "top" -> top
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +50,9 @@ open class SearchInvokeOptions(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "skip", skip, byAlias, excludeNone)
         pyPutDump(result, "top", top, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -45,10 +62,26 @@ open class SearchInvokeOptions(
             val field0 = if (has0) pyOptionalInt(raw0, "skip") else null
             val (has1, raw1) = pyLookupField(data, "top")
             val field1 = if (has1) pyOptionalInt(raw1, "top") else null
-            return SearchInvokeOptions(
-                skip = field0,
-                top = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "skip",
+                    "top",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SearchInvokeOptions(
+                    skip = field0,
+                    top = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -81,6 +114,23 @@ open class SearchInvokeValue(
      */
     val dataset: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "kind" -> kind
+            "query_text", "queryText" -> queryText
+            "query_options", "queryOptions" -> queryOptions
+            "context" -> context
+            "dataset" -> dataset
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -91,6 +141,9 @@ open class SearchInvokeValue(
         pyPutDump(result, if (byAlias) "queryOptions" else "query_options", queryOptions, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
         pyPutDump(result, "dataset", dataset, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -107,13 +160,34 @@ open class SearchInvokeValue(
             val field3 = if (has3) raw3 else null
             val (has4, raw4) = pyLookupField(data, "dataset")
             val field4 = if (has4) pyOptionalString(raw4, "dataset") else null
-            return SearchInvokeValue(
-                kind = field0,
-                queryText = field1,
-                queryOptions = field2,
-                context = field3,
-                dataset = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "kind",
+                    "query_text",
+                    "queryText",
+                    "query_options",
+                    "queryOptions",
+                    "context",
+                    "dataset",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SearchInvokeValue(
+                    kind = field0,
+                    queryText = field1,
+                    queryOptions = field2,
+                    context = field3,
+                    dataset = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

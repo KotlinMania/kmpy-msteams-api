@@ -24,6 +24,20 @@ open class TaskModuleMessageResponse(
      */
     val value: String,
 ) : TaskModuleResponseBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "value" -> value
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -31,6 +45,9 @@ open class TaskModuleMessageResponse(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -41,10 +58,26 @@ open class TaskModuleMessageResponse(
             val (has1, raw1) = pyLookupField(data, "value")
             if (!has1) throw PyValidationException("Missing required field: value")
             val field1 = pyRequireString(raw1, "value")
-            return TaskModuleMessageResponse(
-                type = field0,
-                value = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "value",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TaskModuleMessageResponse(
+                    type = field0,
+                    value = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

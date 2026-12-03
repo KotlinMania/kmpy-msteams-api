@@ -41,6 +41,23 @@ open class BaseTaskModuleTaskInfo(
      */
     open val completionBotId: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "title" -> title
+            "height" -> height
+            "width" -> width
+            "fallback_url", "fallbackUrl" -> fallbackUrl
+            "completion_bot_id", "completionBotId" -> completionBotId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -51,6 +68,9 @@ open class BaseTaskModuleTaskInfo(
         pyPutDump(result, "width", width, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "fallbackUrl" else "fallback_url", fallbackUrl, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "completionBotId" else "completion_bot_id", completionBotId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -66,13 +86,34 @@ open class BaseTaskModuleTaskInfo(
             val field3 = if (has3) pyOptionalString(raw3, "fallback_url") else null
             val (has4, raw4) = pyLookupField(data, "completion_bot_id", "completionBotId")
             val field4 = if (has4) pyOptionalString(raw4, "completion_bot_id") else null
-            return BaseTaskModuleTaskInfo(
-                title = field0,
-                height = field1,
-                width = field2,
-                fallbackUrl = field3,
-                completionBotId = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "height",
+                    "width",
+                    "fallback_url",
+                    "fallbackUrl",
+                    "completion_bot_id",
+                    "completionBotId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                BaseTaskModuleTaskInfo(
+                    title = field0,
+                    height = field1,
+                    width = field2,
+                    fallbackUrl = field3,
+                    completionBotId = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -91,6 +132,19 @@ open class CardTaskModuleTaskInfo(
      */
     val card: Attachment,
 ) : BaseTaskModuleTaskInfo(title = title, height = height, width = width, fallbackUrl = fallbackUrl, completionBotId = completionBotId) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "card" -> card
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -102,6 +156,9 @@ open class CardTaskModuleTaskInfo(
         pyPutDump(result, if (byAlias) "fallbackUrl" else "fallback_url", fallbackUrl, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "completionBotId" else "completion_bot_id", completionBotId, byAlias, excludeNone)
         pyPutDump(result, "card", card, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -120,14 +177,36 @@ open class CardTaskModuleTaskInfo(
             val (has5, raw5) = pyLookupField(data, "card")
             if (!has5) throw PyValidationException("Missing required field: card")
             val field5 = pyRequireModel(raw5, "card", "Attachment", Attachment::modelValidate)
-            return CardTaskModuleTaskInfo(
-                title = field0,
-                height = field1,
-                width = field2,
-                fallbackUrl = field3,
-                completionBotId = field4,
-                card = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "height",
+                    "width",
+                    "fallback_url",
+                    "fallbackUrl",
+                    "completion_bot_id",
+                    "completionBotId",
+                    "card",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                CardTaskModuleTaskInfo(
+                    title = field0,
+                    height = field1,
+                    width = field2,
+                    fallbackUrl = field3,
+                    completionBotId = field4,
+                    card = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -146,6 +225,19 @@ open class UrlTaskModuleTaskInfo(
      */
     val url: String,
 ) : BaseTaskModuleTaskInfo(title = title, height = height, width = width, fallbackUrl = fallbackUrl, completionBotId = completionBotId) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "url" -> url
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -157,6 +249,9 @@ open class UrlTaskModuleTaskInfo(
         pyPutDump(result, if (byAlias) "fallbackUrl" else "fallback_url", fallbackUrl, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "completionBotId" else "completion_bot_id", completionBotId, byAlias, excludeNone)
         pyPutDump(result, "url", url, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -175,16 +270,38 @@ open class UrlTaskModuleTaskInfo(
             val (has5, raw5) = pyLookupField(data, "url")
             if (!has5) throw PyValidationException("Missing required field: url")
             val field5 = pyRequireString(raw5, "url")
-            return UrlTaskModuleTaskInfo(
-                title = field0,
-                height = field1,
-                width = field2,
-                fallbackUrl = field3,
-                completionBotId = field4,
-                url = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "height",
+                    "width",
+                    "fallback_url",
+                    "fallbackUrl",
+                    "completion_bot_id",
+                    "completionBotId",
+                    "url",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                UrlTaskModuleTaskInfo(
+                    title = field0,
+                    height = field1,
+                    width = field2,
+                    fallbackUrl = field3,
+                    completionBotId = field4,
+                    url = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
 
-typealias TaskModuleTaskInfo = Any
+typealias TaskModuleTaskInfo = BaseTaskModuleTaskInfo

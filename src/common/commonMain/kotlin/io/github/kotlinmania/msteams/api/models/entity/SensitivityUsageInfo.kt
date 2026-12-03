@@ -41,6 +41,23 @@ open class SensitivityUsageInfo(
      */
     open val position: Int? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "at_type", "@type", "atType" -> atType
+            "at_id", "@id", "atId" -> atId
+            "name" -> this.name
+            "description" -> description
+            "position" -> position
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -51,6 +68,9 @@ open class SensitivityUsageInfo(
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, "description", description, byAlias, excludeNone)
         pyPutDump(result, "position", position, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -67,13 +87,34 @@ open class SensitivityUsageInfo(
             val field3 = if (has3) pyOptionalString(raw3, "description") else null
             val (has4, raw4) = pyLookupField(data, "position")
             val field4 = if (has4) pyOptionalInt(raw4, "position") else null
-            return SensitivityUsageInfo(
-                atType = field0,
-                atId = field1,
-                name = field2,
-                description = field3,
-                position = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "at_type",
+                    "@type",
+                    "at_id",
+                    "@id",
+                    "name",
+                    "description",
+                    "position",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SensitivityUsageInfo(
+                    atType = field0,
+                    atId = field1,
+                    name = field2,
+                    description = field3,
+                    position = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

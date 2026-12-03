@@ -37,6 +37,9 @@ open class HeroCard(
         pyPutDump(result, "images", images, byAlias, excludeNone)
         pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
         pyPutDump(result, "tap", tap, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -54,14 +57,34 @@ open class HeroCard(
             val field4 = if (has4) pyOptionalList(raw4, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
             val (has5, raw5) = pyLookupField(data, "tap")
             val field5 = if (has5) pyOptionalModel(raw5, "tap", "CardAction", CardAction::modelValidate) else null
-            return HeroCard(
-                title = field0,
-                subtitle = field1,
-                text = field2,
-                images = field3,
-                buttons = field4,
-                tap = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "subtitle",
+                    "text",
+                    "images",
+                    "buttons",
+                    "tap",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                HeroCard(
+                    title = field0,
+                    subtitle = field1,
+                    text = field2,
+                    images = field3,
+                    buttons = field4,
+                    tap = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

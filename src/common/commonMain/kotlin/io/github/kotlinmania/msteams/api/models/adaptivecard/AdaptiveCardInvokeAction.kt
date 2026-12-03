@@ -37,6 +37,22 @@ open class AdaptiveCardInvokeAction(
      */
     val data: Map<String, Any?>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "id" -> id
+            "verb" -> verb
+            "data" -> data
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -46,6 +62,9 @@ open class AdaptiveCardInvokeAction(
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "verb", verb, byAlias, excludeNone)
         pyPutDump(result, "data", data, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -61,12 +80,30 @@ open class AdaptiveCardInvokeAction(
             val (has3, raw3) = pyLookupField(data, "data")
             if (!has3) throw PyValidationException("Missing required field: data")
             val field3 = pyRequireMap(raw3, "data")
-            return AdaptiveCardInvokeAction(
-                type = field0,
-                id = field1,
-                verb = field2,
-                data = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "id",
+                    "verb",
+                    "data",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                AdaptiveCardInvokeAction(
+                    type = field0,
+                    id = field1,
+                    verb = field2,
+                    data = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

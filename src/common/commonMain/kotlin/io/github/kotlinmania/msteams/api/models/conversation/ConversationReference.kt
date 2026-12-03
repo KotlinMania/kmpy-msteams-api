@@ -52,6 +52,25 @@ open class ConversationReference(
      */
     val serviceUrl: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "activity_id", "activityId" -> activityId
+            "user" -> user
+            "locale" -> locale
+            "bot" -> bot
+            "conversation" -> conversation
+            "channel_id", "channelId" -> channelId
+            "service_url", "serviceUrl" -> serviceUrl
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -64,6 +83,9 @@ open class ConversationReference(
         pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "channelId" else "channel_id", channelId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -87,15 +109,39 @@ open class ConversationReference(
             val (has6, raw6) = pyLookupField(data, "service_url", "serviceUrl")
             if (!has6) throw PyValidationException("Missing required field: service_url")
             val field6 = pyRequireString(raw6, "service_url")
-            return ConversationReference(
-                activityId = field0,
-                user = field1,
-                locale = field2,
-                bot = field3,
-                conversation = field4,
-                channelId = field5,
-                serviceUrl = field6,
-            )
+            val knownKeys =
+                setOf(
+                    "activity_id",
+                    "activityId",
+                    "user",
+                    "locale",
+                    "bot",
+                    "conversation",
+                    "channel_id",
+                    "channelId",
+                    "service_url",
+                    "serviceUrl",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ConversationReference(
+                    activityId = field0,
+                    user = field1,
+                    locale = field2,
+                    bot = field3,
+                    conversation = field4,
+                    channelId = field5,
+                    serviceUrl = field6,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

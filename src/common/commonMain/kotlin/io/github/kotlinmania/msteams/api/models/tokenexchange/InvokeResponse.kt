@@ -28,6 +28,21 @@ open class TokenExchangeInvokeResponse(
      */
     val failureDetail: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "connection_name", "connectionName" -> connectionName
+            "failure_detail", "failureDetail" -> failureDetail
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +51,9 @@ open class TokenExchangeInvokeResponse(
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "failureDetail" else "failure_detail", failureDetail, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,30 @@ open class TokenExchangeInvokeResponse(
             val (has2, raw2) = pyLookupField(data, "failure_detail", "failureDetail")
             if (!has2) throw PyValidationException("Missing required field: failure_detail")
             val field2 = pyRequireString(raw2, "failure_detail")
-            return TokenExchangeInvokeResponse(
-                id = field0,
-                connectionName = field1,
-                failureDetail = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "connection_name",
+                    "connectionName",
+                    "failure_detail",
+                    "failureDetail",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenExchangeInvokeResponse(
+                    id = field0,
+                    connectionName = field1,
+                    failureDetail = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

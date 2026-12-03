@@ -29,6 +29,19 @@ open class ThumbnailCard(
      */
     override val images: List<CardImage>?,
 ) : BasicCard(title = title, subtitle = subtitle, text = text, images = images, buttons = buttons, tap = tap) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "images" -> images
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -40,6 +53,9 @@ open class ThumbnailCard(
         pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
         pyPutDump(result, "tap", tap, byAlias, excludeNone)
         pyPutDump(result, "images", images, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -57,14 +73,34 @@ open class ThumbnailCard(
             val field4 = if (has4) pyOptionalModel(raw4, "tap", "CardAction", CardAction::modelValidate) else null
             val (has5, raw5) = pyLookupField(data, "images")
             val field5 = if (has5) pyOptionalList(raw5, "images")?.map { item -> pyRequireModel(item, "images", "CardImage", CardImage::modelValidate) } else null
-            return ThumbnailCard(
-                title = field0,
-                subtitle = field1,
-                text = field2,
-                buttons = field3,
-                tap = field4,
-                images = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "subtitle",
+                    "text",
+                    "buttons",
+                    "tap",
+                    "images",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ThumbnailCard(
+                    title = field0,
+                    subtitle = field1,
+                    text = field2,
+                    buttons = field3,
+                    tap = field4,
+                    images = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

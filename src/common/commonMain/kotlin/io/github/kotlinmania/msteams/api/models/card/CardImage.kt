@@ -30,6 +30,21 @@ open class CardImage(
      */
     val tap: CardAction? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "url" -> url
+            "alt" -> alt
+            "tap" -> tap
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +53,9 @@ open class CardImage(
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "alt", alt, byAlias, excludeNone)
         pyPutDump(result, "tap", tap, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,28 @@ open class CardImage(
             val field1 = if (has1) pyOptionalString(raw1, "alt") else null
             val (has2, raw2) = pyLookupField(data, "tap")
             val field2 = if (has2) pyOptionalModel(raw2, "tap", "CardAction", CardAction::modelValidate) else null
-            return CardImage(
-                url = field0,
-                alt = field1,
-                tap = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "url",
+                    "alt",
+                    "tap",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                CardImage(
+                    url = field0,
+                    alt = field1,
+                    tap = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

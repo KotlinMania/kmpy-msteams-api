@@ -30,6 +30,21 @@ open class SignInUrlResponse(
      */
     val tokenPostResource: TokenPostResource? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "sign_in_link", "signInLink" -> signInLink
+            "token_exchange_resource", "tokenExchangeResource" -> tokenExchangeResource
+            "token_post_resource", "tokenPostResource" -> tokenPostResource
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +53,9 @@ open class SignInUrlResponse(
         pyPutDump(result, if (byAlias) "signInLink" else "sign_in_link", signInLink, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tokenExchangeResource" else "token_exchange_resource", tokenExchangeResource, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tokenPostResource" else "token_post_resource", tokenPostResource, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -49,11 +67,31 @@ open class SignInUrlResponse(
             val field1 = if (has1) pyOptionalModel(raw1, "token_exchange_resource", "TokenExchangeResource", TokenExchangeResource::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "token_post_resource", "tokenPostResource")
             val field2 = if (has2) pyOptionalModel(raw2, "token_post_resource", "TokenPostResource", TokenPostResource::modelValidate) else null
-            return SignInUrlResponse(
-                signInLink = field0,
-                tokenExchangeResource = field1,
-                tokenPostResource = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "sign_in_link",
+                    "signInLink",
+                    "token_exchange_resource",
+                    "tokenExchangeResource",
+                    "token_post_resource",
+                    "tokenPostResource",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SignInUrlResponse(
+                    signInLink = field0,
+                    tokenExchangeResource = field1,
+                    tokenPostResource = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

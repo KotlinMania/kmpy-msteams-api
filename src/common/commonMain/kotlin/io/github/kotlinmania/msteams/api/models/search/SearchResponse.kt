@@ -29,6 +29,20 @@ open class SearchInvokeResult(
      */
     val value: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "title" -> title
+            "value" -> value
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +50,9 @@ open class SearchInvokeResult(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -47,10 +64,26 @@ open class SearchInvokeResult(
             val (has1, raw1) = pyLookupField(data, "value")
             if (!has1) throw PyValidationException("Missing required field: value")
             val field1 = pyRequireString(raw1, "value")
-            return SearchInvokeResult(
-                title = field0,
-                value = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "value",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SearchInvokeResult(
+                    title = field0,
+                    value = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -64,12 +97,28 @@ open class SearchInvokeResponseValue(
      */
     val results: List<SearchInvokeResult>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "results" -> results
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "results", results, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -78,9 +127,24 @@ open class SearchInvokeResponseValue(
             val (has0, raw0) = pyLookupField(data, "results")
             if (!has0) throw PyValidationException("Missing required field: results")
             val field0 = pyRequireList(raw0, "results").map { item -> pyRequireModel(item, "results", "SearchInvokeResult", SearchInvokeResult::modelValidate) }
-            return SearchInvokeResponseValue(
-                results = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "results",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SearchInvokeResponseValue(
+                    results = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -103,6 +167,21 @@ open class SearchResponse(
      */
     val value: SearchInvokeResponseValue,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "status_code", "statusCode" -> statusCode
+            "type" -> type
+            "value" -> value
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -111,6 +190,9 @@ open class SearchResponse(
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -123,11 +205,29 @@ open class SearchResponse(
             val (has2, raw2) = pyLookupField(data, "value")
             if (!has2) throw PyValidationException("Missing required field: value")
             val field2 = pyRequireModel(raw2, "value", "SearchInvokeResponseValue", SearchInvokeResponseValue::modelValidate)
-            return SearchResponse(
-                statusCode = field0,
-                type = field1,
-                value = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "status_code",
+                    "statusCode",
+                    "type",
+                    "value",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SearchResponse(
+                    statusCode = field0,
+                    type = field1,
+                    value = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -35,6 +35,22 @@ open class SignInCard(
      */
     val buttons: List<CardAction>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "title" -> title
+            "subtitle" -> subtitle
+            "text" -> text
+            "buttons" -> buttons
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -44,6 +60,9 @@ open class SignInCard(
         pyPutDump(result, "subtitle", subtitle, byAlias, excludeNone)
         pyPutDump(result, "text", text, byAlias, excludeNone)
         pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -58,12 +77,30 @@ open class SignInCard(
             val (has3, raw3) = pyLookupField(data, "buttons")
             if (!has3) throw PyValidationException("Missing required field: buttons")
             val field3 = pyRequireList(raw3, "buttons").map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) }
-            return SignInCard(
-                title = field0,
-                subtitle = field1,
-                text = field2,
-                buttons = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "subtitle",
+                    "text",
+                    "buttons",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SignInCard(
+                    title = field0,
+                    subtitle = field1,
+                    text = field2,
+                    buttons = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

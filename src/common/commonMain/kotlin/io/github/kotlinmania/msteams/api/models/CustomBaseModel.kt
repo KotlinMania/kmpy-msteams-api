@@ -6,13 +6,41 @@ package io.github.kotlinmania.msteams.api.models
 // Licensed under the MIT License.
 
 import io.github.kotlinmania.kmpy.lang.PyModelDumpable
+import io.github.kotlinmania.kmpy.lang.PyMutableAttrs
+import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.kmpy.lang.pyToCamel
 
-abstract class CustomBaseModel : PyModelDumpable {
+open class CustomBaseModel :
+    PyModelDumpable,
+    PyMutableAttrs {
+    private val modelExtraBacking: MutableMap<String, Any?> = LinkedHashMap()
+
+    val modelExtra: Map<String, Any?>
+        get() = modelExtraBacking.toMap()
+
+    fun putModelExtra(extra: Map<String, Any?>) {
+        modelExtraBacking.putAll(extra)
+    }
+
+    override fun pyGetAttrOrNull(name: String): Any? = modelExtraBacking[name]
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        modelExtraBacking[name] = value
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
-    ): Map<String, Any?> = emptyMap()
+    ): Map<String, Any?> {
+        val result = LinkedHashMap<String, Any?>()
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
+        return result
+    }
 
     companion object {
         /**
@@ -45,6 +73,12 @@ abstract class CustomBaseModel : PyModelDumpable {
                 return "from"
             }
             return pyToCamel(field)
+        }
+
+        fun modelValidate(data: Map<String, Any?>): CustomBaseModel {
+            val instance = CustomBaseModel()
+            instance.putModelExtra(data)
+            return instance
         }
     }
 }

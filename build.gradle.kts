@@ -903,6 +903,7 @@ kotlin {
         commonMain.dependencies {
             api("io.github.kotlinmania:kmpy-lang-bridge:0.1.0-SNAPSHOT")
             api("io.github.kotlinmania:kmpy-msteams-common:0.1.0-SNAPSHOT")
+            api("io.github.kotlinmania:kmpy-msteams-cards:0.1.0-SNAPSHOT")
             api("io.github.kotlinmania:kmpy-pyjwt:0.1.0-SNAPSHOT")
             api(libs.kotlinx.coroutines.core)
             api(libs.kotlinx.serialization.core)

@@ -29,6 +29,21 @@ open class ChannelInfo(
      */
     val type: ChannelType? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "name" -> this.name
+            "type" -> type
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -37,6 +52,9 @@ open class ChannelInfo(
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -48,11 +66,28 @@ open class ChannelInfo(
             val field1 = if (has1) pyOptionalString(raw1, "name") else null
             val (has2, raw2) = pyLookupField(data, "type")
             val field2 = if (has2) pyOptionalString(raw2, "type") else null
-            return ChannelInfo(
-                id = field0,
-                name = field1,
-                type = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "name",
+                    "type",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ChannelInfo(
+                    id = field0,
+                    name = field1,
+                    type = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

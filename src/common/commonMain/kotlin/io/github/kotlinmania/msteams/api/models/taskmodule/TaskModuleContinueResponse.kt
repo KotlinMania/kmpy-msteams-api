@@ -6,6 +6,7 @@ package io.github.kotlinmania.msteams.api.models.taskmodule
 // Licensed under the MIT License.
 
 import io.github.kotlinmania.kmpy.lang.pyLookupField
+import io.github.kotlinmania.kmpy.lang.pyOptionalModel
 import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
 
@@ -20,8 +21,22 @@ open class TaskModuleContinueResponse(
     /**
      * The JSON for the Adaptive card to appear in the task module.
      */
-    val value: Any? = null,
+    val value: TaskModuleTaskInfo? = null,
 ) : TaskModuleResponseBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "value" -> value
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -29,6 +44,9 @@ open class TaskModuleContinueResponse(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -37,11 +55,27 @@ open class TaskModuleContinueResponse(
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("continue")) else "continue"
             val (has1, raw1) = pyLookupField(data, "value")
-            val field1 = if (has1) raw1 else null
-            return TaskModuleContinueResponse(
-                type = field0,
-                value = field1,
-            )
+            val field1 = if (has1) pyOptionalModel(raw1, "value", "BaseTaskModuleTaskInfo", BaseTaskModuleTaskInfo::modelValidate) else null
+            val knownKeys =
+                setOf(
+                    "type",
+                    "value",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TaskModuleContinueResponse(
+                    type = field0,
+                    value = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

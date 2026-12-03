@@ -35,6 +35,22 @@ open class TokenExchangeState(
      */
     val msAppId: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "connection_name", "connectionName" -> connectionName
+            "conversation" -> conversation
+            "relates_to", "relatesTo" -> relatesTo
+            "ms_app_id", "msAppId" -> msAppId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -44,6 +60,9 @@ open class TokenExchangeState(
         pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "relatesTo" else "relates_to", relatesTo, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "msAppId" else "ms_app_id", msAppId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -60,12 +79,33 @@ open class TokenExchangeState(
             val (has3, raw3) = pyLookupField(data, "ms_app_id", "msAppId")
             if (!has3) throw PyValidationException("Missing required field: ms_app_id")
             val field3 = pyRequireString(raw3, "ms_app_id")
-            return TokenExchangeState(
-                connectionName = field0,
-                conversation = field1,
-                relatesTo = field2,
-                msAppId = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "connection_name",
+                    "connectionName",
+                    "conversation",
+                    "relates_to",
+                    "relatesTo",
+                    "ms_app_id",
+                    "msAppId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenExchangeState(
+                    connectionName = field0,
+                    conversation = field1,
+                    relatesTo = field2,
+                    msAppId = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

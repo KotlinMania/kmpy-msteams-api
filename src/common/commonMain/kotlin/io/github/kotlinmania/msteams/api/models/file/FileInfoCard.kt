@@ -28,6 +28,21 @@ open class FileInfoCard(
      */
     val etag: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "unique_id", "uniqueId" -> uniqueId
+            "file_type", "fileType" -> fileType
+            "etag" -> etag
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +51,9 @@ open class FileInfoCard(
         pyPutDump(result, if (byAlias) "uniqueId" else "unique_id", uniqueId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "fileType" else "file_type", fileType, byAlias, excludeNone)
         pyPutDump(result, "etag", etag, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -47,11 +65,30 @@ open class FileInfoCard(
             val field1 = if (has1) pyOptionalString(raw1, "file_type") else null
             val (has2, raw2) = pyLookupField(data, "etag")
             val field2 = if (has2) pyOptionalString(raw2, "etag") else null
-            return FileInfoCard(
-                uniqueId = field0,
-                fileType = field1,
-                etag = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "unique_id",
+                    "uniqueId",
+                    "file_type",
+                    "fileType",
+                    "etag",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                FileInfoCard(
+                    uniqueId = field0,
+                    fileType = field1,
+                    etag = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

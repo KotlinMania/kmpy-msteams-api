@@ -42,6 +42,24 @@ open class BasicCard(
      */
     open val tap: CardAction? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "title" -> title
+            "subtitle" -> subtitle
+            "text" -> text
+            "images" -> images
+            "buttons" -> buttons
+            "tap" -> tap
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -53,6 +71,9 @@ open class BasicCard(
         pyPutDump(result, "images", images, byAlias, excludeNone)
         pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
         pyPutDump(result, "tap", tap, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -70,14 +91,34 @@ open class BasicCard(
             val field4 = if (has4) pyOptionalList(raw4, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
             val (has5, raw5) = pyLookupField(data, "tap")
             val field5 = if (has5) pyOptionalModel(raw5, "tap", "CardAction", CardAction::modelValidate) else null
-            return BasicCard(
-                title = field0,
-                subtitle = field1,
-                text = field2,
-                images = field3,
-                buttons = field4,
-                tap = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "subtitle",
+                    "text",
+                    "images",
+                    "buttons",
+                    "tap",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                BasicCard(
+                    title = field0,
+                    subtitle = field1,
+                    text = field2,
+                    images = field3,
+                    buttons = field4,
+                    tap = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

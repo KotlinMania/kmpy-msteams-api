@@ -23,6 +23,20 @@ open class MessagingExtensionParameter(
      */
     val value: Any? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "name" -> this.name
+            "value" -> value
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -30,6 +44,9 @@ open class MessagingExtensionParameter(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -39,10 +56,26 @@ open class MessagingExtensionParameter(
             val field0 = if (has0) pyOptionalString(raw0, "name") else null
             val (has1, raw1) = pyLookupField(data, "value")
             val field1 = if (has1) raw1 else null
-            return MessagingExtensionParameter(
-                name = field0,
-                value = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "name",
+                    "value",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessagingExtensionParameter(
+                    name = field0,
+                    value = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -27,6 +27,20 @@ open class MessagingExtensionQueryOptions(
      */
     val count: Int? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "skip" -> skip
+            "count" -> count
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -34,6 +48,9 @@ open class MessagingExtensionQueryOptions(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "skip", skip, byAlias, excludeNone)
         pyPutDump(result, "count", count, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -43,10 +60,26 @@ open class MessagingExtensionQueryOptions(
             val field0 = if (has0) pyOptionalInt(raw0, "skip") else null
             val (has1, raw1) = pyLookupField(data, "count")
             val field1 = if (has1) pyOptionalInt(raw1, "count") else null
-            return MessagingExtensionQueryOptions(
-                skip = field0,
-                count = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "skip",
+                    "count",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessagingExtensionQueryOptions(
+                    skip = field0,
+                    count = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -72,6 +105,22 @@ open class MessagingExtensionQuery(
      */
     val state: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "command_id", "commandId" -> commandId
+            "parameters" -> parameters
+            "query_options", "queryOptions" -> queryOptions
+            "state" -> state
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -81,6 +130,9 @@ open class MessagingExtensionQuery(
         pyPutDump(result, "parameters", parameters, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "queryOptions" else "query_options", queryOptions, byAlias, excludeNone)
         pyPutDump(result, "state", state, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -94,12 +146,32 @@ open class MessagingExtensionQuery(
             val field2 = if (has2) pyOptionalModel(raw2, "query_options", "MessagingExtensionQueryOptions", MessagingExtensionQueryOptions::modelValidate) else null
             val (has3, raw3) = pyLookupField(data, "state")
             val field3 = if (has3) pyOptionalString(raw3, "state") else null
-            return MessagingExtensionQuery(
-                commandId = field0,
-                parameters = field1,
-                queryOptions = field2,
-                state = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "command_id",
+                    "commandId",
+                    "parameters",
+                    "query_options",
+                    "queryOptions",
+                    "state",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessagingExtensionQuery(
+                    commandId = field0,
+                    parameters = field1,
+                    queryOptions = field2,
+                    state = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

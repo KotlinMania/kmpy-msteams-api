@@ -139,3 +139,12 @@ if (localPyJwt.resolve("settings.gradle.kts").isFile) {
         }
     }
 }
+
+val localTeamsCards = settingsDir.resolve("../kmpy-msteams-cards")
+if (localTeamsCards.resolve("settings.gradle.kts").isFile) {
+    includeBuild(localTeamsCards) {
+        dependencySubstitution {
+            substitute(module("io.github.kotlinmania:kmpy-msteams-cards")).using(project(":"))
+        }
+    }
+}

@@ -26,6 +26,20 @@ open class O365ConnectorCardActionQuery(
      */
     val actionId: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "body" -> body
+            "action_id", "actionId" -> actionId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -33,6 +47,9 @@ open class O365ConnectorCardActionQuery(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "body", body, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "actionId" else "action_id", actionId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -42,10 +59,27 @@ open class O365ConnectorCardActionQuery(
             val field0 = if (has0) pyOptionalString(raw0, "body") else null
             val (has1, raw1) = pyLookupField(data, "action_id", "actionId")
             val field1 = if (has1) pyOptionalString(raw1, "action_id") else null
-            return O365ConnectorCardActionQuery(
-                body = field0,
-                actionId = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "body",
+                    "action_id",
+                    "actionId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                O365ConnectorCardActionQuery(
+                    body = field0,
+                    actionId = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

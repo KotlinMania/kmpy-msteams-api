@@ -46,6 +46,24 @@ open class Conversation(
      */
     val members: List<Account>? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "tenant_id", "tenantId" -> tenantId
+            "conversation_type", "conversationType" -> conversationType
+            "name" -> this.name
+            "is_group", "isGroup" -> isGroup
+            "members" -> members
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -57,6 +75,9 @@ open class Conversation(
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "isGroup" else "is_group", isGroup, byAlias, excludeNone)
         pyPutDump(result, "members", members, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -76,14 +97,37 @@ open class Conversation(
             val field4 = if (has4) pyOptionalBool(raw4, "is_group") else null
             val (has5, raw5) = pyLookupField(data, "members")
             val field5 = if (has5) pyOptionalList(raw5, "members")?.map { item -> pyRequireModel(item, "members", "Account", Account::modelValidate) } else null
-            return Conversation(
-                id = field0,
-                tenantId = field1,
-                conversationType = field2,
-                name = field3,
-                isGroup = field4,
-                members = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "tenant_id",
+                    "tenantId",
+                    "conversation_type",
+                    "conversationType",
+                    "name",
+                    "is_group",
+                    "isGroup",
+                    "members",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                Conversation(
+                    id = field0,
+                    tenantId = field1,
+                    conversationType = field2,
+                    name = field3,
+                    isGroup = field4,
+                    members = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

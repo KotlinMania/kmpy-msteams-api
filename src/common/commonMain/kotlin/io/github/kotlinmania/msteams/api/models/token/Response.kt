@@ -39,6 +39,23 @@ open class TokenResponse(
      */
     val properties: Map<String, Any?>? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "channel_id", "channelId" -> channelId
+            "connection_name", "connectionName" -> connectionName
+            "token" -> token
+            "expiration" -> expiration
+            "properties" -> properties
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -49,6 +66,9 @@ open class TokenResponse(
         pyPutDump(result, "token", token, byAlias, excludeNone)
         pyPutDump(result, "expiration", expiration, byAlias, excludeNone)
         pyPutDump(result, "properties", properties, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -66,13 +86,34 @@ open class TokenResponse(
             val field3 = if (has3) pyOptionalString(raw3, "expiration") else null
             val (has4, raw4) = pyLookupField(data, "properties")
             val field4 = if (has4) pyOptionalMap(raw4, "properties") else null
-            return TokenResponse(
-                channelId = field0,
-                connectionName = field1,
-                token = field2,
-                expiration = field3,
-                properties = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "channel_id",
+                    "channelId",
+                    "connection_name",
+                    "connectionName",
+                    "token",
+                    "expiration",
+                    "properties",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenResponse(
+                    channelId = field0,
+                    connectionName = field1,
+                    token = field2,
+                    expiration = field3,
+                    properties = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

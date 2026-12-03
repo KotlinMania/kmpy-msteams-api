@@ -27,6 +27,20 @@ open class SuggestedActions(
      */
     val actions: List<CardAction>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "to" -> to
+            "actions" -> actions
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -34,6 +48,9 @@ open class SuggestedActions(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "to", to, byAlias, excludeNone)
         pyPutDump(result, "actions", actions, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -45,10 +62,26 @@ open class SuggestedActions(
             val (has1, raw1) = pyLookupField(data, "actions")
             if (!has1) throw PyValidationException("Missing required field: actions")
             val field1 = pyRequireList(raw1, "actions").map { item -> pyRequireModel(item, "actions", "CardAction", CardAction::modelValidate) }
-            return SuggestedActions(
-                to = field0,
-                actions = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "to",
+                    "actions",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SuggestedActions(
+                    to = field0,
+                    actions = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

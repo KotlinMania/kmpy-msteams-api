@@ -35,6 +35,23 @@ open class ClientInfoEntity(
      */
     val timezone: String? = null,
 ) : EntityBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "locale" -> locale
+            "country" -> country
+            "platform" -> platform
+            "timezone" -> timezone
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -45,6 +62,9 @@ open class ClientInfoEntity(
         pyPutDump(result, "country", country, byAlias, excludeNone)
         pyPutDump(result, "platform", platform, byAlias, excludeNone)
         pyPutDump(result, "timezone", timezone, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -60,13 +80,32 @@ open class ClientInfoEntity(
             val field3 = if (has3) pyOptionalString(raw3, "platform") else null
             val (has4, raw4) = pyLookupField(data, "timezone")
             val field4 = if (has4) pyOptionalString(raw4, "timezone") else null
-            return ClientInfoEntity(
-                type = field0,
-                locale = field1,
-                country = field2,
-                platform = field3,
-                timezone = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "locale",
+                    "country",
+                    "platform",
+                    "timezone",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ClientInfoEntity(
+                    type = field0,
+                    locale = field1,
+                    country = field2,
+                    platform = field3,
+                    timezone = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

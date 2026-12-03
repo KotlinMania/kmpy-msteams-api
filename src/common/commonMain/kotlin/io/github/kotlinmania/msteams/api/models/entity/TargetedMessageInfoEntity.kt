@@ -24,6 +24,20 @@ open class TargetedMessageInfoEntity(
      */
     val messageId: String,
 ) : EntityBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "message_id", "messageId" -> messageId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -31,6 +45,9 @@ open class TargetedMessageInfoEntity(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "messageId" else "message_id", messageId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -41,10 +58,27 @@ open class TargetedMessageInfoEntity(
             val (has1, raw1) = pyLookupField(data, "message_id", "messageId")
             if (!has1) throw PyValidationException("Missing required field: message_id")
             val field1 = pyRequireString(raw1, "message_id")
-            return TargetedMessageInfoEntity(
-                type = field0,
-                messageId = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "message_id",
+                    "messageId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TargetedMessageInfoEntity(
+                    type = field0,
+                    messageId = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

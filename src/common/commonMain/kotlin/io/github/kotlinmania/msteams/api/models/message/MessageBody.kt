@@ -29,6 +29,21 @@ open class MessageBody(
      */
     val textContent: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "content_type", "contentType" -> contentType
+            "content" -> content
+            "text_content", "textContent" -> textContent
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -37,6 +52,9 @@ open class MessageBody(
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "textContent" else "text_content", textContent, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -48,11 +66,30 @@ open class MessageBody(
             val field1 = if (has1) pyOptionalString(raw1, "content") else null
             val (has2, raw2) = pyLookupField(data, "text_content", "textContent")
             val field2 = if (has2) pyOptionalString(raw2, "text_content") else null
-            return MessageBody(
-                contentType = field0,
-                content = field1,
-                textContent = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "content_type",
+                    "contentType",
+                    "content",
+                    "text_content",
+                    "textContent",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessageBody(
+                    contentType = field0,
+                    content = field1,
+                    textContent = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

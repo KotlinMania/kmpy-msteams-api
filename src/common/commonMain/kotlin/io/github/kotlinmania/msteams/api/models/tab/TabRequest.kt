@@ -28,6 +28,21 @@ open class TabRequest(
      */
     val state: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "tab_context", "tabContext" -> tabContext
+            "context" -> context
+            "state" -> state
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +51,9 @@ open class TabRequest(
         pyPutDump(result, if (byAlias) "tabContext" else "tab_context", tabContext, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
         pyPutDump(result, "state", state, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -47,11 +65,29 @@ open class TabRequest(
             val field1 = if (has1) pyOptionalModel(raw1, "context", "TabContext", TabContext::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "state")
             val field2 = if (has2) pyOptionalString(raw2, "state") else null
-            return TabRequest(
-                tabContext = field0,
-                context = field1,
-                state = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "tab_context",
+                    "tabContext",
+                    "context",
+                    "state",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TabRequest(
+                    tabContext = field0,
+                    context = field1,
+                    state = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

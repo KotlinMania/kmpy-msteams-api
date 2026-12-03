@@ -30,6 +30,21 @@ open class MessageReaction(
      */
     val user: MessageUser? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "created_date_time", "createdDateTime" -> createdDateTime
+            "user" -> user
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +53,9 @@ open class MessageReaction(
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "createdDateTime" else "created_date_time", createdDateTime, byAlias, excludeNone)
         pyPutDump(result, "user", user, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,29 @@ open class MessageReaction(
             val field1 = if (has1) pyOptionalString(raw1, "created_date_time") else null
             val (has2, raw2) = pyLookupField(data, "user")
             val field2 = if (has2) pyOptionalModel(raw2, "user", "MessageUser", MessageUser::modelValidate) else null
-            return MessageReaction(
-                type = field0,
-                createdDateTime = field1,
-                user = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "created_date_time",
+                    "createdDateTime",
+                    "user",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessageReaction(
+                    type = field0,
+                    createdDateTime = field1,
+                    user = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

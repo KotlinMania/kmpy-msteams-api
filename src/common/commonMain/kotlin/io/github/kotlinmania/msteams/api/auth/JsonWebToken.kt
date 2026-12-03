@@ -6,6 +6,7 @@ package io.github.kotlinmania.msteams.api.auth
 // Licensed under the MIT License.
 
 import io.github.kotlinmania.kmpy.lang.PyModelDumpable
+import io.github.kotlinmania.kmpy.lang.PyMutableAttrs
 import io.github.kotlinmania.kmpy.lang.PyTime
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalInt
@@ -26,7 +27,38 @@ data class JsonWebTokenPayload(
     val tid: String? = null,
     val version: String? = null,
     val serviceurl: String? = null,
-) : PyModelDumpable {
+) : PyModelDumpable,
+    PyMutableAttrs {
+    private val modelExtraBacking: MutableMap<String, Any?> = LinkedHashMap()
+
+    val modelExtra: Map<String, Any?>
+        get() = modelExtraBacking.toMap()
+
+    fun putModelExtra(extra: Map<String, Any?>) {
+        modelExtraBacking.putAll(extra)
+    }
+
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "aud" -> aud
+            "iss" -> iss
+            "exp" -> exp
+            "kid" -> kid
+            "appid" -> appid
+            "app_displayname", "appDisplayname" -> appDisplayname
+            "tid" -> tid
+            "version" -> version
+            "serviceurl" -> serviceurl
+            else -> modelExtraBacking[name]
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        modelExtraBacking[name] = value
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -41,6 +73,9 @@ data class JsonWebTokenPayload(
         pyPutDump(result, "tid", tid, byAlias, excludeNone)
         pyPutDump(result, "version", version, byAlias, excludeNone)
         pyPutDump(result, "serviceurl", serviceurl, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -64,17 +99,41 @@ data class JsonWebTokenPayload(
             val field7 = if (has7) pyOptionalString(raw7, "version") else null
             val (has8, raw8) = pyLookupField(data, "serviceurl")
             val field8 = if (has8) pyOptionalString(raw8, "serviceurl") else null
-            return JsonWebTokenPayload(
-                aud = field0,
-                iss = field1,
-                exp = field2,
-                kid = field3,
-                appid = field4,
-                appDisplayname = field5,
-                tid = field6,
-                version = field7,
-                serviceurl = field8,
-            )
+            val knownKeys =
+                setOf(
+                    "aud",
+                    "iss",
+                    "exp",
+                    "kid",
+                    "appid",
+                    "app_displayname",
+                    "appDisplayname",
+                    "tid",
+                    "version",
+                    "serviceurl",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                JsonWebTokenPayload(
+                    aud = field0,
+                    iss = field1,
+                    exp = field2,
+                    kid = field3,
+                    appid = field4,
+                    appDisplayname = field5,
+                    tid = field6,
+                    version = field7,
+                    serviceurl = field8,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

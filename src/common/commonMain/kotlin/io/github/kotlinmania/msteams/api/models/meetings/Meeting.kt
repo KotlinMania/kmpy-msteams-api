@@ -25,6 +25,20 @@ open class Meeting(
      */
     val inMeeting: Boolean? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "role" -> role
+            "in_meeting", "inMeeting" -> inMeeting
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -32,6 +46,9 @@ open class Meeting(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "role", role, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "inMeeting" else "in_meeting", inMeeting, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -41,10 +58,27 @@ open class Meeting(
             val field0 = if (has0) pyOptionalString(raw0, "role") else null
             val (has1, raw1) = pyLookupField(data, "in_meeting", "inMeeting")
             val field1 = if (has1) pyOptionalBool(raw1, "in_meeting") else null
-            return Meeting(
-                role = field0,
-                inMeeting = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "role",
+                    "in_meeting",
+                    "inMeeting",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                Meeting(
+                    role = field0,
+                    inMeeting = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

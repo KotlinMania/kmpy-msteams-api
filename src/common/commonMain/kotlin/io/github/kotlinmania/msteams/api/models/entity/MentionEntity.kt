@@ -30,6 +30,21 @@ open class MentionEntity(
      */
     val text: String? = null,
 ) : EntityBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "mentioned" -> mentioned
+            "text" -> text
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +53,9 @@ open class MentionEntity(
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "mentioned", mentioned, byAlias, excludeNone)
         pyPutDump(result, "text", text, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,28 @@ open class MentionEntity(
             val field1 = pyRequireModel(raw1, "mentioned", "Account", Account::modelValidate)
             val (has2, raw2) = pyLookupField(data, "text")
             val field2 = if (has2) pyOptionalString(raw2, "text") else null
-            return MentionEntity(
-                type = field0,
-                mentioned = field1,
-                text = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "mentioned",
+                    "text",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MentionEntity(
+                    type = field0,
+                    mentioned = field1,
+                    text = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

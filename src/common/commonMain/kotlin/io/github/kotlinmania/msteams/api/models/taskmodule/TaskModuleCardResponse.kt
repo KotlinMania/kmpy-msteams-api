@@ -20,6 +20,19 @@ open class TaskModuleCardResponse(
      */
     val value: String? = null,
 ) : TaskModuleResponseBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "value" -> value
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -27,6 +40,9 @@ open class TaskModuleCardResponse(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -36,10 +52,26 @@ open class TaskModuleCardResponse(
             val field0 = if (has0) pyOptionalLiteralString(raw0, "type", listOf("message", "continue")) else null
             val (has1, raw1) = pyLookupField(data, "value")
             val field1 = if (has1) pyOptionalString(raw1, "value") else null
-            return TaskModuleCardResponse(
-                type = field0,
-                value = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "value",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TaskModuleCardResponse(
+                    type = field0,
+                    value = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

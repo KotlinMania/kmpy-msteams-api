@@ -6,7 +6,57 @@ source_root="$root/tmp/teams.py-2.2.1/packages/api/src/microsoft_teams"
 output_root="$root/src/common/commonMain/kotlin"
 provenance_prefix="upstream-python: teams.py v2.2.1 packages/api/src/microsoft_teams/"
 modules=(
+    api/activities/activity_params.py
+    api/activities/command/command_result.py
+    api/activities/command/command_send.py
+    api/activities/conversation/conversation_update.py
+    api/activities/event/agent_lifecycle/activity.py
     api/activities/event/agent_lifecycle/value.py
+    api/activities/event/meeting_end.py
+    api/activities/event/meeting_participant.py
+    api/activities/event/meeting_participant_join.py
+    api/activities/event/meeting_participant_leave.py
+    api/activities/event/meeting_start.py
+    api/activities/event/read_reciept.py
+    api/activities/install_update/add.py
+    api/activities/install_update/remove.py
+    api/activities/install_update/upgrade.py
+    api/activities/invoke/adaptive_card/action.py
+    api/activities/invoke/config/config_fetch.py
+    api/activities/invoke/config/config_submit.py
+    api/activities/invoke/execute_action.py
+    api/activities/invoke/file_consent.py
+    api/activities/invoke/handoff_action.py
+    api/activities/invoke/html_widget/call_tool.py
+    api/activities/invoke/message/fetch_task.py
+    api/activities/invoke/message/submit_action.py
+    api/activities/invoke/message_extension/anon_query_link.py
+    api/activities/invoke/message_extension/card_button_clicked.py
+    api/activities/invoke/message_extension/fetch_task.py
+    api/activities/invoke/message_extension/query.py
+    api/activities/invoke/message_extension/query_link.py
+    api/activities/invoke/message_extension/query_setting_url.py
+    api/activities/invoke/message_extension/select_item.py
+    api/activities/invoke/message_extension/setting.py
+    api/activities/invoke/message_extension/submit_action.py
+    api/activities/invoke/search.py
+    api/activities/invoke/sign_in/failure.py
+    api/activities/invoke/sign_in/token_exchange.py
+    api/activities/invoke/sign_in/verify_state.py
+    api/activities/invoke/suggested_action_submit.py
+    api/activities/invoke/tab/tab_fetch.py
+    api/activities/invoke/tab/tab_submit.py
+    api/activities/invoke/task/task_fetch.py
+    api/activities/invoke/task/task_submit.py
+    api/activities/invoke_activity.py
+    api/activities/message/message.py
+    api/activities/message/message_delete.py
+    api/activities/message/message_reaction.py
+    api/activities/message/message_update.py
+    api/activities/protocols.py
+    api/activities/sent_activity.py
+    api/activities/typing.py
+    api/activities/utils/strip_mentions_text.py
     api/auth/caller.py
     api/auth/cloud_environment.py
     api/auth/credentials.py
@@ -14,6 +64,8 @@ modules=(
     api/auth/token.py
     api/models/account.py
     api/models/action.py
+    api/models/activity.py
+    api/models/adaptive_card/adaptive_card_action_response.py
     api/models/adaptive_card/adaptive_card_authentication.py
     api/models/adaptive_card/adaptive_card_invoke_action.py
     api/models/adaptive_card/adaptive_card_invoke_value.py
@@ -21,6 +73,7 @@ modules=(
     api/models/app_based_link_query.py
     api/models/attachment/attachment.py
     api/models/attachment/attachment_layout.py
+    api/models/attachment/card_attachment.py
     api/models/cache_info.py
     api/models/card/animation_card.py
     api/models/card/audio_card.py
@@ -81,6 +134,7 @@ modules=(
     api/models/html_widget/update_model_context.py
     api/models/importance.py
     api/models/input_hint.py
+    api/models/invoke_response.py
     api/models/meetings/meeting.py
     api/models/meetings/meeting_details.py
     api/models/meetings/meeting_info.py
@@ -97,10 +151,14 @@ modules=(
     api/models/message/message_reaction_type.py
     api/models/message/message_user.py
     api/models/message/user_identity_type.py
+    api/models/messaging_extension/messaging_extension_action.py
+    api/models/messaging_extension/messaging_extension_action_response.py
     api/models/messaging_extension/messaging_extension_attachment.py
     api/models/messaging_extension/messaging_extension_attachment_layout.py
     api/models/messaging_extension/messaging_extension_parameter.py
     api/models/messaging_extension/messaging_extension_query.py
+    api/models/messaging_extension/messaging_extension_response.py
+    api/models/messaging_extension/messaging_extension_result.py
     api/models/messaging_extension/messaging_extension_result_type.py
     api/models/messaging_extension/messaging_extension_suggested_action.py
     api/models/o365/o365_connector_card_action_query.py

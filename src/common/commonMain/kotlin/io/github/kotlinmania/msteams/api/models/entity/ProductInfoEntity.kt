@@ -24,6 +24,20 @@ open class ProductInfoEntity(
      */
     override val type: String = "ProductInfo",
 ) : EntityBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "type" -> type
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -31,6 +45,9 @@ open class ProductInfoEntity(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -41,10 +58,26 @@ open class ProductInfoEntity(
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("ProductInfo")) else "ProductInfo"
-            return ProductInfoEntity(
-                id = field0,
-                type = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "type",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ProductInfoEntity(
+                    id = field0,
+                    type = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

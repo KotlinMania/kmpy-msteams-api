@@ -25,6 +25,20 @@ open class TokenRequest(
      */
     val settings: Map<String, Any?>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "provider" -> provider
+            "settings" -> settings
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -32,6 +46,9 @@ open class TokenRequest(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "provider", provider, byAlias, excludeNone)
         pyPutDump(result, "settings", settings, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -43,10 +60,26 @@ open class TokenRequest(
             val (has1, raw1) = pyLookupField(data, "settings")
             if (!has1) throw PyValidationException("Missing required field: settings")
             val field1 = pyRequireMap(raw1, "settings")
-            return TokenRequest(
-                provider = field0,
-                settings = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "provider",
+                    "settings",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenRequest(
+                    provider = field0,
+                    settings = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

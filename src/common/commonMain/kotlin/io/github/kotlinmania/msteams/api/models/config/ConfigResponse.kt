@@ -30,6 +30,21 @@ open class ConfigResponse(
      */
     val responseType: String = "config",
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "cache_info", "cacheInfo" -> cacheInfo
+            "config" -> config
+            "response_type", "responseType" -> responseType
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +53,9 @@ open class ConfigResponse(
         pyPutDump(result, if (byAlias) "cacheInfo" else "cache_info", cacheInfo, byAlias, excludeNone)
         pyPutDump(result, "config", config, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "responseType" else "response_type", responseType, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,30 @@ open class ConfigResponse(
             val field1 = (raw1 ?: throw PyValidationException("Field 'config' cannot be null"))
             val (has2, raw2) = pyLookupField(data, "response_type", "responseType")
             val field2 = if (has2) pyRequireLiteralString(raw2, "response_type", listOf("config")) else "config"
-            return ConfigResponse(
-                cacheInfo = field0,
-                config = field1,
-                responseType = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "cache_info",
+                    "cacheInfo",
+                    "config",
+                    "response_type",
+                    "responseType",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ConfigResponse(
+                    cacheInfo = field0,
+                    config = field1,
+                    responseType = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

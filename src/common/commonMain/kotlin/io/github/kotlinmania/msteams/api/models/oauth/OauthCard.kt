@@ -39,6 +39,23 @@ open class OAuthCard(
     val tokenPostResource: TokenPostResource? = null,
     val buttons: List<CardAction>? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "text" -> text
+            "connection_name", "connectionName" -> connectionName
+            "token_exchange_resource", "tokenExchangeResource" -> tokenExchangeResource
+            "token_post_resource", "tokenPostResource" -> tokenPostResource
+            "buttons" -> buttons
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -49,6 +66,9 @@ open class OAuthCard(
         pyPutDump(result, if (byAlias) "tokenExchangeResource" else "token_exchange_resource", tokenExchangeResource, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tokenPostResource" else "token_post_resource", tokenPostResource, byAlias, excludeNone)
         pyPutDump(result, "buttons", buttons, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -66,13 +86,35 @@ open class OAuthCard(
             val field3 = if (has3) pyOptionalModel(raw3, "token_post_resource", "TokenPostResource", TokenPostResource::modelValidate) else null
             val (has4, raw4) = pyLookupField(data, "buttons")
             val field4 = if (has4) pyOptionalList(raw4, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
-            return OAuthCard(
-                text = field0,
-                connectionName = field1,
-                tokenExchangeResource = field2,
-                tokenPostResource = field3,
-                buttons = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "text",
+                    "connection_name",
+                    "connectionName",
+                    "token_exchange_resource",
+                    "tokenExchangeResource",
+                    "token_post_resource",
+                    "tokenPostResource",
+                    "buttons",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                OAuthCard(
+                    text = field0,
+                    connectionName = field1,
+                    tokenExchangeResource = field2,
+                    tokenPostResource = field3,
+                    buttons = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

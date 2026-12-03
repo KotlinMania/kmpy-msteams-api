@@ -35,6 +35,23 @@ open class FileUploadInfo(
      */
     val fileType: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "name" -> this.name
+            "upload_url", "uploadUrl" -> uploadUrl
+            "content_url", "contentUrl" -> contentUrl
+            "unique_id", "uniqueId" -> uniqueId
+            "file_type", "fileType" -> fileType
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -45,6 +62,9 @@ open class FileUploadInfo(
         pyPutDump(result, if (byAlias) "contentUrl" else "content_url", contentUrl, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "uniqueId" else "unique_id", uniqueId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "fileType" else "file_type", fileType, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -60,13 +80,36 @@ open class FileUploadInfo(
             val field3 = if (has3) pyOptionalString(raw3, "unique_id") else null
             val (has4, raw4) = pyLookupField(data, "file_type", "fileType")
             val field4 = if (has4) pyOptionalString(raw4, "file_type") else null
-            return FileUploadInfo(
-                name = field0,
-                uploadUrl = field1,
-                contentUrl = field2,
-                uniqueId = field3,
-                fileType = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "name",
+                    "upload_url",
+                    "uploadUrl",
+                    "content_url",
+                    "contentUrl",
+                    "unique_id",
+                    "uniqueId",
+                    "file_type",
+                    "fileType",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                FileUploadInfo(
+                    name = field0,
+                    uploadUrl = field1,
+                    contentUrl = field2,
+                    uniqueId = field3,
+                    fileType = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

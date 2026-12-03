@@ -23,6 +23,20 @@ open class AppInfo(
      */
     val version: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "version" -> version
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -30,6 +44,9 @@ open class AppInfo(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "version", version, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -39,10 +56,26 @@ open class AppInfo(
             val field0 = if (has0) pyOptionalString(raw0, "id") else null
             val (has1, raw1) = pyLookupField(data, "version")
             val field1 = if (has1) pyOptionalString(raw1, "version") else null
-            return AppInfo(
-                id = field0,
-                version = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "version",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                AppInfo(
+                    id = field0,
+                    version = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

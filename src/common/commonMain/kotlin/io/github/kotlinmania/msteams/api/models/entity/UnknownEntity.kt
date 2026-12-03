@@ -21,6 +21,9 @@ open class UnknownEntity(
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -28,9 +31,24 @@ open class UnknownEntity(
         fun modelValidate(data: Map<String, Any?>): UnknownEntity {
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyOptionalString(raw0, "type") else null
-            return UnknownEntity(
-                type = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                UnknownEntity(
+                    type = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

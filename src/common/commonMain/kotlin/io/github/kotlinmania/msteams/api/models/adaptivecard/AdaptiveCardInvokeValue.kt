@@ -38,6 +38,22 @@ open class AdaptiveCardInvokeValue(
      */
     val trigger: AdaptiveCardInvokeTrigger? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "action" -> action
+            "authentication" -> authentication
+            "state" -> state
+            "trigger" -> trigger
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -47,6 +63,9 @@ open class AdaptiveCardInvokeValue(
         pyPutDump(result, "authentication", authentication, byAlias, excludeNone)
         pyPutDump(result, "state", state, byAlias, excludeNone)
         pyPutDump(result, "trigger", trigger, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -61,12 +80,30 @@ open class AdaptiveCardInvokeValue(
             val field2 = if (has2) pyOptionalString(raw2, "state") else null
             val (has3, raw3) = pyLookupField(data, "trigger")
             val field3 = if (has3) pyOptionalString(raw3, "trigger") else null
-            return AdaptiveCardInvokeValue(
-                action = field0,
-                authentication = field1,
-                state = field2,
-                trigger = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "action",
+                    "authentication",
+                    "state",
+                    "trigger",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                AdaptiveCardInvokeValue(
+                    action = field0,
+                    authentication = field1,
+                    state = field2,
+                    trigger = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -25,6 +25,20 @@ open class ConfigAuth(
      */
     val type: String = "auth",
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "suggested_actions", "suggestedActions" -> suggestedActions
+            "type" -> type
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -32,6 +46,9 @@ open class ConfigAuth(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "suggestedActions" else "suggested_actions", suggestedActions, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -41,10 +58,27 @@ open class ConfigAuth(
             val field0 = if (has0) pyOptionalModel(raw0, "suggested_actions", "SuggestedActions", SuggestedActions::modelValidate) else null
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("auth")) else "auth"
-            return ConfigAuth(
-                suggestedActions = field0,
-                type = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "suggested_actions",
+                    "suggestedActions",
+                    "type",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ConfigAuth(
+                    suggestedActions = field0,
+                    type = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

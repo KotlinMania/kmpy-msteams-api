@@ -30,6 +30,21 @@ open class MessageMention(
      */
     val mentioned: MessageFrom? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "mention_text", "mentionText" -> mentionText
+            "mentioned" -> mentioned
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +53,9 @@ open class MessageMention(
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "mentionText" else "mention_text", mentionText, byAlias, excludeNone)
         pyPutDump(result, "mentioned", mentioned, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,29 @@ open class MessageMention(
             val field1 = if (has1) pyOptionalString(raw1, "mention_text") else null
             val (has2, raw2) = pyLookupField(data, "mentioned")
             val field2 = if (has2) pyOptionalModel(raw2, "mentioned", "MessageFrom", MessageFrom::modelValidate) else null
-            return MessageMention(
-                id = field0,
-                mentionText = field1,
-                mentioned = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "mention_text",
+                    "mentionText",
+                    "mentioned",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessageMention(
+                    id = field0,
+                    mentionText = field1,
+                    mentioned = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

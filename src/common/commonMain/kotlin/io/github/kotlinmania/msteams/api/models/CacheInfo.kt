@@ -23,6 +23,20 @@ open class CacheInfo(
      */
     val cacheDuration: Int? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "cache_type", "cacheType" -> cacheType
+            "cache_duration", "cacheDuration" -> cacheDuration
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -30,6 +44,9 @@ open class CacheInfo(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "cacheType" else "cache_type", cacheType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "cacheDuration" else "cache_duration", cacheDuration, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -39,10 +56,28 @@ open class CacheInfo(
             val field0 = if (has0) pyOptionalString(raw0, "cache_type") else null
             val (has1, raw1) = pyLookupField(data, "cache_duration", "cacheDuration")
             val field1 = if (has1) pyOptionalInt(raw1, "cache_duration") else null
-            return CacheInfo(
-                cacheType = field0,
-                cacheDuration = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "cache_type",
+                    "cacheType",
+                    "cache_duration",
+                    "cacheDuration",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                CacheInfo(
+                    cacheType = field0,
+                    cacheDuration = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

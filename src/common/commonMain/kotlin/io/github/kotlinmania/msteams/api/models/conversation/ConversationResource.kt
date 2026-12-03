@@ -29,6 +29,21 @@ open class ConversationResource(
      */
     val serviceUrl: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "activity_id", "activityId" -> activityId
+            "service_url", "serviceUrl" -> serviceUrl
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -37,6 +52,9 @@ open class ConversationResource(
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "activityId" else "activity_id", activityId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -49,11 +67,30 @@ open class ConversationResource(
             val field1 = if (has1) pyOptionalString(raw1, "activity_id") else null
             val (has2, raw2) = pyLookupField(data, "service_url", "serviceUrl")
             val field2 = if (has2) pyOptionalString(raw2, "service_url") else null
-            return ConversationResource(
-                id = field0,
-                activityId = field1,
-                serviceUrl = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "activity_id",
+                    "activityId",
+                    "service_url",
+                    "serviceUrl",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ConversationResource(
+                    id = field0,
+                    activityId = field1,
+                    serviceUrl = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

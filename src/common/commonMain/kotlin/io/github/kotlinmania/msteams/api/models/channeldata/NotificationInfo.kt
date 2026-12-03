@@ -28,6 +28,21 @@ open class NotificationInfo(
      */
     val externalResourceUrl: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "alert" -> alert
+            "alert_in_meeting", "alertInMeeting" -> alertInMeeting
+            "external_resource_url", "externalResourceUrl" -> externalResourceUrl
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +51,9 @@ open class NotificationInfo(
         pyPutDump(result, "alert", alert, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "alertInMeeting" else "alert_in_meeting", alertInMeeting, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "externalResourceUrl" else "external_resource_url", externalResourceUrl, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -47,11 +65,30 @@ open class NotificationInfo(
             val field1 = if (has1) pyOptionalBool(raw1, "alert_in_meeting") else null
             val (has2, raw2) = pyLookupField(data, "external_resource_url", "externalResourceUrl")
             val field2 = if (has2) pyOptionalString(raw2, "external_resource_url") else null
-            return NotificationInfo(
-                alert = field0,
-                alertInMeeting = field1,
-                externalResourceUrl = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "alert",
+                    "alert_in_meeting",
+                    "alertInMeeting",
+                    "external_resource_url",
+                    "externalResourceUrl",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                NotificationInfo(
+                    alert = field0,
+                    alertInMeeting = field1,
+                    externalResourceUrl = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

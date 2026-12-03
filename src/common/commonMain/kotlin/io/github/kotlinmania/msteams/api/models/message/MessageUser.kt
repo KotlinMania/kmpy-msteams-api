@@ -30,6 +30,21 @@ open class MessageUser(
      */
     val displayName: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "user_identity_type", "userIdentityType" -> userIdentityType
+            "id" -> id
+            "display_name", "displayName" -> displayName
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -38,6 +53,9 @@ open class MessageUser(
         pyPutDump(result, if (byAlias) "userIdentityType" else "user_identity_type", userIdentityType, byAlias, excludeNone)
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "displayName" else "display_name", displayName, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,30 @@ open class MessageUser(
             val field1 = pyRequireString(raw1, "id")
             val (has2, raw2) = pyLookupField(data, "display_name", "displayName")
             val field2 = if (has2) pyOptionalString(raw2, "display_name") else null
-            return MessageUser(
-                userIdentityType = field0,
-                id = field1,
-                displayName = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "user_identity_type",
+                    "userIdentityType",
+                    "id",
+                    "display_name",
+                    "displayName",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessageUser(
+                    userIdentityType = field0,
+                    id = field1,
+                    displayName = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

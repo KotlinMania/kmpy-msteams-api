@@ -25,6 +25,19 @@ open class MessagingExtensionAttachment(
      */
     val preview: Attachment? = null,
 ) : Attachment(contentType = contentType, contentUrl = contentUrl, content = content, name = name, thumbnailUrl = thumbnailUrl) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "preview" -> preview
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +49,9 @@ open class MessagingExtensionAttachment(
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "thumbnailUrl" else "thumbnail_url", thumbnailUrl, byAlias, excludeNone)
         pyPutDump(result, "preview", preview, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -53,14 +69,37 @@ open class MessagingExtensionAttachment(
             val field4 = if (has4) pyOptionalString(raw4, "thumbnail_url") else null
             val (has5, raw5) = pyLookupField(data, "preview")
             val field5 = if (has5) pyOptionalModel(raw5, "preview", "Attachment", Attachment::modelValidate) else null
-            return MessagingExtensionAttachment(
-                contentType = field0,
-                contentUrl = field1,
-                content = field2,
-                name = field3,
-                thumbnailUrl = field4,
-                preview = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "content_type",
+                    "contentType",
+                    "content_url",
+                    "contentUrl",
+                    "content",
+                    "name",
+                    "thumbnail_url",
+                    "thumbnailUrl",
+                    "preview",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MessagingExtensionAttachment(
+                    contentType = field0,
+                    contentUrl = field1,
+                    content = field2,
+                    name = field3,
+                    thumbnailUrl = field4,
+                    preview = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

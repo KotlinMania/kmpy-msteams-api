@@ -64,6 +64,21 @@ open class ClientCredentials(
      */
     val tenantId: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "client_id", "clientId" -> clientId
+            "client_secret", "clientSecret" -> clientSecret
+            "tenant_id", "tenantId" -> tenantId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -72,6 +87,9 @@ open class ClientCredentials(
         pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "clientSecret" else "client_secret", clientSecret, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -85,11 +103,31 @@ open class ClientCredentials(
             val field1 = pyRequireString(raw1, "client_secret")
             val (has2, raw2) = pyLookupField(data, "tenant_id", "tenantId")
             val field2 = if (has2) pyOptionalString(raw2, "tenant_id") else null
-            return ClientCredentials(
-                clientId = field0,
-                clientSecret = field1,
-                tenantId = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "client_id",
+                    "clientId",
+                    "client_secret",
+                    "clientSecret",
+                    "tenant_id",
+                    "tenantId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ClientCredentials(
+                    clientId = field0,
+                    clientSecret = field1,
+                    tenantId = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -111,6 +149,21 @@ open class TokenCredentials(
      */
     val token: Any,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "client_id", "clientId" -> clientId
+            "tenant_id", "tenantId" -> tenantId
+            "token" -> token
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -119,6 +172,9 @@ open class TokenCredentials(
         pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, "token", token, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -132,11 +188,30 @@ open class TokenCredentials(
             val (has2, raw2) = pyLookupField(data, "token")
             if (!has2) throw PyValidationException("Missing required field: token")
             val field2 = (raw2 ?: throw PyValidationException("Field 'token' cannot be null"))
-            return TokenCredentials(
-                clientId = field0,
-                tenantId = field1,
-                token = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "client_id",
+                    "clientId",
+                    "tenant_id",
+                    "tenantId",
+                    "token",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenCredentials(
+                    clientId = field0,
+                    tenantId = field1,
+                    token = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -154,6 +229,20 @@ open class ManagedIdentityCredentials(
      */
     val tenantId: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "client_id", "clientId" -> clientId
+            "tenant_id", "tenantId" -> tenantId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -161,6 +250,9 @@ open class ManagedIdentityCredentials(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -171,10 +263,28 @@ open class ManagedIdentityCredentials(
             val field0 = pyRequireString(raw0, "client_id")
             val (has1, raw1) = pyLookupField(data, "tenant_id", "tenantId")
             val field1 = if (has1) pyOptionalString(raw1, "tenant_id") else null
-            return ManagedIdentityCredentials(
-                clientId = field0,
-                tenantId = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "client_id",
+                    "clientId",
+                    "tenant_id",
+                    "tenantId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ManagedIdentityCredentials(
+                    clientId = field0,
+                    tenantId = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -201,6 +311,22 @@ open class FederatedIdentityCredentials(
      */
     val tenantId: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "client_id", "clientId" -> clientId
+            "managed_identity_type", "managedIdentityType" -> managedIdentityType
+            "managed_identity_client_id", "managedIdentityClientId" -> managedIdentityClientId
+            "tenant_id", "tenantId" -> tenantId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -210,6 +336,9 @@ open class FederatedIdentityCredentials(
         pyPutDump(result, if (byAlias) "managedIdentityType" else "managed_identity_type", managedIdentityType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "managedIdentityClientId" else "managed_identity_client_id", managedIdentityClientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -225,12 +354,34 @@ open class FederatedIdentityCredentials(
             val field2 = if (has2) pyOptionalString(raw2, "managed_identity_client_id") else null
             val (has3, raw3) = pyLookupField(data, "tenant_id", "tenantId")
             val field3 = if (has3) pyOptionalString(raw3, "tenant_id") else null
-            return FederatedIdentityCredentials(
-                clientId = field0,
-                managedIdentityType = field1,
-                managedIdentityClientId = field2,
-                tenantId = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "client_id",
+                    "clientId",
+                    "managed_identity_type",
+                    "managedIdentityType",
+                    "managed_identity_client_id",
+                    "managedIdentityClientId",
+                    "tenant_id",
+                    "tenantId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                FederatedIdentityCredentials(
+                    clientId = field0,
+                    managedIdentityType = field1,
+                    managedIdentityClientId = field2,
+                    tenantId = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

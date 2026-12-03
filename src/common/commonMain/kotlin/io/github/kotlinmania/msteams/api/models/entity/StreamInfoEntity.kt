@@ -36,6 +36,22 @@ open class StreamInfoEntity(
      */
     val streamSequence: Int? = null,
 ) : EntityBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "stream_id", "streamId" -> streamId
+            "stream_type", "streamType" -> streamType
+            "stream_sequence", "streamSequence" -> streamSequence
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -45,6 +61,9 @@ open class StreamInfoEntity(
         pyPutDump(result, if (byAlias) "streamId" else "stream_id", streamId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "streamType" else "stream_type", streamType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "streamSequence" else "stream_sequence", streamSequence, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -58,12 +77,33 @@ open class StreamInfoEntity(
             val field2 = if (has2) pyOptionalString(raw2, "stream_type") else null
             val (has3, raw3) = pyLookupField(data, "stream_sequence", "streamSequence")
             val field3 = if (has3) pyOptionalInt(raw3, "stream_sequence") else null
-            return StreamInfoEntity(
-                type = field0,
-                streamId = field1,
-                streamType = field2,
-                streamSequence = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "stream_id",
+                    "streamId",
+                    "stream_type",
+                    "streamType",
+                    "stream_sequence",
+                    "streamSequence",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                StreamInfoEntity(
+                    type = field0,
+                    streamId = field1,
+                    streamType = field2,
+                    streamSequence = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

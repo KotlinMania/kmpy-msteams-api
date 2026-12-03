@@ -6,6 +6,8 @@ package io.github.kotlinmania.msteams.api.unit
 
 import io.github.kotlinmania.kmpy.lang.PyValidationException
 import io.github.kotlinmania.kmpy.lang.PyWarnings
+import io.github.kotlinmania.msteams.api.activities.TypingActivityInput
+import io.github.kotlinmania.msteams.api.activities.message.MessageActivityInput
 import io.github.kotlinmania.msteams.api.models.entity.CitationIconName
 import io.github.kotlinmania.msteams.api.models.entity.PlanInfoEntity
 import io.github.kotlinmania.msteams.api.models.entity.Step
@@ -80,6 +82,45 @@ class PlanInfoEntityTest {
                         "title" to "Step",
                         "status" to "paused",
                     ),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun activitiesParseTypedPlanEntityAndSerializeAliases() {
+        PyWarnings.catchWarnings(record = true) {
+            PyWarnings.filterwarningsFor<ExperimentalWarning>("ignore")
+            for (planTypeKey in listOf("plan_type", "planType")) {
+                val data =
+                    mapOf(
+                        "entities" to
+                            listOf(
+                                mapOf(
+                                    "type" to "planInfo",
+                                    planTypeKey to "continue",
+                                    "steps" to emptyList<Any?>(),
+                                ),
+                            ),
+                    )
+                val typing = TypingActivityInput.modelValidate(data)
+                assertIs<PlanInfoEntity>(typing.entities?.get(0))
+                assertEquals(
+                    listOf(mapOf("type" to "planInfo", "planType" to "continue", "steps" to emptyList<Any?>())),
+                    typing.modelDump(byAlias = true, excludeNone = true)["entities"],
+                )
+
+                val message = MessageActivityInput.modelValidate(data)
+                assertIs<PlanInfoEntity>(message.entities?.get(0))
+                assertEquals(
+                    listOf(mapOf("type" to "planInfo", "planType" to "continue", "steps" to emptyList<Any?>())),
+                    message.modelDump(byAlias = true, excludeNone = true)["entities"],
+                )
+            }
+
+            assertFailsWith<PyValidationException> {
+                TypingActivityInput.modelValidate(
+                    mapOf("entities" to listOf(mapOf("type" to "planInfo", "planType" to "unknown"))),
                 )
             }
         }

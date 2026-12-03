@@ -48,6 +48,25 @@ open class QuotedReplyData(
      */
     val validatedMessageReference: Boolean? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "message_id", "messageId" -> messageId
+            "sender_id", "senderId" -> senderId
+            "sender_name", "senderName" -> senderName
+            "preview" -> preview
+            "time" -> time
+            "is_reply_deleted", "isReplyDeleted" -> isReplyDeleted
+            "validated_message_reference", "validatedMessageReference" -> validatedMessageReference
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -60,6 +79,9 @@ open class QuotedReplyData(
         pyPutDump(result, "time", time, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "isReplyDeleted" else "is_reply_deleted", isReplyDeleted, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "validatedMessageReference" else "validated_message_reference", validatedMessageReference, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -80,15 +102,41 @@ open class QuotedReplyData(
             val field5 = if (has5) pyOptionalBool(raw5, "is_reply_deleted") else null
             val (has6, raw6) = pyLookupField(data, "validated_message_reference", "validatedMessageReference")
             val field6 = if (has6) pyOptionalBool(raw6, "validated_message_reference") else null
-            return QuotedReplyData(
-                messageId = field0,
-                senderId = field1,
-                senderName = field2,
-                preview = field3,
-                time = field4,
-                isReplyDeleted = field5,
-                validatedMessageReference = field6,
-            )
+            val knownKeys =
+                setOf(
+                    "message_id",
+                    "messageId",
+                    "sender_id",
+                    "senderId",
+                    "sender_name",
+                    "senderName",
+                    "preview",
+                    "time",
+                    "is_reply_deleted",
+                    "isReplyDeleted",
+                    "validated_message_reference",
+                    "validatedMessageReference",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                QuotedReplyData(
+                    messageId = field0,
+                    senderId = field1,
+                    senderName = field2,
+                    preview = field3,
+                    time = field4,
+                    isReplyDeleted = field5,
+                    validatedMessageReference = field6,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -106,6 +154,20 @@ open class QuotedReplyEntity(
      */
     val quotedReply: QuotedReplyData,
 ) : EntityBase(type = type) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "quoted_reply", "quotedReply" -> quotedReply
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -113,6 +175,9 @@ open class QuotedReplyEntity(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "quotedReply" else "quoted_reply", quotedReply, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -123,10 +188,27 @@ open class QuotedReplyEntity(
             val (has1, raw1) = pyLookupField(data, "quoted_reply", "quotedReply")
             if (!has1) throw PyValidationException("Missing required field: quoted_reply")
             val field1 = pyRequireModel(raw1, "quoted_reply", "QuotedReplyData", QuotedReplyData::modelValidate)
-            return QuotedReplyEntity(
-                type = field0,
-                quotedReply = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "quoted_reply",
+                    "quotedReply",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                QuotedReplyEntity(
+                    type = field0,
+                    quotedReply = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

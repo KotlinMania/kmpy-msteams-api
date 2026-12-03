@@ -22,12 +22,28 @@ open class TabSuggestedActions(
      */
     val actions: List<CardAction>,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "actions" -> actions
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "actions", actions, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -36,9 +52,24 @@ open class TabSuggestedActions(
             val (has0, raw0) = pyLookupField(data, "actions")
             if (!has0) throw PyValidationException("Missing required field: actions")
             val field0 = pyRequireList(raw0, "actions").map { item -> pyRequireModel(item, "actions", "CardAction", CardAction::modelValidate) }
-            return TabSuggestedActions(
-                actions = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "actions",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TabSuggestedActions(
+                    actions = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -46,6 +46,21 @@ open class StepSource(
         PyWarnings.warn(ExperimentalWarning("StepSource is in preview and may change in the future. Diagnostic: ExperimentalTeamsPlan"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "title" -> title
+            "url" -> url
+            "icon" -> icon
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -54,6 +69,9 @@ open class StepSource(
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "icon", icon, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -67,11 +85,28 @@ open class StepSource(
             val field1 = pyRequireString(raw1, "url")
             val (has2, raw2) = pyLookupField(data, "icon")
             val field2 = if (has2) pyOptionalEnum(CitationIconName.entries, raw2, "icon", "CitationIconName") else null
-            return StepSource(
-                title = field0,
-                url = field1,
-                icon = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "title",
+                    "url",
+                    "icon",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                StepSource(
+                    title = field0,
+                    url = field1,
+                    icon = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -115,6 +150,24 @@ open class Step(
         PyWarnings.warn(ExperimentalWarning("Step is in preview and may change in the future. Diagnostic: ExperimentalTeamsPlan"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "version" -> version
+            "title" -> title
+            "status" -> status
+            "description" -> description
+            "sources" -> sources
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -126,6 +179,9 @@ open class Step(
         pyPutDump(result, "status", status, byAlias, excludeNone)
         pyPutDump(result, "description", description, byAlias, excludeNone)
         pyPutDump(result, "sources", sources, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -147,14 +203,34 @@ open class Step(
             val field4 = if (has4) pyOptionalString(raw4, "description") else null
             val (has5, raw5) = pyLookupField(data, "sources")
             val field5 = if (has5) pyOptionalList(raw5, "sources")?.map { item -> pyRequireModel(item, "sources", "StepSource", StepSource::modelValidate) } else null
-            return Step(
-                id = field0,
-                version = field1,
-                title = field2,
-                status = field3,
-                description = field4,
-                sources = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "version",
+                    "title",
+                    "status",
+                    "description",
+                    "sources",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                Step(
+                    id = field0,
+                    version = field1,
+                    title = field2,
+                    status = field3,
+                    description = field4,
+                    sources = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -185,6 +261,21 @@ open class PlanInfoEntity(
         PyWarnings.warn(ExperimentalWarning("PlanInfoEntity is in preview and may change in the future. Diagnostic: ExperimentalTeamsPlan"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "plan_type", "planType" -> planType
+            "steps" -> steps
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -193,6 +284,9 @@ open class PlanInfoEntity(
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "planType" else "plan_type", planType, byAlias, excludeNone)
         pyPutDump(result, "steps", steps, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -205,11 +299,29 @@ open class PlanInfoEntity(
             val field1 = pyRequireLiteralString(raw1, "plan_type", listOf("start", "continue", "complete", "stop", "error"))
             val (has2, raw2) = pyLookupField(data, "steps")
             val field2 = if (has2) pyOptionalList(raw2, "steps")?.map { item -> pyRequireModel(item, "steps", "Step", Step::modelValidate) } else null
-            return PlanInfoEntity(
-                type = field0,
-                planType = field1,
-                steps = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "plan_type",
+                    "planType",
+                    "steps",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                PlanInfoEntity(
+                    type = field0,
+                    planType = field1,
+                    steps = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

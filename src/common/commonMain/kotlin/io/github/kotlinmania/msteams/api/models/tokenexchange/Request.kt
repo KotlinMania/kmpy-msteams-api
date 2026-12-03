@@ -23,6 +23,20 @@ open class TokenExchangeRequest(
      */
     val token: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "uri" -> uri
+            "token" -> token
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -30,6 +44,9 @@ open class TokenExchangeRequest(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "uri", uri, byAlias, excludeNone)
         pyPutDump(result, "token", token, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -39,10 +56,26 @@ open class TokenExchangeRequest(
             val field0 = if (has0) pyOptionalString(raw0, "uri") else null
             val (has1, raw1) = pyLookupField(data, "token")
             val field1 = if (has1) pyOptionalString(raw1, "token") else null
-            return TokenExchangeRequest(
-                uri = field0,
-                token = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "uri",
+                    "token",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenExchangeRequest(
+                    uri = field0,
+                    token = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

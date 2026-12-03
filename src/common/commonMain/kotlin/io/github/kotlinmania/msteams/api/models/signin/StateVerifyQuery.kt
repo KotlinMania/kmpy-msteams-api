@@ -22,12 +22,28 @@ open class SignInStateVerifyQuery(
      */
     val state: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "state" -> state
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "state", state, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -35,9 +51,24 @@ open class SignInStateVerifyQuery(
         fun modelValidate(data: Map<String, Any?>): SignInStateVerifyQuery {
             val (has0, raw0) = pyLookupField(data, "state")
             val field0 = if (has0) pyOptionalString(raw0, "state") else null
-            return SignInStateVerifyQuery(
-                state = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "state",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SignInStateVerifyQuery(
+                    state = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

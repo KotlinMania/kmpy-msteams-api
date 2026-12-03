@@ -34,6 +34,22 @@ open class MeetingInfo(
      */
     val organizer: TeamsChannelAccount? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "details" -> details
+            "conversation" -> conversation
+            "organizer" -> organizer
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -43,6 +59,9 @@ open class MeetingInfo(
         pyPutDump(result, "details", details, byAlias, excludeNone)
         pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
         pyPutDump(result, "organizer", organizer, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -56,12 +75,30 @@ open class MeetingInfo(
             val field2 = if (has2) pyOptionalModel(raw2, "conversation", "ConversationAccount", ConversationAccount::modelValidate) else null
             val (has3, raw3) = pyLookupField(data, "organizer")
             val field3 = if (has3) pyOptionalModel(raw3, "organizer", "TeamsChannelAccount", TeamsChannelAccount::modelValidate) else null
-            return MeetingInfo(
-                id = field0,
-                details = field1,
-                conversation = field2,
-                organizer = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "details",
+                    "conversation",
+                    "organizer",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingInfo(
+                    id = field0,
+                    details = field1,
+                    conversation = field2,
+                    organizer = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

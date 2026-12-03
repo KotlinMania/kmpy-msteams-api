@@ -45,6 +45,25 @@ open class TeamDetails(
      */
     val tenantId: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "name" -> this.name
+            "type" -> type
+            "aad_group_id", "aadGroupId" -> aadGroupId
+            "channel_count", "channelCount" -> channelCount
+            "member_count", "memberCount" -> memberCount
+            "tenant_id", "tenantId" -> tenantId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -57,6 +76,9 @@ open class TeamDetails(
         pyPutDump(result, if (byAlias) "channelCount" else "channel_count", channelCount, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "memberCount" else "member_count", memberCount, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -77,15 +99,40 @@ open class TeamDetails(
             val field5 = if (has5) pyOptionalInt(raw5, "member_count") else null
             val (has6, raw6) = pyLookupField(data, "tenant_id", "tenantId")
             val field6 = if (has6) pyOptionalString(raw6, "tenant_id") else null
-            return TeamDetails(
-                id = field0,
-                name = field1,
-                type = field2,
-                aadGroupId = field3,
-                channelCount = field4,
-                memberCount = field5,
-                tenantId = field6,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "name",
+                    "type",
+                    "aad_group_id",
+                    "aadGroupId",
+                    "channel_count",
+                    "channelCount",
+                    "member_count",
+                    "memberCount",
+                    "tenant_id",
+                    "tenantId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TeamDetails(
+                    id = field0,
+                    name = field1,
+                    type = field2,
+                    aadGroupId = field3,
+                    channelCount = field4,
+                    memberCount = field5,
+                    tenantId = field6,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

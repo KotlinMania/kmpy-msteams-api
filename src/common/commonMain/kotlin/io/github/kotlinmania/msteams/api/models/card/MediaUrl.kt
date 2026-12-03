@@ -25,6 +25,20 @@ open class MediaUrl(
      */
     val profile: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "url" -> url
+            "profile" -> profile
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -32,6 +46,9 @@ open class MediaUrl(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "profile", profile, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -42,10 +59,26 @@ open class MediaUrl(
             val field0 = pyRequireString(raw0, "url")
             val (has1, raw1) = pyLookupField(data, "profile")
             val field1 = if (has1) pyOptionalString(raw1, "profile") else null
-            return MediaUrl(
-                url = field0,
-                profile = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "url",
+                    "profile",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MediaUrl(
+                    url = field0,
+                    profile = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

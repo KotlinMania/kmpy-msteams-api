@@ -45,6 +45,25 @@ open class MeetingDetails(
      */
     val scheduledEndTime: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "type" -> type
+            "join_url", "joinUrl" -> joinUrl
+            "title" -> title
+            "ms_graph_resource_id", "msGraphResourceId" -> msGraphResourceId
+            "scheduled_start_time", "scheduledStartTime" -> scheduledStartTime
+            "scheduled_end_time", "scheduledEndTime" -> scheduledEndTime
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -57,6 +76,9 @@ open class MeetingDetails(
         pyPutDump(result, if (byAlias) "msGraphResourceId" else "ms_graph_resource_id", msGraphResourceId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "scheduledStartTime" else "scheduled_start_time", scheduledStartTime, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "scheduledEndTime" else "scheduled_end_time", scheduledEndTime, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -81,15 +103,40 @@ open class MeetingDetails(
             val field5 = if (has5) pyOptionalString(raw5, "scheduled_start_time") else null
             val (has6, raw6) = pyLookupField(data, "scheduled_end_time", "scheduledEndTime")
             val field6 = if (has6) pyOptionalString(raw6, "scheduled_end_time") else null
-            return MeetingDetails(
-                id = field0,
-                type = field1,
-                joinUrl = field2,
-                title = field3,
-                msGraphResourceId = field4,
-                scheduledStartTime = field5,
-                scheduledEndTime = field6,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "type",
+                    "join_url",
+                    "joinUrl",
+                    "title",
+                    "ms_graph_resource_id",
+                    "msGraphResourceId",
+                    "scheduled_start_time",
+                    "scheduledStartTime",
+                    "scheduled_end_time",
+                    "scheduledEndTime",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                MeetingDetails(
+                    id = field0,
+                    type = field1,
+                    joinUrl = field2,
+                    title = field3,
+                    msGraphResourceId = field4,
+                    scheduledStartTime = field5,
+                    scheduledEndTime = field6,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

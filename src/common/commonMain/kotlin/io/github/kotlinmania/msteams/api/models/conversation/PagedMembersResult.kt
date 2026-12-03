@@ -26,6 +26,20 @@ open class PagedMembersResult(
      */
     val continuationToken: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "members" -> members
+            "continuation_token", "continuationToken" -> continuationToken
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -33,6 +47,9 @@ open class PagedMembersResult(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "members", members, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "continuationToken" else "continuation_token", continuationToken, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -42,10 +59,27 @@ open class PagedMembersResult(
             val field0 = if (has0) pyRequireList(raw0, "members").map { item -> pyRequireModel(item, "members", "TeamsChannelAccount", TeamsChannelAccount::modelValidate) } else emptyList()
             val (has1, raw1) = pyLookupField(data, "continuation_token", "continuationToken")
             val field1 = if (has1) pyOptionalString(raw1, "continuation_token") else null
-            return PagedMembersResult(
-                members = field0,
-                continuationToken = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "members",
+                    "continuation_token",
+                    "continuationToken",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                PagedMembersResult(
+                    members = field0,
+                    continuationToken = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

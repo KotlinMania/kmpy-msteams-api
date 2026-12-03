@@ -36,6 +36,23 @@ open class Attachment(
      */
     open val thumbnailUrl: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "content_type", "contentType" -> contentType
+            "content_url", "contentUrl" -> contentUrl
+            "content" -> content
+            "name" -> this.name
+            "thumbnail_url", "thumbnailUrl" -> thumbnailUrl
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -46,6 +63,9 @@ open class Attachment(
         pyPutDump(result, "content", content, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "thumbnailUrl" else "thumbnail_url", thumbnailUrl, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -61,13 +81,35 @@ open class Attachment(
             val field3 = if (has3) pyOptionalString(raw3, "name") else null
             val (has4, raw4) = pyLookupField(data, "thumbnail_url", "thumbnailUrl")
             val field4 = if (has4) pyOptionalString(raw4, "thumbnail_url") else null
-            return Attachment(
-                contentType = field0,
-                contentUrl = field1,
-                content = field2,
-                name = field3,
-                thumbnailUrl = field4,
-            )
+            val knownKeys =
+                setOf(
+                    "content_type",
+                    "contentType",
+                    "content_url",
+                    "contentUrl",
+                    "content",
+                    "name",
+                    "thumbnail_url",
+                    "thumbnailUrl",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                Attachment(
+                    contentType = field0,
+                    contentUrl = field1,
+                    content = field2,
+                    name = field3,
+                    thumbnailUrl = field4,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -28,6 +28,21 @@ open class TokenExchangeInvokeRequest(
      */
     val token: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "connection_name", "connectionName" -> connectionName
+            "token" -> token
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -36,6 +51,9 @@ open class TokenExchangeInvokeRequest(
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
         pyPutDump(result, "token", token, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -50,11 +68,29 @@ open class TokenExchangeInvokeRequest(
             val (has2, raw2) = pyLookupField(data, "token")
             if (!has2) throw PyValidationException("Missing required field: token")
             val field2 = pyRequireString(raw2, "token")
-            return TokenExchangeInvokeRequest(
-                id = field0,
-                connectionName = field1,
-                token = field2,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "connection_name",
+                    "connectionName",
+                    "token",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TokenExchangeInvokeRequest(
+                    id = field0,
+                    connectionName = field1,
+                    token = field2,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

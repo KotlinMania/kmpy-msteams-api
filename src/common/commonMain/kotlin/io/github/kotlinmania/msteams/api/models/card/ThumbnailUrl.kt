@@ -24,6 +24,20 @@ open class ThumbnailUrl(
      */
     val alt: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "url" -> url
+            "alt" -> alt
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -31,6 +45,9 @@ open class ThumbnailUrl(
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "alt", alt, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -42,10 +59,26 @@ open class ThumbnailUrl(
             val (has1, raw1) = pyLookupField(data, "alt")
             if (!has1) throw PyValidationException("Missing required field: alt")
             val field1 = pyRequireString(raw1, "alt")
-            return ThumbnailUrl(
-                url = field0,
-                alt = field1,
-            )
+            val knownKeys =
+                setOf(
+                    "url",
+                    "alt",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                ThumbnailUrl(
+                    url = field0,
+                    alt = field1,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

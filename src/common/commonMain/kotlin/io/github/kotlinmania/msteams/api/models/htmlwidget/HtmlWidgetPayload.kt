@@ -48,6 +48,22 @@ open class HtmlWidgetSecurityPolicy(
         PyWarnings.warn(ExperimentalWarning("HtmlWidgetSecurityPolicy is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "connect_domains", "connectDomains" -> connectDomains
+            "resource_domains", "resourceDomains" -> resourceDomains
+            "frame_domains", "frameDomains" -> frameDomains
+            "base_uri_domains", "baseUriDomains" -> baseUriDomains
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -57,6 +73,9 @@ open class HtmlWidgetSecurityPolicy(
         pyPutDump(result, if (byAlias) "resourceDomains" else "resource_domains", resourceDomains, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "frameDomains" else "frame_domains", frameDomains, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "baseUriDomains" else "base_uri_domains", baseUriDomains, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -70,12 +89,34 @@ open class HtmlWidgetSecurityPolicy(
             val field2 = if (has2) pyOptionalList(raw2, "frame_domains")?.map { item -> pyRequireString(item, "frame_domains") } else null
             val (has3, raw3) = pyLookupField(data, "base_uri_domains", "baseUriDomains")
             val field3 = if (has3) pyOptionalList(raw3, "base_uri_domains")?.map { item -> pyRequireString(item, "base_uri_domains") } else null
-            return HtmlWidgetSecurityPolicy(
-                connectDomains = field0,
-                resourceDomains = field1,
-                frameDomains = field2,
-                baseUriDomains = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "connect_domains",
+                    "connectDomains",
+                    "resource_domains",
+                    "resourceDomains",
+                    "frame_domains",
+                    "frameDomains",
+                    "base_uri_domains",
+                    "baseUriDomains",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                HtmlWidgetSecurityPolicy(
+                    connectDomains = field0,
+                    resourceDomains = field1,
+                    frameDomains = field2,
+                    baseUriDomains = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -103,6 +144,22 @@ open class HtmlWidgetPermissions(
         PyWarnings.warn(ExperimentalWarning("HtmlWidgetPermissions is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "camera" -> camera
+            "microphone" -> microphone
+            "geolocation" -> geolocation
+            "clipboard_write", "clipboardWrite" -> clipboardWrite
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -112,6 +169,9 @@ open class HtmlWidgetPermissions(
         pyPutDump(result, "microphone", microphone, byAlias, excludeNone)
         pyPutDump(result, "geolocation", geolocation, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "clipboardWrite" else "clipboard_write", clipboardWrite, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -125,12 +185,31 @@ open class HtmlWidgetPermissions(
             val field2 = if (has2) pyOptionalMap(raw2, "geolocation") else null
             val (has3, raw3) = pyLookupField(data, "clipboard_write", "clipboardWrite")
             val field3 = if (has3) pyOptionalMap(raw3, "clipboard_write") else null
-            return HtmlWidgetPermissions(
-                camera = field0,
-                microphone = field1,
-                geolocation = field2,
-                clipboardWrite = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "camera",
+                    "microphone",
+                    "geolocation",
+                    "clipboard_write",
+                    "clipboardWrite",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                HtmlWidgetPermissions(
+                    camera = field0,
+                    microphone = field1,
+                    geolocation = field2,
+                    clipboardWrite = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -192,6 +271,29 @@ open class HtmlWidgetPayload(
         PyWarnings.warn(ExperimentalWarning("HtmlWidgetPayload is in preview and may change in the future. Diagnostic: ExperimentalTeamsHtmlWidget"))
     }
 
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "name" -> this.name
+            "description" -> description
+            "html" -> html
+            "domain" -> domain
+            "security_policy", "securityPolicy" -> securityPolicy
+            "tool_input", "toolInput" -> toolInput
+            "tool_output", "toolOutput" -> toolOutput
+            "permissions" -> permissions
+            "mcp_url", "mcpUrl" -> mcpUrl
+            "correlation_id", "correlationId" -> correlationId
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -208,6 +310,9 @@ open class HtmlWidgetPayload(
         pyPutDump(result, "permissions", permissions, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "mcpUrl" else "mcp_url", mcpUrl, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "correlationId" else "correlation_id", correlationId, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -238,19 +343,49 @@ open class HtmlWidgetPayload(
             val field9 = if (has9) pyOptionalString(raw9, "mcp_url") else null
             val (has10, raw10) = pyLookupField(data, "correlation_id", "correlationId")
             val field10 = if (has10) pyOptionalString(raw10, "correlation_id") else null
-            return HtmlWidgetPayload(
-                type = field0,
-                name = field1,
-                description = field2,
-                html = field3,
-                domain = field4,
-                securityPolicy = field5,
-                toolInput = field6,
-                toolOutput = field7,
-                permissions = field8,
-                mcpUrl = field9,
-                correlationId = field10,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "name",
+                    "description",
+                    "html",
+                    "domain",
+                    "security_policy",
+                    "securityPolicy",
+                    "tool_input",
+                    "toolInput",
+                    "tool_output",
+                    "toolOutput",
+                    "permissions",
+                    "mcp_url",
+                    "mcpUrl",
+                    "correlation_id",
+                    "correlationId",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                HtmlWidgetPayload(
+                    type = field0,
+                    name = field1,
+                    description = field2,
+                    html = field3,
+                    domain = field4,
+                    securityPolicy = field5,
+                    toolInput = field6,
+                    toolOutput = field7,
+                    permissions = field8,
+                    mcpUrl = field9,
+                    correlationId = field10,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

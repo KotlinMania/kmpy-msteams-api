@@ -19,12 +19,28 @@ open class TaskModuleResponseBase(
      */
     open val type: String? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -32,9 +48,24 @@ open class TaskModuleResponseBase(
         fun modelValidate(data: Map<String, Any?>): TaskModuleResponseBase {
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyOptionalLiteralString(raw0, "type", listOf("message", "continue")) else null
-            return TaskModuleResponseBase(
-                type = field0,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                TaskModuleResponseBase(
+                    type = field0,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

@@ -94,6 +94,35 @@ open class Message(
      */
     val reactions: List<MessageReaction>? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "id" -> id
+            "reply_to_id", "replyToId" -> replyToId
+            "message_type", "messageType" -> messageType
+            "created_date_time", "createdDateTime" -> createdDateTime
+            "last_modified_date_time", "lastModifiedDateTime" -> lastModifiedDateTime
+            "deleted" -> deleted
+            "subject" -> subject
+            "summary" -> summary
+            "importance" -> importance
+            "locale" -> locale
+            "link_to_message", "linkToMessage" -> linkToMessage
+            "from_", "from" -> from
+            "body" -> body
+            "attachment_layout", "attachmentLayout" -> attachmentLayout
+            "attachments" -> attachments
+            "mentions" -> mentions
+            "reactions" -> reactions
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -116,6 +145,9 @@ open class Message(
         pyPutDump(result, "attachments", attachments, byAlias, excludeNone)
         pyPutDump(result, "mentions", mentions, byAlias, excludeNone)
         pyPutDump(result, "reactions", reactions, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -156,25 +188,63 @@ open class Message(
             val field15 = if (has15) pyOptionalList(raw15, "mentions")?.map { item -> pyRequireModel(item, "mentions", "MessageMention", MessageMention::modelValidate) } else null
             val (has16, raw16) = pyLookupField(data, "reactions")
             val field16 = if (has16) pyOptionalList(raw16, "reactions")?.map { item -> pyRequireModel(item, "reactions", "MessageReaction", MessageReaction::modelValidate) } else null
-            return Message(
-                id = field0,
-                replyToId = field1,
-                messageType = field2,
-                createdDateTime = field3,
-                lastModifiedDateTime = field4,
-                deleted = field5,
-                subject = field6,
-                summary = field7,
-                importance = field8,
-                locale = field9,
-                linkToMessage = field10,
-                from = field11,
-                body = field12,
-                attachmentLayout = field13,
-                attachments = field14,
-                mentions = field15,
-                reactions = field16,
-            )
+            val knownKeys =
+                setOf(
+                    "id",
+                    "reply_to_id",
+                    "replyToId",
+                    "message_type",
+                    "messageType",
+                    "created_date_time",
+                    "createdDateTime",
+                    "last_modified_date_time",
+                    "lastModifiedDateTime",
+                    "deleted",
+                    "subject",
+                    "summary",
+                    "importance",
+                    "locale",
+                    "link_to_message",
+                    "linkToMessage",
+                    "from_",
+                    "from",
+                    "body",
+                    "attachment_layout",
+                    "attachmentLayout",
+                    "attachments",
+                    "mentions",
+                    "reactions",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                Message(
+                    id = field0,
+                    replyToId = field1,
+                    messageType = field2,
+                    createdDateTime = field3,
+                    lastModifiedDateTime = field4,
+                    deleted = field5,
+                    subject = field6,
+                    summary = field7,
+                    importance = field8,
+                    locale = field9,
+                    linkToMessage = field10,
+                    from = field11,
+                    body = field12,
+                    attachmentLayout = field13,
+                    attachments = field14,
+                    mentions = field15,
+                    reactions = field16,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }

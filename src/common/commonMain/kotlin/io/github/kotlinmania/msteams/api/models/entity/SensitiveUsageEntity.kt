@@ -26,6 +26,22 @@ open class SensitiveUsagePattern(
     val name: String,
     val termCode: String,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "at_type", "@type", "atType" -> atType
+            "in_defined_term_set", "inDefinedTermSet" -> inDefinedTermSet
+            "name" -> this.name
+            "term_code", "termCode" -> termCode
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -35,6 +51,9 @@ open class SensitiveUsagePattern(
         pyPutDump(result, if (byAlias) "inDefinedTermSet" else "in_defined_term_set", inDefinedTermSet, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "termCode" else "term_code", termCode, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -51,12 +70,33 @@ open class SensitiveUsagePattern(
             val (has3, raw3) = pyLookupField(data, "term_code", "termCode")
             if (!has3) throw PyValidationException("Missing required field: term_code")
             val field3 = pyRequireString(raw3, "term_code")
-            return SensitiveUsagePattern(
-                atType = field0,
-                inDefinedTermSet = field1,
-                name = field2,
-                termCode = field3,
-            )
+            val knownKeys =
+                setOf(
+                    "at_type",
+                    "@type",
+                    "in_defined_term_set",
+                    "inDefinedTermSet",
+                    "name",
+                    "term_code",
+                    "termCode",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SensitiveUsagePattern(
+                    atType = field0,
+                    inDefinedTermSet = field1,
+                    name = field2,
+                    termCode = field3,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -95,6 +135,25 @@ open class SensitiveUsage(
      */
     val pattern: SensitiveUsagePattern? = null,
 ) : CustomBaseModel() {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "type" -> type
+            "at_type", "@type", "atType" -> atType
+            "at_id", "@id", "atId" -> atId
+            "name" -> this.name
+            "description" -> description
+            "position" -> position
+            "pattern" -> pattern
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        super.pySetAttr(name, value)
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -107,6 +166,9 @@ open class SensitiveUsage(
         pyPutDump(result, "description", description, byAlias, excludeNone)
         pyPutDump(result, "position", position, byAlias, excludeNone)
         pyPutDump(result, "pattern", pattern, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -126,15 +188,38 @@ open class SensitiveUsage(
             val field5 = if (has5) pyOptionalInt(raw5, "position") else null
             val (has6, raw6) = pyLookupField(data, "pattern")
             val field6 = if (has6) pyOptionalModel(raw6, "pattern", "SensitiveUsagePattern", SensitiveUsagePattern::modelValidate) else null
-            return SensitiveUsage(
-                type = field0,
-                atType = field1,
-                atId = field2,
-                name = field3,
-                description = field4,
-                position = field5,
-                pattern = field6,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "at_type",
+                    "@type",
+                    "at_id",
+                    "@id",
+                    "name",
+                    "description",
+                    "position",
+                    "pattern",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SensitiveUsage(
+                    type = field0,
+                    atType = field1,
+                    atId = field2,
+                    name = field3,
+                    description = field4,
+                    position = field5,
+                    pattern = field6,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
@@ -151,8 +236,24 @@ open class SensitiveUsageEntity(
     /**
      * As part of the usage field
      */
-    val usageInfo: SensitiveUsage? = null,
+    var usageInfo: SensitiveUsage? = null,
 ) : MessageEntity(type = type, atType = atType, atContext = atContext, atId = atId, additionalType = additionalType) {
+    override fun pyGetAttrOrNull(name: String): Any? =
+        when (name) {
+            "usage_info", "usageInfo" -> usageInfo
+            else -> super.pyGetAttrOrNull(name)
+        }
+
+    override fun pySetAttr(
+        name: String,
+        value: Any?,
+    ) {
+        when (name) {
+            "usage_info", "usageInfo" -> usageInfo = pyOptionalModel(value, "usage_info", "SensitiveUsage", SensitiveUsage::modelValidate)
+            else -> super.pySetAttr(name, value)
+        }
+    }
+
     override fun modelDump(
         byAlias: Boolean,
         excludeNone: Boolean,
@@ -164,6 +265,9 @@ open class SensitiveUsageEntity(
         pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "additionalType" else "additional_type", additionalType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "usageInfo" else "usage_info", usageInfo, byAlias, excludeNone)
+        for ((extraKey, extraVal) in modelExtra) {
+            pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)
+        }
         return result
     }
 
@@ -181,14 +285,39 @@ open class SensitiveUsageEntity(
             val field4 = if (has4) pyOptionalList(raw4, "additional_type")?.map { item -> pyRequireString(item, "additional_type") } else null
             val (has5, raw5) = pyLookupField(data, "usage_info", "usageInfo")
             val field5 = if (has5) pyOptionalModel(raw5, "usage_info", "SensitiveUsage", SensitiveUsage::modelValidate) else null
-            return SensitiveUsageEntity(
-                type = field0,
-                atType = field1,
-                atContext = field2,
-                atId = field3,
-                additionalType = field4,
-                usageInfo = field5,
-            )
+            val knownKeys =
+                setOf(
+                    "type",
+                    "at_type",
+                    "@type",
+                    "at_context",
+                    "@context",
+                    "at_id",
+                    "@id",
+                    "additional_type",
+                    "additionalType",
+                    "usage_info",
+                    "usageInfo",
+                )
+            val extra = LinkedHashMap<String, Any?>()
+            for ((k, v) in data) {
+                if (k !in knownKeys) {
+                    extra[k] = v
+                }
+            }
+            val instance =
+                SensitiveUsageEntity(
+                    type = field0,
+                    atType = field1,
+                    atContext = field2,
+                    atId = field3,
+                    additionalType = field4,
+                    usageInfo = field5,
+                )
+            if (extra.isNotEmpty()) {
+                instance.putModelExtra(extra)
+            }
+            return instance
         }
     }
 }
