@@ -5,7 +5,9 @@ package io.github.kotlinmania.msteams.api.activities.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.kmpy.lang.PyDeprecationWarning
 import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.kmpy.lang.PyWarnings
 import io.github.kotlinmania.kmpy.lang.pyLookupField
 import io.github.kotlinmania.kmpy.lang.pyOptionalList
 import io.github.kotlinmania.kmpy.lang.pyOptionalModel
@@ -225,6 +227,7 @@ open class MessageReactionActivityInput(
      */
     @Deprecated("MessageReactionActivityInput is deprecated and will be removed in a future release. ")
     fun addReaction(reaction: MessageReaction): MessageReactionActivityInput {
+        PyWarnings.warn(PyDeprecationWarning("MessageReactionActivityInput is deprecated and will be removed in a future release. "))
         if (!(!reactionsAdded.isNullOrEmpty())) {
             reactionsAdded = emptyList()
         }
@@ -247,6 +250,7 @@ open class MessageReactionActivityInput(
      */
     @Deprecated("MessageReactionActivityInput is deprecated and will be removed in a future release.")
     fun removeReaction(reaction: MessageReaction): MessageReactionActivityInput {
+        PyWarnings.warn(PyDeprecationWarning("MessageReactionActivityInput is deprecated and will be removed in a future release."))
         if (!reactionsAdded.isNullOrEmpty()) {
             for ((i, addedReaction) in checkNotNull(reactionsAdded).withIndex()) {
                 val addedUser: MessageUser? = addedReaction.user

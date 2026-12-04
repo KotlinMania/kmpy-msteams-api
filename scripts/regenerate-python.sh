@@ -62,6 +62,28 @@ modules=(
     api/auth/credentials.py
     api/auth/json_web_token.py
     api/auth/token.py
+    api/clients/api_client.py
+    api/clients/api_client_settings.py
+    api/clients/base_client.py
+    api/clients/bot/client.py
+    api/clients/bot/params.py
+    api/clients/bot/sign_in_client.py
+    api/clients/bot/token_client.py
+    api/clients/conversation/activity.py
+    api/clients/conversation/client.py
+    api/clients/conversation/member.py
+    api/clients/conversation/params.py
+    api/clients/meeting/client.py
+    api/clients/reaction/client.py
+    api/clients/team/client.py
+    api/clients/team/params.py
+    api/clients/user/client.py
+    api/clients/user/params.py
+    api/clients/user/token_client.py
+    api/diagnostics/_constants.py
+    api/diagnostics/_helpers.py
+    api/diagnostics/_outbound.py
+    api/diagnostics/_telemetry.py
     api/models/account.py
     api/models/action.py
     api/models/activity.py

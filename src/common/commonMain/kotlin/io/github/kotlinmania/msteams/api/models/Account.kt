@@ -79,6 +79,7 @@ open class Account(
     val tenantId: String? = null,
 ) : CustomBaseModel() {
     // py name: agentic_identity
+    @Suppress("NullCheckOnMutableProperty")
     val agenticIdentity: AgenticIdentity?
         get() {
             if (agenticAppBlueprintId == null) {

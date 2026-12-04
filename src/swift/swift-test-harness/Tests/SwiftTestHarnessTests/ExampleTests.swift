@@ -73,6 +73,40 @@ struct MsteamsApiExportTests {
         _ = typing.withText(value: "Preparing").addText(text: "...")
         #expect(typing.text == "Preparing...")
     }
+
+    @Test("Phase 3 clients and diagnostics types work through Swift Export")
+    func testPhase3ClientsAndDiagnostics() throws {
+        let settings = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.clients.ApiClientSettings(
+            oauthUrl: "https://europe.token.botframework.com"
+        )
+        #expect(settings.oauthUrl == "https://europe.token.botframework.com")
+
+        let metadata = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.diagnostics.ApiOutboundTelemetryMetadata(
+            operation: "create",
+            attributes: ["conversation.id": "conv-1"],
+            onResponse: nil
+        )
+        #expect(metadata.operation == "create")
+
+        let params = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.clients.conversation.CreateConversationParams(
+            members: nil,
+            tenantId: "tenant-123",
+            activity: nil,
+            channelData: nil
+        )
+        #expect(params.tenantId == "tenant-123")
+
+        let client = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.clients.ApiClient(
+            serviceUrl: "https://smba.trafficmanager.net/teams/",
+            options: nil,
+            apiClientSettings: settings,
+            cloud: nil,
+            tokenProvider: nil,
+            agenticIdentity: nil
+        )
+        #expect(client.serviceUrl == "https://smba.trafficmanager.net/teams")
+        #expect(client.conversations.serviceUrl == "https://smba.trafficmanager.net/teams")
+    }
 }
 #elseif canImport(XCTest)
 import XCTest
@@ -144,6 +178,39 @@ final class MsteamsApiExportTests: XCTestCase {
         )
         _ = typing.withText(value: "Preparing").addText(text: "...")
         XCTAssertEqual(typing.text, "Preparing...")
+    }
+
+    func testPhase3ClientsAndDiagnostics() throws {
+        let settings = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.clients.ApiClientSettings(
+            oauthUrl: "https://europe.token.botframework.com"
+        )
+        XCTAssertEqual(settings.oauthUrl, "https://europe.token.botframework.com")
+
+        let metadata = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.diagnostics.ApiOutboundTelemetryMetadata(
+            operation: "create",
+            attributes: ["conversation.id": "conv-1"],
+            onResponse: nil
+        )
+        XCTAssertEqual(metadata.operation, "create")
+
+        let params = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.clients.conversation.CreateConversationParams(
+            members: nil,
+            tenantId: "tenant-123",
+            activity: nil,
+            channelData: nil
+        )
+        XCTAssertEqual(params.tenantId, "tenant-123")
+
+        let client = ExportedKotlinPackages.io.github.kotlinmania.msteams.api.clients.ApiClient(
+            serviceUrl: "https://smba.trafficmanager.net/teams/",
+            options: nil,
+            apiClientSettings: settings,
+            cloud: nil,
+            tokenProvider: nil,
+            agenticIdentity: nil
+        )
+        XCTAssertEqual(client.serviceUrl, "https://smba.trafficmanager.net/teams")
+        XCTAssertEqual(client.conversations.serviceUrl, "https://smba.trafficmanager.net/teams")
     }
 }
 #endif
