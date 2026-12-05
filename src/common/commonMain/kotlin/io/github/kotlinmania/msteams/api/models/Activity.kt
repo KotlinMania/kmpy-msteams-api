@@ -62,7 +62,7 @@ open class ActivityInput(
     /**
      * Contains the ID of the message to which this message is a reply.
      */
-    open val replyToId: String? = null,
+    open var replyToId: String? = null,
     /**
      * Represents the entities that were mentioned in the message.
      */
@@ -266,6 +266,7 @@ open class ActivityInput(
             "channel_id", "channelId" -> channelId = pyOptionalString(value, "channel_id")
             "from_", "from" -> from = pyOptionalModel(value, "from_", "Account", Account::modelValidate)
             "conversation" -> conversation = pyOptionalModel(value, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
+            "reply_to_id", "replyToId" -> replyToId = pyOptionalString(value, "reply_to_id")
             "entities" -> entities = pyOptionalList(value, "entities")?.map { item -> validateEntity(item) }
             "channel_data", "channelData" -> channelData = pyOptionalModel(value, "channel_data", "ChannelData", ChannelData::modelValidate)
             "id" -> id = pyOptionalString(value, "id")
