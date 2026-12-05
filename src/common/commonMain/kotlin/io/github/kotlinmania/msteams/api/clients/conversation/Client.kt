@@ -365,12 +365,16 @@ class ConversationClient(
     /**
      * Add a reaction to an activity in a conversation.
      */
-    suspend fun addReaction(conversationId: String, activityId: String, reactionType: MessageReactionType) = backingReactionsClient.add(conversationId, activityId, reactionType)
+    suspend fun addReaction(conversationId: String, activityId: String, reactionType: MessageReactionType) {
+        backingReactionsClient.add(conversationId, activityId, reactionType)
+    }
 
     /**
      * Delete a reaction from an activity in a conversation.
      */
-    suspend fun deleteReaction(conversationId: String, activityId: String, reactionType: MessageReactionType) = backingReactionsClient.delete(conversationId, activityId, reactionType)
+    suspend fun deleteReaction(conversationId: String, activityId: String, reactionType: MessageReactionType) {
+        backingReactionsClient.delete(conversationId, activityId, reactionType)
+    }
 
     /**
      * Create a new conversation.

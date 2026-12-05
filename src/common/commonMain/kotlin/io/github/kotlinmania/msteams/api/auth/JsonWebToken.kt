@@ -69,7 +69,7 @@ data class JsonWebTokenPayload(
         pyPutDump(result, "exp", exp, byAlias, excludeNone)
         pyPutDump(result, "kid", kid, byAlias, excludeNone)
         pyPutDump(result, "appid", appid, byAlias, excludeNone)
-        pyPutDump(result, if (byAlias) "appDisplayname" else "app_displayname", appDisplayname, byAlias, excludeNone)
+        pyPutDump(result, "app_displayname", appDisplayname, byAlias, excludeNone)
         pyPutDump(result, "tid", tid, byAlias, excludeNone)
         pyPutDump(result, "version", version, byAlias, excludeNone)
         pyPutDump(result, "serviceurl", serviceurl, byAlias, excludeNone)
@@ -91,7 +91,7 @@ data class JsonWebTokenPayload(
             val field3 = if (has3) pyOptionalString(raw3, "kid") else null
             val (has4, raw4) = pyLookupField(data, "appid")
             val field4 = if (has4) pyOptionalString(raw4, "appid") else null
-            val (has5, raw5) = pyLookupField(data, "app_displayname", "appDisplayname")
+            val (has5, raw5) = pyLookupField(data, "app_displayname", "app_displayname")
             val field5 = if (has5) pyOptionalString(raw5, "app_displayname") else null
             val (has6, raw6) = pyLookupField(data, "tid")
             val field6 = if (has6) pyOptionalString(raw6, "tid") else null
@@ -107,7 +107,6 @@ data class JsonWebTokenPayload(
                     "kid",
                     "appid",
                     "app_displayname",
-                    "appDisplayname",
                     "tid",
                     "version",
                     "serviceurl",

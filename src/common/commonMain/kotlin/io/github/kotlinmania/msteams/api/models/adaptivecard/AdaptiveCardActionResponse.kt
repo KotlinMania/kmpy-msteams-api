@@ -63,7 +63,7 @@ open class AdaptiveCardActionCardResponse(
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.card.adaptive")) else "application/vnd.microsoft.card.adaptive"
             val (has2, raw2) = pyLookupField(data, "value")
             if (!has2) throw PyValidationException("Missing required field: value")
-            val field2 = (raw2 as? AdaptiveCard ?: throw PyValidationException("Field 'value' expected AdaptiveCard"))
+            val field2 = pyRequireModel(raw2, "value", "AdaptiveCard", AdaptiveCard::modelValidate)
             val knownKeys =
                 setOf(
                     "status_code",

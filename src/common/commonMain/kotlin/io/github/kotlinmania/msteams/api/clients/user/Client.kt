@@ -67,7 +67,9 @@ class UserClient(
     /**
      * Sign a user out of the given connection.
      */
-    suspend fun signOut(params: SignOutUserParams) = backingToken.signOut(params)
+    suspend fun signOut(params: SignOutUserParams) {
+        backingToken.signOut(params)
+    }
 
     /**
      * Exchange a user token for the given connection.

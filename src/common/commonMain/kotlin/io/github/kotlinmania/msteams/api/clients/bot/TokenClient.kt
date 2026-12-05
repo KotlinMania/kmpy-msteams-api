@@ -53,24 +53,24 @@ data class GetBotTokenResponse(
         excludeNone: Boolean,
     ): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
-        pyPutDump(result, if (byAlias) "tokenType" else "token_type", tokenType, byAlias, excludeNone)
-        pyPutDump(result, if (byAlias) "expiresIn" else "expires_in", expiresIn, byAlias, excludeNone)
-        pyPutDump(result, if (byAlias) "extExpiresIn" else "ext_expires_in", extExpiresIn, byAlias, excludeNone)
-        pyPutDump(result, if (byAlias) "accessToken" else "access_token", accessToken, byAlias, excludeNone)
+        pyPutDump(result, "token_type", tokenType, byAlias, excludeNone)
+        pyPutDump(result, "expires_in", expiresIn, byAlias, excludeNone)
+        pyPutDump(result, "ext_expires_in", extExpiresIn, byAlias, excludeNone)
+        pyPutDump(result, "access_token", accessToken, byAlias, excludeNone)
         return result
     }
 
     companion object {
         fun modelValidate(data: Map<String, Any?>): GetBotTokenResponse {
-            val (has0, raw0) = pyLookupField(data, "token_type", "tokenType")
+            val (has0, raw0) = pyLookupField(data, "token_type", "token_type")
             if (!has0) throw PyValidationException("Missing required field: token_type")
             val field0 = pyRequireLiteralString(raw0, "token_type", listOf("Bearer"))
-            val (has1, raw1) = pyLookupField(data, "expires_in", "expiresIn")
+            val (has1, raw1) = pyLookupField(data, "expires_in", "expires_in")
             if (!has1) throw PyValidationException("Missing required field: expires_in")
             val field1 = pyRequireInt(raw1, "expires_in")
-            val (has2, raw2) = pyLookupField(data, "ext_expires_in", "extExpiresIn")
+            val (has2, raw2) = pyLookupField(data, "ext_expires_in", "ext_expires_in")
             val field2 = if (has2) pyOptionalInt(raw2, "ext_expires_in") else null
-            val (has3, raw3) = pyLookupField(data, "access_token", "accessToken")
+            val (has3, raw3) = pyLookupField(data, "access_token", "access_token")
             if (!has3) throw PyValidationException("Missing required field: access_token")
             val field3 = pyRequireString(raw3, "access_token")
             return GetBotTokenResponse(

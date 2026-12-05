@@ -125,7 +125,7 @@ open class AdaptiveCardAttachment(
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.adaptive")) else "application/vnd.microsoft.card.adaptive"
             val (has1, raw1) = pyLookupField(data, "content")
             if (!has1) throw PyValidationException("Missing required field: content")
-            val field1 = (raw1 as? AdaptiveCard ?: throw PyValidationException("Field 'content' expected AdaptiveCard"))
+            val field1 = pyRequireModel(raw1, "content", "AdaptiveCard", AdaptiveCard::modelValidate)
             val knownKeys =
                 setOf(
                     "content_type",
