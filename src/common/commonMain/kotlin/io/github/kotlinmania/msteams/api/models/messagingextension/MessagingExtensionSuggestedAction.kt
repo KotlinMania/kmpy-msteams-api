@@ -27,17 +27,11 @@ open class MessagingExtensionSuggestedAction(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "actions", actions, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -50,20 +44,14 @@ open class MessagingExtensionSuggestedAction(
         fun modelValidate(data: Map<String, Any?>): MessagingExtensionSuggestedAction {
             val (has0, raw0) = pyLookupField(data, "actions")
             val field0 = if (has0) pyOptionalList(raw0, "actions")?.map { item -> pyRequireModel(item, "actions", "CardAction", CardAction::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "actions",
-                )
+            val knownKeys = setOf("actions")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessagingExtensionSuggestedAction(
-                    actions = field0,
-                )
+            val instance = MessagingExtensionSuggestedAction(actions = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

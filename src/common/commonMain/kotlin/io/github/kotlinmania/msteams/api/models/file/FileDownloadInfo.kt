@@ -44,17 +44,11 @@ open class FileDownloadInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "downloadUrl" else "download_url", downloadUrl, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "uniqueId" else "unique_id", uniqueId, byAlias, excludeNone)
@@ -76,29 +70,14 @@ open class FileDownloadInfo(
             val field2 = if (has2) pyOptionalString(raw2, "file_type") else null
             val (has3, raw3) = pyLookupField(data, "etag")
             val field3 = if (has3) pyOptionalString(raw3, "etag") else null
-            val knownKeys =
-                setOf(
-                    "download_url",
-                    "downloadUrl",
-                    "unique_id",
-                    "uniqueId",
-                    "file_type",
-                    "fileType",
-                    "etag",
-                )
+            val knownKeys = setOf("download_url", "downloadUrl", "unique_id", "uniqueId", "file_type", "fileType", "etag")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                FileDownloadInfo(
-                    downloadUrl = field0,
-                    uniqueId = field1,
-                    fileType = field2,
-                    etag = field3,
-                )
+            val instance = FileDownloadInfo(downloadUrl = field0, uniqueId = field1, fileType = field2, etag = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

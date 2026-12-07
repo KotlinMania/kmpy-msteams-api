@@ -49,17 +49,11 @@ open class OAuthCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "text", text, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -75,10 +69,14 @@ open class OAuthCard(
     companion object {
         fun modelValidate(data: Map<String, Any?>): OAuthCard {
             val (has0, raw0) = pyLookupField(data, "text")
-            if (!has0) throw PyValidationException("Missing required field: text")
+            if (!has0) {
+                throw PyValidationException("Missing required field: text")
+            }
             val field0 = pyRequireString(raw0, "text")
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "token_exchange_resource", "tokenExchangeResource")
             val field2 = if (has2) pyOptionalModel(raw2, "token_exchange_resource", "TokenExchangeResource", TokenExchangeResource::modelValidate) else null
@@ -86,31 +84,14 @@ open class OAuthCard(
             val field3 = if (has3) pyOptionalModel(raw3, "token_post_resource", "TokenPostResource", TokenPostResource::modelValidate) else null
             val (has4, raw4) = pyLookupField(data, "buttons")
             val field4 = if (has4) pyOptionalList(raw4, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "text",
-                    "connection_name",
-                    "connectionName",
-                    "token_exchange_resource",
-                    "tokenExchangeResource",
-                    "token_post_resource",
-                    "tokenPostResource",
-                    "buttons",
-                )
+            val knownKeys = setOf("text", "connection_name", "connectionName", "token_exchange_resource", "tokenExchangeResource", "token_post_resource", "tokenPostResource", "buttons")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                OAuthCard(
-                    text = field0,
-                    connectionName = field1,
-                    tokenExchangeResource = field2,
-                    tokenPostResource = field3,
-                    buttons = field4,
-                )
+            val instance = OAuthCard(text = field0, connectionName = field1, tokenExchangeResource = field2, tokenPostResource = field3, buttons = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

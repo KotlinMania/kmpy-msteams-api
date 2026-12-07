@@ -46,17 +46,11 @@ open class GetUserTokenParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -71,38 +65,27 @@ open class GetUserTokenParams(
     companion object {
         fun modelValidate(data: Map<String, Any?>): GetUserTokenParams {
             val (has0, raw0) = pyLookupField(data, "user_id", "userId")
-            if (!has0) throw PyValidationException("Missing required field: user_id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: user_id")
+            }
             val field0 = pyRequireString(raw0, "user_id")
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "channel_id", "channelId")
             val field2 = if (has2) pyOptionalString(raw2, "channel_id") else null
             val (has3, raw3) = pyLookupField(data, "code")
             val field3 = if (has3) pyOptionalString(raw3, "code") else null
-            val knownKeys =
-                setOf(
-                    "user_id",
-                    "userId",
-                    "connection_name",
-                    "connectionName",
-                    "channel_id",
-                    "channelId",
-                    "code",
-                )
+            val knownKeys = setOf("user_id", "userId", "connection_name", "connectionName", "channel_id", "channelId", "code")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                GetUserTokenParams(
-                    userId = field0,
-                    connectionName = field1,
-                    channelId = field2,
-                    code = field3,
-                )
+            val instance = GetUserTokenParams(userId = field0, connectionName = field1, channelId = field2, code = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -141,17 +124,11 @@ open class GetUserAADTokenParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -166,41 +143,33 @@ open class GetUserAADTokenParams(
     companion object {
         fun modelValidate(data: Map<String, Any?>): GetUserAADTokenParams {
             val (has0, raw0) = pyLookupField(data, "user_id", "userId")
-            if (!has0) throw PyValidationException("Missing required field: user_id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: user_id")
+            }
             val field0 = pyRequireString(raw0, "user_id")
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "resource_urls", "resourceUrls")
-            if (!has2) throw PyValidationException("Missing required field: resource_urls")
+            if (!has2) {
+                throw PyValidationException("Missing required field: resource_urls")
+            }
             val field2 = pyRequireList(raw2, "resource_urls").map { item -> pyRequireString(item, "resource_urls") }
             val (has3, raw3) = pyLookupField(data, "channel_id", "channelId")
-            if (!has3) throw PyValidationException("Missing required field: channel_id")
+            if (!has3) {
+                throw PyValidationException("Missing required field: channel_id")
+            }
             val field3 = pyRequireString(raw3, "channel_id")
-            val knownKeys =
-                setOf(
-                    "user_id",
-                    "userId",
-                    "connection_name",
-                    "connectionName",
-                    "resource_urls",
-                    "resourceUrls",
-                    "channel_id",
-                    "channelId",
-                )
+            val knownKeys = setOf("user_id", "userId", "connection_name", "connectionName", "resource_urls", "resourceUrls", "channel_id", "channelId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                GetUserAADTokenParams(
-                    userId = field0,
-                    connectionName = field1,
-                    resourceUrls = field2,
-                    channelId = field3,
-                )
+            val instance = GetUserAADTokenParams(userId = field0, connectionName = field1, resourceUrls = field2, channelId = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -235,17 +204,11 @@ open class GetUserTokenStatusParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "channelId" else "channel_id", channelId, byAlias, excludeNone)
@@ -259,34 +222,25 @@ open class GetUserTokenStatusParams(
     companion object {
         fun modelValidate(data: Map<String, Any?>): GetUserTokenStatusParams {
             val (has0, raw0) = pyLookupField(data, "user_id", "userId")
-            if (!has0) throw PyValidationException("Missing required field: user_id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: user_id")
+            }
             val field0 = pyRequireString(raw0, "user_id")
             val (has1, raw1) = pyLookupField(data, "channel_id", "channelId")
-            if (!has1) throw PyValidationException("Missing required field: channel_id")
+            if (!has1) {
+                throw PyValidationException("Missing required field: channel_id")
+            }
             val field1 = pyRequireString(raw1, "channel_id")
             val (has2, raw2) = pyLookupField(data, "include_filter", "includeFilter")
             val field2 = if (has2) pyOptionalString(raw2, "include_filter") else null
-            val knownKeys =
-                setOf(
-                    "user_id",
-                    "userId",
-                    "channel_id",
-                    "channelId",
-                    "include_filter",
-                    "includeFilter",
-                )
+            val knownKeys = setOf("user_id", "userId", "channel_id", "channelId", "include_filter", "includeFilter")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                GetUserTokenStatusParams(
-                    userId = field0,
-                    channelId = field1,
-                    includeFilter = field2,
-                )
+            val instance = GetUserTokenStatusParams(userId = field0, channelId = field1, includeFilter = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -320,17 +274,11 @@ open class SignOutUserParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -344,35 +292,28 @@ open class SignOutUserParams(
     companion object {
         fun modelValidate(data: Map<String, Any?>): SignOutUserParams {
             val (has0, raw0) = pyLookupField(data, "user_id", "userId")
-            if (!has0) throw PyValidationException("Missing required field: user_id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: user_id")
+            }
             val field0 = pyRequireString(raw0, "user_id")
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "channel_id", "channelId")
-            if (!has2) throw PyValidationException("Missing required field: channel_id")
+            if (!has2) {
+                throw PyValidationException("Missing required field: channel_id")
+            }
             val field2 = pyRequireString(raw2, "channel_id")
-            val knownKeys =
-                setOf(
-                    "user_id",
-                    "userId",
-                    "connection_name",
-                    "connectionName",
-                    "channel_id",
-                    "channelId",
-                )
+            val knownKeys = setOf("user_id", "userId", "connection_name", "connectionName", "channel_id", "channelId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SignOutUserParams(
-                    userId = field0,
-                    connectionName = field1,
-                    channelId = field2,
-                )
+            val instance = SignOutUserParams(userId = field0, connectionName = field1, channelId = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -411,17 +352,11 @@ open class ExchangeUserTokenParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -436,41 +371,33 @@ open class ExchangeUserTokenParams(
     companion object {
         fun modelValidate(data: Map<String, Any?>): ExchangeUserTokenParams {
             val (has0, raw0) = pyLookupField(data, "user_id", "userId")
-            if (!has0) throw PyValidationException("Missing required field: user_id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: user_id")
+            }
             val field0 = pyRequireString(raw0, "user_id")
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "channel_id", "channelId")
-            if (!has2) throw PyValidationException("Missing required field: channel_id")
+            if (!has2) {
+                throw PyValidationException("Missing required field: channel_id")
+            }
             val field2 = pyRequireString(raw2, "channel_id")
             val (has3, raw3) = pyLookupField(data, "exchange_request", "exchangeRequest")
-            if (!has3) throw PyValidationException("Missing required field: exchange_request")
+            if (!has3) {
+                throw PyValidationException("Missing required field: exchange_request")
+            }
             val field3 = pyRequireModel(raw3, "exchange_request", "TokenExchangeRequest", TokenExchangeRequest::modelValidate)
-            val knownKeys =
-                setOf(
-                    "user_id",
-                    "userId",
-                    "connection_name",
-                    "connectionName",
-                    "channel_id",
-                    "channelId",
-                    "exchange_request",
-                    "exchangeRequest",
-                )
+            val knownKeys = setOf("user_id", "userId", "connection_name", "connectionName", "channel_id", "channelId", "exchange_request", "exchangeRequest")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ExchangeUserTokenParams(
-                    userId = field0,
-                    connectionName = field1,
-                    channelId = field2,
-                    exchangeRequest = field3,
-                )
+            val instance = ExchangeUserTokenParams(userId = field0, connectionName = field1, channelId = field2, exchangeRequest = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

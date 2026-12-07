@@ -33,17 +33,11 @@ open class O365ConnectorCardActionQuery(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "body", body, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "actionId" else "action_id", actionId, byAlias, excludeNone)
@@ -59,23 +53,14 @@ open class O365ConnectorCardActionQuery(
             val field0 = if (has0) pyOptionalString(raw0, "body") else null
             val (has1, raw1) = pyLookupField(data, "action_id", "actionId")
             val field1 = if (has1) pyOptionalString(raw1, "action_id") else null
-            val knownKeys =
-                setOf(
-                    "body",
-                    "action_id",
-                    "actionId",
-                )
+            val knownKeys = setOf("body", "action_id", "actionId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                O365ConnectorCardActionQuery(
-                    body = field0,
-                    actionId = field1,
-                )
+            val instance = O365ConnectorCardActionQuery(body = field0, actionId = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

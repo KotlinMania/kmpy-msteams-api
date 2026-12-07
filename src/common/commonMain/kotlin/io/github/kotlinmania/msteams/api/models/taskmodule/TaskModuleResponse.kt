@@ -32,17 +32,11 @@ open class TaskModuleResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "task", task, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "cacheInfo" else "cache_info", cacheInfo, byAlias, excludeNone)
@@ -58,23 +52,14 @@ open class TaskModuleResponse(
             val field0 = if (has0) pyOptionalModelUnion2(raw0, "task", "TaskModuleContinueResponse | TaskModuleMessageResponse", TaskModuleContinueResponse::modelValidate, TaskModuleMessageResponse::modelValidate) else null
             val (has1, raw1) = pyLookupField(data, "cache_info", "cacheInfo")
             val field1 = if (has1) pyOptionalModel(raw1, "cache_info", "CacheInfo", CacheInfo::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "task",
-                    "cache_info",
-                    "cacheInfo",
-                )
+            val knownKeys = setOf("task", "cache_info", "cacheInfo")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TaskModuleResponse(
-                    task = field0,
-                    cacheInfo = field1,
-                )
+            val instance = TaskModuleResponse(task = field0, cacheInfo = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

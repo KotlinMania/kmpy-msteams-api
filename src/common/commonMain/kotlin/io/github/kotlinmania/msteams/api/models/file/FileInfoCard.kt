@@ -36,17 +36,11 @@ open class FileInfoCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "uniqueId" else "unique_id", uniqueId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "fileType" else "file_type", fileType, byAlias, excludeNone)
@@ -65,26 +59,14 @@ open class FileInfoCard(
             val field1 = if (has1) pyOptionalString(raw1, "file_type") else null
             val (has2, raw2) = pyLookupField(data, "etag")
             val field2 = if (has2) pyOptionalString(raw2, "etag") else null
-            val knownKeys =
-                setOf(
-                    "unique_id",
-                    "uniqueId",
-                    "file_type",
-                    "fileType",
-                    "etag",
-                )
+            val knownKeys = setOf("unique_id", "uniqueId", "file_type", "fileType", "etag")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                FileInfoCard(
-                    uniqueId = field0,
-                    fileType = field1,
-                    etag = field2,
-                )
+            val instance = FileInfoCard(uniqueId = field0, fileType = field1, etag = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

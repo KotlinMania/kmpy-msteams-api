@@ -57,17 +57,11 @@ open class TeamDetails(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -85,7 +79,9 @@ open class TeamDetails(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TeamDetails {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "name")
             val field1 = if (has1) pyOptionalString(raw1, "name") else null
@@ -99,36 +95,14 @@ open class TeamDetails(
             val field5 = if (has5) pyOptionalInt(raw5, "member_count") else null
             val (has6, raw6) = pyLookupField(data, "tenant_id", "tenantId")
             val field6 = if (has6) pyOptionalString(raw6, "tenant_id") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "name",
-                    "type",
-                    "aad_group_id",
-                    "aadGroupId",
-                    "channel_count",
-                    "channelCount",
-                    "member_count",
-                    "memberCount",
-                    "tenant_id",
-                    "tenantId",
-                )
+            val knownKeys = setOf("id", "name", "type", "aad_group_id", "aadGroupId", "channel_count", "channelCount", "member_count", "memberCount", "tenant_id", "tenantId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TeamDetails(
-                    id = field0,
-                    name = field1,
-                    type = field2,
-                    aadGroupId = field3,
-                    channelCount = field4,
-                    memberCount = field5,
-                    tenantId = field6,
-                )
+            val instance = TeamDetails(id = field0, name = field1, type = field2, aadGroupId = field3, channelCount = field4, memberCount = field5, tenantId = field6)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -43,17 +43,11 @@ open class MeetingInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "details", details, byAlias, excludeNone)
@@ -75,26 +69,14 @@ open class MeetingInfo(
             val field2 = if (has2) pyOptionalModel(raw2, "conversation", "ConversationAccount", ConversationAccount::modelValidate) else null
             val (has3, raw3) = pyLookupField(data, "organizer")
             val field3 = if (has3) pyOptionalModel(raw3, "organizer", "TeamsChannelAccount", TeamsChannelAccount::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "details",
-                    "conversation",
-                    "organizer",
-                )
+            val knownKeys = setOf("id", "details", "conversation", "organizer")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MeetingInfo(
-                    id = field0,
-                    details = field1,
-                    conversation = field2,
-                    organizer = field3,
-                )
+            val instance = MeetingInfo(id = field0, details = field1, conversation = field2, organizer = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -32,17 +32,11 @@ open class Meeting(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "role", role, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "inMeeting" else "in_meeting", inMeeting, byAlias, excludeNone)
@@ -58,23 +52,14 @@ open class Meeting(
             val field0 = if (has0) pyOptionalString(raw0, "role") else null
             val (has1, raw1) = pyLookupField(data, "in_meeting", "inMeeting")
             val field1 = if (has1) pyOptionalBool(raw1, "in_meeting") else null
-            val knownKeys =
-                setOf(
-                    "role",
-                    "in_meeting",
-                    "inMeeting",
-                )
+            val knownKeys = setOf("role", "in_meeting", "inMeeting")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Meeting(
-                    role = field0,
-                    inMeeting = field1,
-                )
+            val instance = Meeting(role = field0, inMeeting = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

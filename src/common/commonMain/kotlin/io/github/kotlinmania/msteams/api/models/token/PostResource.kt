@@ -25,17 +25,11 @@ open class TokenPostResource(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "sasUrl" else "sas_url", sasUrl, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -48,21 +42,14 @@ open class TokenPostResource(
         fun modelValidate(data: Map<String, Any?>): TokenPostResource {
             val (has0, raw0) = pyLookupField(data, "sas_url", "sasUrl")
             val field0 = if (has0) pyOptionalString(raw0, "sas_url") else null
-            val knownKeys =
-                setOf(
-                    "sas_url",
-                    "sasUrl",
-                )
+            val knownKeys = setOf("sas_url", "sasUrl")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TokenPostResource(
-                    sasUrl = field0,
-                )
+            val instance = TokenPostResource(sasUrl = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

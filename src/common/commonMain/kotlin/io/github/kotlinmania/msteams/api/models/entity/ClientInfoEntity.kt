@@ -45,17 +45,11 @@ open class ClientInfoEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "locale", locale, byAlias, excludeNone)
@@ -80,28 +74,14 @@ open class ClientInfoEntity(
             val field3 = if (has3) pyOptionalString(raw3, "platform") else null
             val (has4, raw4) = pyLookupField(data, "timezone")
             val field4 = if (has4) pyOptionalString(raw4, "timezone") else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "locale",
-                    "country",
-                    "platform",
-                    "timezone",
-                )
+            val knownKeys = setOf("type", "locale", "country", "platform", "timezone")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ClientInfoEntity(
-                    type = field0,
-                    locale = field1,
-                    country = field2,
-                    platform = field3,
-                    timezone = field4,
-                )
+            val instance = ClientInfoEntity(type = field0, locale = field1, country = field2, platform = field3, timezone = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -39,17 +39,11 @@ open class MessagingExtensionActionResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "task", task, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "composeExtension" else "compose_extension", composeExtension, byAlias, excludeNone)
@@ -68,26 +62,14 @@ open class MessagingExtensionActionResponse(
             val field1 = if (has1) pyOptionalModel(raw1, "compose_extension", "MessagingExtensionResult", MessagingExtensionResult::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "cache_info", "cacheInfo")
             val field2 = if (has2) pyOptionalModel(raw2, "cache_info", "CacheInfo", CacheInfo::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "task",
-                    "compose_extension",
-                    "composeExtension",
-                    "cache_info",
-                    "cacheInfo",
-                )
+            val knownKeys = setOf("task", "compose_extension", "composeExtension", "cache_info", "cacheInfo")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessagingExtensionActionResponse(
-                    task = field0,
-                    composeExtension = field1,
-                    cacheInfo = field2,
-                )
+            val instance = MessagingExtensionActionResponse(task = field0, composeExtension = field1, cacheInfo = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

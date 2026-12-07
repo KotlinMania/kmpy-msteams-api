@@ -31,17 +31,11 @@ open class ProductInfoEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -54,26 +48,20 @@ open class ProductInfoEntity(
     companion object {
         fun modelValidate(data: Map<String, Any?>): ProductInfoEntity {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("ProductInfo")) else "ProductInfo"
-            val knownKeys =
-                setOf(
-                    "id",
-                    "type",
-                )
+            val knownKeys = setOf("id", "type")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ProductInfoEntity(
-                    id = field0,
-                    type = field1,
-                )
+            val instance = ProductInfoEntity(id = field0, type = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

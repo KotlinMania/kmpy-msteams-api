@@ -57,7 +57,11 @@ class UserTokenClient(
         val queryParams: Map<String, Any?> = params.modelDump(excludeNone = true)
         val response: PyHttpResponse = http.post("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("GET_AAD_TOKENS")}", params = queryParams)
         val data: Any? = response.json()
-        return buildMap { for ((k, v) in pyRequireMap(data, "data")) put(k, TokenResponse.modelValidate(pyRequireMap(v, "value"))) }
+        return buildMap {
+            for ((k, v) in pyRequireMap(data, "data")) {
+                put(k, TokenResponse.modelValidate(pyRequireMap(v, "value")))
+            }
+        }
     }
 
     /**

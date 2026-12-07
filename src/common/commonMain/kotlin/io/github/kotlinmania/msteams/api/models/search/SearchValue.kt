@@ -36,17 +36,11 @@ open class SearchInvokeOptions(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "skip", skip, byAlias, excludeNone)
         pyPutDump(result, "top", top, byAlias, excludeNone)
@@ -62,22 +56,14 @@ open class SearchInvokeOptions(
             val field0 = if (has0) pyOptionalInt(raw0, "skip") else null
             val (has1, raw1) = pyLookupField(data, "top")
             val field1 = if (has1) pyOptionalInt(raw1, "top") else null
-            val knownKeys =
-                setOf(
-                    "skip",
-                    "top",
-                )
+            val knownKeys = setOf("skip", "top")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SearchInvokeOptions(
-                    skip = field0,
-                    top = field1,
-                )
+            val instance = SearchInvokeOptions(skip = field0, top = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -124,17 +110,11 @@ open class SearchInvokeValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "kind", kind, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "queryText" else "query_text", queryText, byAlias, excludeNone)
@@ -152,7 +132,9 @@ open class SearchInvokeValue(
             val (has0, raw0) = pyLookupField(data, "kind")
             val field0 = if (has0) pyOptionalString(raw0, "kind") else null
             val (has1, raw1) = pyLookupField(data, "query_text", "queryText")
-            if (!has1) throw PyValidationException("Missing required field: query_text")
+            if (!has1) {
+                throw PyValidationException("Missing required field: query_text")
+            }
             val field1 = pyRequireString(raw1, "query_text")
             val (has2, raw2) = pyLookupField(data, "query_options", "queryOptions")
             val field2 = if (has2) pyOptionalModel(raw2, "query_options", "SearchInvokeOptions", SearchInvokeOptions::modelValidate) else null
@@ -160,30 +142,14 @@ open class SearchInvokeValue(
             val field3 = if (has3) raw3 else null
             val (has4, raw4) = pyLookupField(data, "dataset")
             val field4 = if (has4) pyOptionalString(raw4, "dataset") else null
-            val knownKeys =
-                setOf(
-                    "kind",
-                    "query_text",
-                    "queryText",
-                    "query_options",
-                    "queryOptions",
-                    "context",
-                    "dataset",
-                )
+            val knownKeys = setOf("kind", "query_text", "queryText", "query_options", "queryOptions", "context", "dataset")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SearchInvokeValue(
-                    kind = field0,
-                    queryText = field1,
-                    queryOptions = field2,
-                    context = field3,
-                    dataset = field4,
-                )
+            val instance = SearchInvokeValue(kind = field0, queryText = field1, queryOptions = field2, context = field3, dataset = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

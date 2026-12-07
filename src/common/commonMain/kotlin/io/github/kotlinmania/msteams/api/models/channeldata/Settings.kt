@@ -25,17 +25,11 @@ open class ChannelDataSettings(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "selectedChannel" else "selected_channel", selectedChannel, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -48,21 +42,14 @@ open class ChannelDataSettings(
         fun modelValidate(data: Map<String, Any?>): ChannelDataSettings {
             val (has0, raw0) = pyLookupField(data, "selected_channel", "selectedChannel")
             val field0 = if (has0) pyOptionalModel(raw0, "selected_channel", "ChannelInfo", ChannelInfo::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "selected_channel",
-                    "selectedChannel",
-                )
+            val knownKeys = setOf("selected_channel", "selectedChannel")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ChannelDataSettings(
-                    selectedChannel = field0,
-                )
+            val instance = ChannelDataSettings(selectedChannel = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

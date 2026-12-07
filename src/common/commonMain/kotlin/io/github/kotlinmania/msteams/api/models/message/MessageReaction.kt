@@ -38,17 +38,11 @@ open class MessageReaction(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "createdDateTime" else "created_date_time", createdDateTime, byAlias, excludeNone)
@@ -62,31 +56,22 @@ open class MessageReaction(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MessageReaction {
             val (has0, raw0) = pyLookupField(data, "type")
-            if (!has0) throw PyValidationException("Missing required field: type")
+            if (!has0) {
+                throw PyValidationException("Missing required field: type")
+            }
             val field0 = pyRequireString(raw0, "type")
             val (has1, raw1) = pyLookupField(data, "created_date_time", "createdDateTime")
             val field1 = if (has1) pyOptionalString(raw1, "created_date_time") else null
             val (has2, raw2) = pyLookupField(data, "user")
             val field2 = if (has2) pyOptionalModel(raw2, "user", "MessageUser", MessageUser::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "created_date_time",
-                    "createdDateTime",
-                    "user",
-                )
+            val knownKeys = setOf("type", "created_date_time", "createdDateTime", "user")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageReaction(
-                    type = field0,
-                    createdDateTime = field1,
-                    user = field2,
-                )
+            val instance = MessageReaction(type = field0, createdDateTime = field1, user = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

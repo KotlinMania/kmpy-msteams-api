@@ -52,17 +52,11 @@ data class JsonWebTokenPayload(
             else -> modelExtraBacking[name]
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         modelExtraBacking[name] = value
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "aud", aud, byAlias, excludeNone)
         pyPutDump(result, "iss", iss, byAlias, excludeNone)
@@ -99,36 +93,14 @@ data class JsonWebTokenPayload(
             val field7 = if (has7) pyOptionalString(raw7, "version") else null
             val (has8, raw8) = pyLookupField(data, "serviceurl")
             val field8 = if (has8) pyOptionalString(raw8, "serviceurl") else null
-            val knownKeys =
-                setOf(
-                    "aud",
-                    "iss",
-                    "exp",
-                    "kid",
-                    "appid",
-                    "app_displayname",
-                    "tid",
-                    "version",
-                    "serviceurl",
-                )
+            val knownKeys = setOf("aud", "iss", "exp", "kid", "appid", "app_displayname", "tid", "version", "serviceurl")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                JsonWebTokenPayload(
-                    aud = field0,
-                    iss = field1,
-                    exp = field2,
-                    kid = field3,
-                    appid = field4,
-                    appDisplayname = field5,
-                    tid = field6,
-                    version = field7,
-                    serviceurl = field8,
-                )
+            val instance = JsonWebTokenPayload(aud = field0, iss = field1, exp = field2, kid = field3, appid = field4, appDisplayname = field5, tid = field6, version = field7, serviceurl = field8)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

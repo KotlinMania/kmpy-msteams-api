@@ -44,17 +44,11 @@ open class SignInCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "subtitle", subtitle, byAlias, excludeNone)
@@ -75,28 +69,18 @@ open class SignInCard(
             val (has2, raw2) = pyLookupField(data, "text")
             val field2 = if (has2) pyOptionalString(raw2, "text") else null
             val (has3, raw3) = pyLookupField(data, "buttons")
-            if (!has3) throw PyValidationException("Missing required field: buttons")
+            if (!has3) {
+                throw PyValidationException("Missing required field: buttons")
+            }
             val field3 = pyRequireList(raw3, "buttons").map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) }
-            val knownKeys =
-                setOf(
-                    "title",
-                    "subtitle",
-                    "text",
-                    "buttons",
-                )
+            val knownKeys = setOf("title", "subtitle", "text", "buttons")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SignInCard(
-                    title = field0,
-                    subtitle = field1,
-                    text = field2,
-                    buttons = field3,
-                )
+            val instance = SignInCard(title = field0, subtitle = field1, text = field2, buttons = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

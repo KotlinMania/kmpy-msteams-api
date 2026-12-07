@@ -54,17 +54,11 @@ open class StepSource(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "url", url, byAlias, excludeNone)
@@ -78,31 +72,25 @@ open class StepSource(
     companion object {
         fun modelValidate(data: Map<String, Any?>): StepSource {
             val (has0, raw0) = pyLookupField(data, "title")
-            if (!has0) throw PyValidationException("Missing required field: title")
+            if (!has0) {
+                throw PyValidationException("Missing required field: title")
+            }
             val field0 = pyRequireString(raw0, "title")
             val (has1, raw1) = pyLookupField(data, "url")
-            if (!has1) throw PyValidationException("Missing required field: url")
+            if (!has1) {
+                throw PyValidationException("Missing required field: url")
+            }
             val field1 = pyRequireString(raw1, "url")
             val (has2, raw2) = pyLookupField(data, "icon")
             val field2 = if (has2) pyOptionalEnum(CitationIconName.entries, raw2, "icon", "CitationIconName") else null
-            val knownKeys =
-                setOf(
-                    "title",
-                    "url",
-                    "icon",
-                )
+            val knownKeys = setOf("title", "url", "icon")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                StepSource(
-                    title = field0,
-                    url = field1,
-                    icon = field2,
-                )
+            val instance = StepSource(title = field0, url = field1, icon = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -161,17 +149,11 @@ open class Step(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "version", version, byAlias, excludeNone)
@@ -188,45 +170,37 @@ open class Step(
     companion object {
         fun modelValidate(data: Map<String, Any?>): Step {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "version")
-            if (!has1) throw PyValidationException("Missing required field: version")
+            if (!has1) {
+                throw PyValidationException("Missing required field: version")
+            }
             val field1 = pyRequireInt(raw1, "version")
             val (has2, raw2) = pyLookupField(data, "title")
-            if (!has2) throw PyValidationException("Missing required field: title")
+            if (!has2) {
+                throw PyValidationException("Missing required field: title")
+            }
             val field2 = pyRequireString(raw2, "title")
             val (has3, raw3) = pyLookupField(data, "status")
-            if (!has3) throw PyValidationException("Missing required field: status")
+            if (!has3) {
+                throw PyValidationException("Missing required field: status")
+            }
             val field3 = pyRequireLiteralString(raw3, "status", listOf("active", "proposed", "completed", "blocked", "error"))
             val (has4, raw4) = pyLookupField(data, "description")
             val field4 = if (has4) pyOptionalString(raw4, "description") else null
             val (has5, raw5) = pyLookupField(data, "sources")
             val field5 = if (has5) pyOptionalList(raw5, "sources")?.map { item -> pyRequireModel(item, "sources", "StepSource", StepSource::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "version",
-                    "title",
-                    "status",
-                    "description",
-                    "sources",
-                )
+            val knownKeys = setOf("id", "version", "title", "status", "description", "sources")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Step(
-                    id = field0,
-                    version = field1,
-                    title = field2,
-                    status = field3,
-                    description = field4,
-                    sources = field5,
-                )
+            val instance = Step(id = field0, version = field1, title = field2, status = field3, description = field4, sources = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -269,17 +243,11 @@ open class PlanInfoEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "planType" else "plan_type", planType, byAlias, excludeNone)
@@ -295,29 +263,20 @@ open class PlanInfoEntity(
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("planInfo")) else "planInfo"
             val (has1, raw1) = pyLookupField(data, "plan_type", "planType")
-            if (!has1) throw PyValidationException("Missing required field: plan_type")
+            if (!has1) {
+                throw PyValidationException("Missing required field: plan_type")
+            }
             val field1 = pyRequireLiteralString(raw1, "plan_type", listOf("start", "continue", "complete", "stop", "error"))
             val (has2, raw2) = pyLookupField(data, "steps")
             val field2 = if (has2) pyOptionalList(raw2, "steps")?.map { item -> pyRequireModel(item, "steps", "Step", Step::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "plan_type",
-                    "planType",
-                    "steps",
-                )
+            val knownKeys = setOf("type", "plan_type", "planType", "steps")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                PlanInfoEntity(
-                    type = field0,
-                    planType = field1,
-                    steps = field2,
-                )
+            val instance = PlanInfoEntity(type = field0, planType = field1, steps = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

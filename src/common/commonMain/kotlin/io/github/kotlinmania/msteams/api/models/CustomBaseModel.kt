@@ -24,17 +24,11 @@ open class CustomBaseModel :
 
     override fun pyGetAttrOrNull(name: String): Any? = modelExtraBacking[name]
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         modelExtraBacking[name] = value
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         for ((extraKey, extraVal) in modelExtra) {
             pyPutDump(result, extraKey, extraVal, byAlias, excludeNone)

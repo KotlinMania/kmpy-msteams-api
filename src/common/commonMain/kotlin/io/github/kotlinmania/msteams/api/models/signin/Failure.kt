@@ -33,17 +33,11 @@ open class SignInFailure(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "code", code, byAlias, excludeNone)
         pyPutDump(result, "message", message, byAlias, excludeNone)
@@ -59,22 +53,14 @@ open class SignInFailure(
             val field0 = if (has0) pyOptionalString(raw0, "code") else null
             val (has1, raw1) = pyLookupField(data, "message")
             val field1 = if (has1) pyOptionalString(raw1, "message") else null
-            val knownKeys =
-                setOf(
-                    "code",
-                    "message",
-                )
+            val knownKeys = setOf("code", "message")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SignInFailure(
-                    code = field0,
-                    message = field1,
-                )
+            val instance = SignInFailure(code = field0, message = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

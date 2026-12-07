@@ -25,17 +25,11 @@ open class TabEntityContext(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tabEntityId" else "tab_entity_id", tabEntityId, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -48,21 +42,14 @@ open class TabEntityContext(
         fun modelValidate(data: Map<String, Any?>): TabEntityContext {
             val (has0, raw0) = pyLookupField(data, "tab_entity_id", "tabEntityId")
             val field0 = if (has0) pyOptionalString(raw0, "tab_entity_id") else null
-            val knownKeys =
-                setOf(
-                    "tab_entity_id",
-                    "tabEntityId",
-                )
+            val knownKeys = setOf("tab_entity_id", "tabEntityId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabEntityContext(
-                    tabEntityId = field0,
-                )
+            val instance = TabEntityContext(tabEntityId = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -15,10 +15,7 @@ import io.github.kotlinmania.kmpy.lang.pyPutDump
 open class UnknownEntity(
     type: String? = null,
 ) : EntityBase(type = type) {
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -31,20 +28,14 @@ open class UnknownEntity(
         fun modelValidate(data: Map<String, Any?>): UnknownEntity {
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyOptionalString(raw0, "type") else null
-            val knownKeys =
-                setOf(
-                    "type",
-                )
+            val knownKeys = setOf("type")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                UnknownEntity(
-                    type = field0,
-                )
+            val instance = UnknownEntity(type = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

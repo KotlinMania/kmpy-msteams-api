@@ -36,17 +36,11 @@ open class CardAttachmentData(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -59,27 +53,20 @@ open class CardAttachmentData(
     companion object {
         fun modelValidate(data: Map<String, Any?>): CardAttachmentData {
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
-            if (!has0) throw PyValidationException("Missing required field: content_type")
+            if (!has0) {
+                throw PyValidationException("Missing required field: content_type")
+            }
             val field0 = pyRequireString(raw0, "content_type")
             val (has1, raw1) = pyLookupField(data, "content")
             val field1 = if (has1) raw1 else null
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CardAttachmentData(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = CardAttachmentData(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -99,17 +86,11 @@ open class AdaptiveCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -124,25 +105,18 @@ open class AdaptiveCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.adaptive")) else "application/vnd.microsoft.card.adaptive"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "AdaptiveCard", AdaptiveCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = AdaptiveCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -162,17 +136,11 @@ open class AnimationCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -187,25 +155,18 @@ open class AnimationCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.animation")) else "application/vnd.microsoft.card.animation"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "AnimationCard", AnimationCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AnimationCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = AnimationCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -225,17 +186,11 @@ open class AudioCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -250,25 +205,18 @@ open class AudioCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.audio")) else "application/vnd.microsoft.card.audio"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "AudioCard", AudioCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AudioCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = AudioCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -288,17 +236,11 @@ open class HeroCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -313,25 +255,18 @@ open class HeroCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.hero")) else "application/vnd.microsoft.card.hero"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "HeroCard", HeroCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                HeroCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = HeroCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -351,17 +286,11 @@ open class OAuthCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -376,25 +305,18 @@ open class OAuthCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.oauth")) else "application/vnd.microsoft.card.oauth"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "OAuthCard", OAuthCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                OAuthCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = OAuthCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -414,17 +336,11 @@ open class SigninCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -439,25 +355,18 @@ open class SigninCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.signin")) else "application/vnd.microsoft.card.signin"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "SignInCard", SignInCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SigninCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = SigninCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -477,17 +386,11 @@ open class ThumbnailCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -502,25 +405,18 @@ open class ThumbnailCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.thumbnail")) else "application/vnd.microsoft.card.thumbnail"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "ThumbnailCard", ThumbnailCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ThumbnailCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = ThumbnailCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -540,17 +436,11 @@ open class VideoCardAttachment(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -565,25 +455,18 @@ open class VideoCardAttachment(
             val (has0, raw0) = pyLookupField(data, "content_type", "contentType")
             val field0 = if (has0) pyRequireLiteralString(raw0, "content_type", listOf("application/vnd.microsoft.card.video")) else "application/vnd.microsoft.card.video"
             val (has1, raw1) = pyLookupField(data, "content")
-            if (!has1) throw PyValidationException("Missing required field: content")
+            if (!has1) {
+                throw PyValidationException("Missing required field: content")
+            }
             val field1 = pyRequireModel(raw1, "content", "VideoCard", VideoCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                VideoCardAttachment(
-                    contentType = field0,
-                    content = field1,
-                )
+            val instance = VideoCardAttachment(contentType = field0, content = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

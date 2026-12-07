@@ -39,17 +39,11 @@ open class MessageFetchTaskActionValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "reaction", reaction, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -61,22 +55,18 @@ open class MessageFetchTaskActionValue(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MessageFetchTaskActionValue {
             val (has0, raw0) = pyLookupField(data, "reaction")
-            if (!has0) throw PyValidationException("Missing required field: reaction")
+            if (!has0) {
+                throw PyValidationException("Missing required field: reaction")
+            }
             val field0 = pyRequireString(raw0, "reaction")
-            val knownKeys =
-                setOf(
-                    "reaction",
-                )
+            val knownKeys = setOf("reaction")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageFetchTaskActionValue(
-                    reaction = field0,
-                )
+            val instance = MessageFetchTaskActionValue(reaction = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -105,17 +95,11 @@ open class MessageFetchTaskData(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "actionName" else "action_name", actionName, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "actionValue" else "action_value", actionValue, byAlias, excludeNone)
@@ -130,26 +114,18 @@ open class MessageFetchTaskData(
             val (has0, raw0) = pyLookupField(data, "action_name", "actionName")
             val field0 = if (has0) pyRequireLiteralString(raw0, "action_name", listOf("feedback")) else "feedback"
             val (has1, raw1) = pyLookupField(data, "action_value", "actionValue")
-            if (!has1) throw PyValidationException("Missing required field: action_value")
+            if (!has1) {
+                throw PyValidationException("Missing required field: action_value")
+            }
             val field1 = pyRequireModel(raw1, "action_value", "MessageFetchTaskActionValue", MessageFetchTaskActionValue::modelValidate)
-            val knownKeys =
-                setOf(
-                    "action_name",
-                    "actionName",
-                    "action_value",
-                    "actionValue",
-                )
+            val knownKeys = setOf("action_name", "actionName", "action_value", "actionValue")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageFetchTaskData(
-                    actionName = field0,
-                    actionValue = field1,
-                )
+            val instance = MessageFetchTaskData(actionName = field0, actionValue = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -173,17 +149,11 @@ open class MessageFetchTaskInvokeValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "data", data, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -195,22 +165,18 @@ open class MessageFetchTaskInvokeValue(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MessageFetchTaskInvokeValue {
             val (has0, raw0) = pyLookupField(data, "data")
-            if (!has0) throw PyValidationException("Missing required field: data")
+            if (!has0) {
+                throw PyValidationException("Missing required field: data")
+            }
             val field0 = pyRequireModel(raw0, "data", "MessageFetchTaskData", MessageFetchTaskData::modelValidate)
-            val knownKeys =
-                setOf(
-                    "data",
-                )
+            val knownKeys = setOf("data")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageFetchTaskInvokeValue(
-                    data = field0,
-                )
+            val instance = MessageFetchTaskInvokeValue(data = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -254,17 +220,11 @@ open class MessageFetchTaskInvokeActivity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -300,10 +260,14 @@ open class MessageFetchTaskInvokeActivity(
             val (has4, raw4) = pyLookupField(data, "channel_id", "channelId")
             val field4 = if (has4) pyRequireString(raw4, "channel_id") else "msteams"
             val (has5, raw5) = pyLookupField(data, "from_", "from")
-            if (!has5) throw PyValidationException("Missing required field: from_")
+            if (!has5) {
+                throw PyValidationException("Missing required field: from_")
+            }
             val field5 = pyRequireModel(raw5, "from_", "Account", Account::modelValidate)
             val (has6, raw6) = pyLookupField(data, "conversation")
-            if (!has6) throw PyValidationException("Missing required field: conversation")
+            if (!has6) {
+                throw PyValidationException("Missing required field: conversation")
+            }
             val field6 = pyRequireModel(raw6, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
             val (has7, raw7) = pyLookupField(data, "reply_to_id", "replyToId")
             val field7 = if (has7) pyOptionalString(raw7, "reply_to_id") else null
@@ -314,64 +278,30 @@ open class MessageFetchTaskInvokeActivity(
             val (has10, raw10) = pyLookupField(data, "type")
             val field10 = if (has10) pyRequireLiteralString(raw10, "type", listOf("invoke")) else "invoke"
             val (has11, raw11) = pyLookupField(data, "id")
-            if (!has11) throw PyValidationException("Missing required field: id")
+            if (!has11) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field11 = pyRequireString(raw11, "id")
             val (has12, raw12) = pyLookupField(data, "recipient")
-            if (!has12) throw PyValidationException("Missing required field: recipient")
+            if (!has12) {
+                throw PyValidationException("Missing required field: recipient")
+            }
             val field12 = pyRequireModel(raw12, "recipient", "Account", Account::modelValidate)
             val (has13, raw13) = pyLookupField(data, "name")
             val field13 = if (has13) pyRequireLiteralString(raw13, "name", listOf("message/fetchTask")) else "message/fetchTask"
             val (has14, raw14) = pyLookupField(data, "value")
-            if (!has14) throw PyValidationException("Missing required field: value")
+            if (!has14) {
+                throw PyValidationException("Missing required field: value")
+            }
             val field14 = pyRequireModel(raw14, "value", "MessageFetchTaskInvokeValue", MessageFetchTaskInvokeValue::modelValidate)
-            val knownKeys =
-                setOf(
-                    "service_url",
-                    "serviceUrl",
-                    "timestamp",
-                    "locale",
-                    "local_timestamp",
-                    "localTimestamp",
-                    "channel_id",
-                    "channelId",
-                    "from_",
-                    "from",
-                    "conversation",
-                    "reply_to_id",
-                    "replyToId",
-                    "entities",
-                    "channel_data",
-                    "channelData",
-                    "type",
-                    "id",
-                    "recipient",
-                    "name",
-                    "value",
-                )
+            val knownKeys = setOf("service_url", "serviceUrl", "timestamp", "locale", "local_timestamp", "localTimestamp", "channel_id", "channelId", "from_", "from", "conversation", "reply_to_id", "replyToId", "entities", "channel_data", "channelData", "type", "id", "recipient", "name", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageFetchTaskInvokeActivity(
-                    serviceUrl = field0,
-                    timestamp = field1,
-                    locale = field2,
-                    localTimestamp = field3,
-                    channelId = field4,
-                    from = field5,
-                    conversation = field6,
-                    replyToId = field7,
-                    entities = field8,
-                    channelData = field9,
-                    type = field10,
-                    id = field11,
-                    recipient = field12,
-                    name = field13,
-                    value = field14,
-                )
+            val instance = MessageFetchTaskInvokeActivity(serviceUrl = field0, timestamp = field1, locale = field2, localTimestamp = field3, channelId = field4, from = field5, conversation = field6, replyToId = field7, entities = field8, channelData = field9, type = field10, id = field11, recipient = field12, name = field13, value = field14)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

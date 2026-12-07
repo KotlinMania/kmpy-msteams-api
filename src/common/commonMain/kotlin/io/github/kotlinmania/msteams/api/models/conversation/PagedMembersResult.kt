@@ -33,17 +33,11 @@ open class PagedMembersResult(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "members", members, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "continuationToken" else "continuation_token", continuationToken, byAlias, excludeNone)
@@ -59,23 +53,14 @@ open class PagedMembersResult(
             val field0 = if (has0) pyRequireList(raw0, "members").map { item -> pyRequireModel(item, "members", "TeamsChannelAccount", TeamsChannelAccount::modelValidate) } else emptyList()
             val (has1, raw1) = pyLookupField(data, "continuation_token", "continuationToken")
             val field1 = if (has1) pyOptionalString(raw1, "continuation_token") else null
-            val knownKeys =
-                setOf(
-                    "members",
-                    "continuation_token",
-                    "continuationToken",
-                )
+            val knownKeys = setOf("members", "continuation_token", "continuationToken")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                PagedMembersResult(
-                    members = field0,
-                    continuationToken = field1,
-                )
+            val instance = PagedMembersResult(members = field0, continuationToken = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

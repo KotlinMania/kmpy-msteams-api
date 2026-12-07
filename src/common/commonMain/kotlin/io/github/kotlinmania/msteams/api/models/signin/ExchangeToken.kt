@@ -37,17 +37,11 @@ open class SignInExchangeToken(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "token", token, byAlias, excludeNone)
@@ -61,32 +55,25 @@ open class SignInExchangeToken(
     companion object {
         fun modelValidate(data: Map<String, Any?>): SignInExchangeToken {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "token")
             val field1 = if (has1) pyOptionalString(raw1, "token") else null
             val (has2, raw2) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has2) throw PyValidationException("Missing required field: connection_name")
+            if (!has2) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field2 = pyRequireString(raw2, "connection_name")
-            val knownKeys =
-                setOf(
-                    "id",
-                    "token",
-                    "connection_name",
-                    "connectionName",
-                )
+            val knownKeys = setOf("id", "token", "connection_name", "connectionName")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SignInExchangeToken(
-                    id = field0,
-                    token = field1,
-                    connectionName = field2,
-                )
+            val instance = SignInExchangeToken(id = field0, token = field1, connectionName = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

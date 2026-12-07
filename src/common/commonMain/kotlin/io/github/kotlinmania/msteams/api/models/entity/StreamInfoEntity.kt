@@ -45,17 +45,11 @@ open class StreamInfoEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "streamId" else "stream_id", streamId, byAlias, excludeNone)
@@ -77,29 +71,14 @@ open class StreamInfoEntity(
             val field2 = if (has2) pyOptionalString(raw2, "stream_type") else null
             val (has3, raw3) = pyLookupField(data, "stream_sequence", "streamSequence")
             val field3 = if (has3) pyOptionalInt(raw3, "stream_sequence") else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "stream_id",
-                    "streamId",
-                    "stream_type",
-                    "streamType",
-                    "stream_sequence",
-                    "streamSequence",
-                )
+            val knownKeys = setOf("type", "stream_id", "streamId", "stream_type", "streamType", "stream_sequence", "streamSequence")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                StreamInfoEntity(
-                    type = field0,
-                    streamId = field1,
-                    streamType = field2,
-                    streamSequence = field3,
-                )
+            val instance = StreamInfoEntity(type = field0, streamId = field1, streamType = field2, streamSequence = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

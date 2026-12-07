@@ -45,17 +45,11 @@ open class CallToolRequest(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, "arguments", arguments, byAlias, excludeNone)
@@ -68,26 +62,20 @@ open class CallToolRequest(
     companion object {
         fun modelValidate(data: Map<String, Any?>): CallToolRequest {
             val (has0, raw0) = pyLookupField(data, "name")
-            if (!has0) throw PyValidationException("Missing required field: name")
+            if (!has0) {
+                throw PyValidationException("Missing required field: name")
+            }
             val field0 = pyRequireString(raw0, "name")
             val (has1, raw1) = pyLookupField(data, "arguments")
             val field1 = if (has1) raw1 else null
-            val knownKeys =
-                setOf(
-                    "name",
-                    "arguments",
-                )
+            val knownKeys = setOf("name", "arguments")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CallToolRequest(
-                    name = field0,
-                    arguments = field1,
-                )
+            val instance = CallToolRequest(name = field0, arguments = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

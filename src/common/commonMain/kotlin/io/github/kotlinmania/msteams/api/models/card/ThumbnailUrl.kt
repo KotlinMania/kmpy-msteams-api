@@ -31,17 +31,11 @@ open class ThumbnailUrl(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "alt", alt, byAlias, excludeNone)
@@ -54,27 +48,23 @@ open class ThumbnailUrl(
     companion object {
         fun modelValidate(data: Map<String, Any?>): ThumbnailUrl {
             val (has0, raw0) = pyLookupField(data, "url")
-            if (!has0) throw PyValidationException("Missing required field: url")
+            if (!has0) {
+                throw PyValidationException("Missing required field: url")
+            }
             val field0 = pyRequireString(raw0, "url")
             val (has1, raw1) = pyLookupField(data, "alt")
-            if (!has1) throw PyValidationException("Missing required field: alt")
+            if (!has1) {
+                throw PyValidationException("Missing required field: alt")
+            }
             val field1 = pyRequireString(raw1, "alt")
-            val knownKeys =
-                setOf(
-                    "url",
-                    "alt",
-                )
+            val knownKeys = setOf("url", "alt")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ThumbnailUrl(
-                    url = field0,
-                    alt = field1,
-                )
+            val instance = ThumbnailUrl(url = field0, alt = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

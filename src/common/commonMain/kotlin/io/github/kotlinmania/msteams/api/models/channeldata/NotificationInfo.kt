@@ -36,17 +36,11 @@ open class NotificationInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "alert", alert, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "alertInMeeting" else "alert_in_meeting", alertInMeeting, byAlias, excludeNone)
@@ -65,26 +59,14 @@ open class NotificationInfo(
             val field1 = if (has1) pyOptionalBool(raw1, "alert_in_meeting") else null
             val (has2, raw2) = pyLookupField(data, "external_resource_url", "externalResourceUrl")
             val field2 = if (has2) pyOptionalString(raw2, "external_resource_url") else null
-            val knownKeys =
-                setOf(
-                    "alert",
-                    "alert_in_meeting",
-                    "alertInMeeting",
-                    "external_resource_url",
-                    "externalResourceUrl",
-                )
+            val knownKeys = setOf("alert", "alert_in_meeting", "alertInMeeting", "external_resource_url", "externalResourceUrl")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                NotificationInfo(
-                    alert = field0,
-                    alertInMeeting = field1,
-                    externalResourceUrl = field2,
-                )
+            val instance = NotificationInfo(alert = field0, alertInMeeting = field1, externalResourceUrl = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -31,17 +31,11 @@ open class SourceInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "name", name, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -54,20 +48,14 @@ open class SourceInfo(
         fun modelValidate(data: Map<String, Any?>): SourceInfo {
             val (has0, raw0) = pyLookupField(data, "name")
             val field0 = if (has0) pyOptionalString(raw0, "name") else null
-            val knownKeys =
-                setOf(
-                    "name",
-                )
+            val knownKeys = setOf("name")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SourceInfo(
-                    name = field0,
-                )
+            val instance = SourceInfo(name = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

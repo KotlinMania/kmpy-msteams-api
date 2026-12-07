@@ -36,17 +36,11 @@ open class TabRequest(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tabContext" else "tab_context", tabContext, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
@@ -65,25 +59,14 @@ open class TabRequest(
             val field1 = if (has1) pyOptionalModel(raw1, "context", "TabContext", TabContext::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "state")
             val field2 = if (has2) pyOptionalString(raw2, "state") else null
-            val knownKeys =
-                setOf(
-                    "tab_context",
-                    "tabContext",
-                    "context",
-                    "state",
-                )
+            val knownKeys = setOf("tab_context", "tabContext", "context", "state")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabRequest(
-                    tabContext = field0,
-                    context = field1,
-                    state = field2,
-                )
+            val instance = TabRequest(tabContext = field0, context = field1, state = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

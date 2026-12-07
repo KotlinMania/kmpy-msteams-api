@@ -53,17 +53,11 @@ open class BasicCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "subtitle", subtitle, byAlias, excludeNone)
@@ -91,30 +85,14 @@ open class BasicCard(
             val field4 = if (has4) pyOptionalList(raw4, "buttons")?.map { item -> pyRequireModel(item, "buttons", "CardAction", CardAction::modelValidate) } else null
             val (has5, raw5) = pyLookupField(data, "tap")
             val field5 = if (has5) pyOptionalModel(raw5, "tap", "CardAction", CardAction::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "title",
-                    "subtitle",
-                    "text",
-                    "images",
-                    "buttons",
-                    "tap",
-                )
+            val knownKeys = setOf("title", "subtitle", "text", "images", "buttons", "tap")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                BasicCard(
-                    title = field0,
-                    subtitle = field1,
-                    text = field2,
-                    images = field3,
-                    buttons = field4,
-                    tap = field5,
-                )
+            val instance = BasicCard(title = field0, subtitle = field1, text = field2, images = field3, buttons = field4, tap = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -49,17 +49,11 @@ open class TokenResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "channelId" else "channel_id", channelId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -77,39 +71,27 @@ open class TokenResponse(
             val (has0, raw0) = pyLookupField(data, "channel_id", "channelId")
             val field0 = if (has0) pyOptionalString(raw0, "channel_id") else null
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "token")
-            if (!has2) throw PyValidationException("Missing required field: token")
+            if (!has2) {
+                throw PyValidationException("Missing required field: token")
+            }
             val field2 = pyRequireString(raw2, "token")
             val (has3, raw3) = pyLookupField(data, "expiration")
             val field3 = if (has3) pyOptionalString(raw3, "expiration") else null
             val (has4, raw4) = pyLookupField(data, "properties")
             val field4 = if (has4) pyOptionalMap(raw4, "properties") else null
-            val knownKeys =
-                setOf(
-                    "channel_id",
-                    "channelId",
-                    "connection_name",
-                    "connectionName",
-                    "token",
-                    "expiration",
-                    "properties",
-                )
+            val knownKeys = setOf("channel_id", "channelId", "connection_name", "connectionName", "token", "expiration", "properties")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TokenResponse(
-                    channelId = field0,
-                    connectionName = field1,
-                    token = field2,
-                    expiration = field3,
-                    properties = field4,
-                )
+            val instance = TokenResponse(channelId = field0, connectionName = field1, token = field2, expiration = field3, properties = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

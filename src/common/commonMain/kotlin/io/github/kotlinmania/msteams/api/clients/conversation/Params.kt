@@ -46,17 +46,11 @@ open class CreateConversationParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "members", members, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
@@ -78,28 +72,14 @@ open class CreateConversationParams(
             val field2 = if (has2) raw2?.let { validateActivityParams(it) } else null
             val (has3, raw3) = pyLookupField(data, "channel_data", "channelData")
             val field3 = if (has3) pyOptionalMap(raw3, "channel_data") else null
-            val knownKeys =
-                setOf(
-                    "members",
-                    "tenant_id",
-                    "tenantId",
-                    "activity",
-                    "channel_data",
-                    "channelData",
-                )
+            val knownKeys = setOf("members", "tenant_id", "tenantId", "activity", "channel_data", "channelData")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CreateConversationParams(
-                    members = field0,
-                    tenantId = field1,
-                    activity = field2,
-                    channelData = field3,
-                )
+            val instance = CreateConversationParams(members = field0, tenantId = field1, activity = field2, channelData = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

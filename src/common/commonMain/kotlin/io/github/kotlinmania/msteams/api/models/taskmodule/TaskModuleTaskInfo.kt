@@ -51,17 +51,11 @@ open class BaseTaskModuleTaskInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "height", height, byAlias, excludeNone)
@@ -86,30 +80,14 @@ open class BaseTaskModuleTaskInfo(
             val field3 = if (has3) pyOptionalString(raw3, "fallback_url") else null
             val (has4, raw4) = pyLookupField(data, "completion_bot_id", "completionBotId")
             val field4 = if (has4) pyOptionalString(raw4, "completion_bot_id") else null
-            val knownKeys =
-                setOf(
-                    "title",
-                    "height",
-                    "width",
-                    "fallback_url",
-                    "fallbackUrl",
-                    "completion_bot_id",
-                    "completionBotId",
-                )
+            val knownKeys = setOf("title", "height", "width", "fallback_url", "fallbackUrl", "completion_bot_id", "completionBotId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                BaseTaskModuleTaskInfo(
-                    title = field0,
-                    height = field1,
-                    width = field2,
-                    fallbackUrl = field3,
-                    completionBotId = field4,
-                )
+            val instance = BaseTaskModuleTaskInfo(title = field0, height = field1, width = field2, fallbackUrl = field3, completionBotId = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -138,17 +116,11 @@ open class CardTaskModuleTaskInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "height", height, byAlias, excludeNone)
@@ -175,34 +147,18 @@ open class CardTaskModuleTaskInfo(
             val (has4, raw4) = pyLookupField(data, "completion_bot_id", "completionBotId")
             val field4 = if (has4) pyOptionalString(raw4, "completion_bot_id") else null
             val (has5, raw5) = pyLookupField(data, "card")
-            if (!has5) throw PyValidationException("Missing required field: card")
+            if (!has5) {
+                throw PyValidationException("Missing required field: card")
+            }
             val field5 = pyRequireModel(raw5, "card", "Attachment", Attachment::modelValidate)
-            val knownKeys =
-                setOf(
-                    "title",
-                    "height",
-                    "width",
-                    "fallback_url",
-                    "fallbackUrl",
-                    "completion_bot_id",
-                    "completionBotId",
-                    "card",
-                )
+            val knownKeys = setOf("title", "height", "width", "fallback_url", "fallbackUrl", "completion_bot_id", "completionBotId", "card")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CardTaskModuleTaskInfo(
-                    title = field0,
-                    height = field1,
-                    width = field2,
-                    fallbackUrl = field3,
-                    completionBotId = field4,
-                    card = field5,
-                )
+            val instance = CardTaskModuleTaskInfo(title = field0, height = field1, width = field2, fallbackUrl = field3, completionBotId = field4, card = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -231,17 +187,11 @@ open class UrlTaskModuleTaskInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "height", height, byAlias, excludeNone)
@@ -268,34 +218,18 @@ open class UrlTaskModuleTaskInfo(
             val (has4, raw4) = pyLookupField(data, "completion_bot_id", "completionBotId")
             val field4 = if (has4) pyOptionalString(raw4, "completion_bot_id") else null
             val (has5, raw5) = pyLookupField(data, "url")
-            if (!has5) throw PyValidationException("Missing required field: url")
+            if (!has5) {
+                throw PyValidationException("Missing required field: url")
+            }
             val field5 = pyRequireString(raw5, "url")
-            val knownKeys =
-                setOf(
-                    "title",
-                    "height",
-                    "width",
-                    "fallback_url",
-                    "fallbackUrl",
-                    "completion_bot_id",
-                    "completionBotId",
-                    "url",
-                )
+            val knownKeys = setOf("title", "height", "width", "fallback_url", "fallbackUrl", "completion_bot_id", "completionBotId", "url")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                UrlTaskModuleTaskInfo(
-                    title = field0,
-                    height = field1,
-                    width = field2,
-                    fallbackUrl = field3,
-                    completionBotId = field4,
-                    url = field5,
-                )
+            val instance = UrlTaskModuleTaskInfo(title = field0, height = field1, width = field2, fallbackUrl = field3, completionBotId = field4, url = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -26,17 +26,11 @@ open class TabSubmitData(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -49,20 +43,14 @@ open class TabSubmitData(
         fun modelValidate(data: Map<String, Any?>): TabSubmitData {
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyOptionalString(raw0, "type") else null
-            val knownKeys =
-                setOf(
-                    "type",
-                )
+            val knownKeys = setOf("type")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabSubmitData(
-                    type = field0,
-                )
+            val instance = TabSubmitData(type = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -96,17 +84,11 @@ open class TabSubmit(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tabContext" else "tab_context", tabContext, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
@@ -125,25 +107,14 @@ open class TabSubmit(
             val field1 = if (has1) pyOptionalModel(raw1, "context", "TabContext", TabContext::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "data")
             val field2 = if (has2) pyOptionalModel(raw2, "data", "TabSubmitData", TabSubmitData::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "tab_context",
-                    "tabContext",
-                    "context",
-                    "data",
-                )
+            val knownKeys = setOf("tab_context", "tabContext", "context", "data")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabSubmit(
-                    tabContext = field0,
-                    context = field1,
-                    data = field2,
-                )
+            val instance = TabSubmit(tabContext = field0, context = field1, data = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

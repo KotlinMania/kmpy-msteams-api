@@ -34,17 +34,11 @@ open class MessagingExtensionQueryOptions(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "skip", skip, byAlias, excludeNone)
         pyPutDump(result, "count", count, byAlias, excludeNone)
@@ -60,22 +54,14 @@ open class MessagingExtensionQueryOptions(
             val field0 = if (has0) pyOptionalInt(raw0, "skip") else null
             val (has1, raw1) = pyLookupField(data, "count")
             val field1 = if (has1) pyOptionalInt(raw1, "count") else null
-            val knownKeys =
-                setOf(
-                    "skip",
-                    "count",
-                )
+            val knownKeys = setOf("skip", "count")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessagingExtensionQueryOptions(
-                    skip = field0,
-                    count = field1,
-                )
+            val instance = MessagingExtensionQueryOptions(skip = field0, count = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -114,17 +100,11 @@ open class MessagingExtensionQuery(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "commandId" else "command_id", commandId, byAlias, excludeNone)
         pyPutDump(result, "parameters", parameters, byAlias, excludeNone)
@@ -146,28 +126,14 @@ open class MessagingExtensionQuery(
             val field2 = if (has2) pyOptionalModel(raw2, "query_options", "MessagingExtensionQueryOptions", MessagingExtensionQueryOptions::modelValidate) else null
             val (has3, raw3) = pyLookupField(data, "state")
             val field3 = if (has3) pyOptionalString(raw3, "state") else null
-            val knownKeys =
-                setOf(
-                    "command_id",
-                    "commandId",
-                    "parameters",
-                    "query_options",
-                    "queryOptions",
-                    "state",
-                )
+            val knownKeys = setOf("command_id", "commandId", "parameters", "query_options", "queryOptions", "state")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessagingExtensionQuery(
-                    commandId = field0,
-                    parameters = field1,
-                    queryOptions = field2,
-                    state = field3,
-                )
+            val instance = MessagingExtensionQuery(commandId = field0, parameters = field1, queryOptions = field2, state = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

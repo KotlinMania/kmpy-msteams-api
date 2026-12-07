@@ -85,17 +85,11 @@ open class MediaCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "subtitle", subtitle, byAlias, excludeNone)
@@ -141,44 +135,14 @@ open class MediaCard(
             val field10 = if (has10) pyOptionalString(raw10, "duration") else null
             val (has11, raw11) = pyLookupField(data, "value")
             val field11 = if (has11) raw11 else null
-            val knownKeys =
-                setOf(
-                    "title",
-                    "subtitle",
-                    "text",
-                    "image",
-                    "media",
-                    "buttons",
-                    "shareable",
-                    "auto_loop",
-                    "autoLoop",
-                    "auto_start",
-                    "autoStart",
-                    "aspect",
-                    "duration",
-                    "value",
-                )
+            val knownKeys = setOf("title", "subtitle", "text", "image", "media", "buttons", "shareable", "auto_loop", "autoLoop", "auto_start", "autoStart", "aspect", "duration", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MediaCard(
-                    title = field0,
-                    subtitle = field1,
-                    text = field2,
-                    image = field3,
-                    media = field4,
-                    buttons = field5,
-                    shareable = field6,
-                    autoLoop = field7,
-                    autoStart = field8,
-                    aspect = field9,
-                    duration = field10,
-                    value = field11,
-                )
+            val instance = MediaCard(title = field0, subtitle = field1, text = field2, image = field3, media = field4, buttons = field5, shareable = field6, autoLoop = field7, autoStart = field8, aspect = field9, duration = field10, value = field11)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

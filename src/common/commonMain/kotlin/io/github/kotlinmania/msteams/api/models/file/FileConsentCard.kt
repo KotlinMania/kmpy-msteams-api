@@ -49,17 +49,11 @@ open class FileConsentCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "description", description, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "sizeInBytes" else "size_in_bytes", sizeInBytes, byAlias, excludeNone)
@@ -81,29 +75,14 @@ open class FileConsentCard(
             val field2 = if (has2) raw2 else null
             val (has3, raw3) = pyLookupField(data, "decline_context", "declineContext")
             val field3 = if (has3) raw3 else null
-            val knownKeys =
-                setOf(
-                    "description",
-                    "size_in_bytes",
-                    "sizeInBytes",
-                    "accept_context",
-                    "acceptContext",
-                    "decline_context",
-                    "declineContext",
-                )
+            val knownKeys = setOf("description", "size_in_bytes", "sizeInBytes", "accept_context", "acceptContext", "decline_context", "declineContext")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                FileConsentCard(
-                    description = field0,
-                    sizeInBytes = field1,
-                    acceptContext = field2,
-                    declineContext = field3,
-                )
+            val instance = FileConsentCard(description = field0, sizeInBytes = field1, acceptContext = field2, declineContext = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -137,17 +116,11 @@ open class FileConsentCardResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "action", action, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
@@ -161,31 +134,22 @@ open class FileConsentCardResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): FileConsentCardResponse {
             val (has0, raw0) = pyLookupField(data, "action")
-            if (!has0) throw PyValidationException("Missing required field: action")
+            if (!has0) {
+                throw PyValidationException("Missing required field: action")
+            }
             val field0 = pyRequireEnumOrString(Action.entries, raw0, "action", "Action")
             val (has1, raw1) = pyLookupField(data, "context")
             val field1 = if (has1) raw1 else null
             val (has2, raw2) = pyLookupField(data, "upload_info", "uploadInfo")
             val field2 = if (has2) pyOptionalModel(raw2, "upload_info", "FileUploadInfo", FileUploadInfo::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "action",
-                    "context",
-                    "upload_info",
-                    "uploadInfo",
-                )
+            val knownKeys = setOf("action", "context", "upload_info", "uploadInfo")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                FileConsentCardResponse(
-                    action = field0,
-                    context = field1,
-                    uploadInfo = field2,
-                )
+            val instance = FileConsentCardResponse(action = field0, context = field1, uploadInfo = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

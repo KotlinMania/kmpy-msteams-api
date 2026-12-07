@@ -42,17 +42,11 @@ open class TokenStatus(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "channelId" else "channel_id", channelId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -67,41 +61,33 @@ open class TokenStatus(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TokenStatus {
             val (has0, raw0) = pyLookupField(data, "channel_id", "channelId")
-            if (!has0) throw PyValidationException("Missing required field: channel_id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: channel_id")
+            }
             val field0 = pyRequireString(raw0, "channel_id")
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "has_token", "hasToken")
-            if (!has2) throw PyValidationException("Missing required field: has_token")
+            if (!has2) {
+                throw PyValidationException("Missing required field: has_token")
+            }
             val field2 = pyRequireBool(raw2, "has_token")
             val (has3, raw3) = pyLookupField(data, "service_provider_display_name", "serviceProviderDisplayName")
-            if (!has3) throw PyValidationException("Missing required field: service_provider_display_name")
+            if (!has3) {
+                throw PyValidationException("Missing required field: service_provider_display_name")
+            }
             val field3 = pyRequireString(raw3, "service_provider_display_name")
-            val knownKeys =
-                setOf(
-                    "channel_id",
-                    "channelId",
-                    "connection_name",
-                    "connectionName",
-                    "has_token",
-                    "hasToken",
-                    "service_provider_display_name",
-                    "serviceProviderDisplayName",
-                )
+            val knownKeys = setOf("channel_id", "channelId", "connection_name", "connectionName", "has_token", "hasToken", "service_provider_display_name", "serviceProviderDisplayName")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TokenStatus(
-                    channelId = field0,
-                    connectionName = field1,
-                    hasToken = field2,
-                    serviceProviderDisplayName = field3,
-                )
+            val instance = TokenStatus(channelId = field0, connectionName = field1, hasToken = field2, serviceProviderDisplayName = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -27,17 +27,11 @@ open class TaskModuleRequestContext(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "theme", theme, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -50,20 +44,14 @@ open class TaskModuleRequestContext(
         fun modelValidate(data: Map<String, Any?>): TaskModuleRequestContext {
             val (has0, raw0) = pyLookupField(data, "theme")
             val field0 = if (has0) pyOptionalString(raw0, "theme") else null
-            val knownKeys =
-                setOf(
-                    "theme",
-                )
+            val knownKeys = setOf("theme")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TaskModuleRequestContext(
-                    theme = field0,
-                )
+            val instance = TaskModuleRequestContext(theme = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -97,17 +85,11 @@ open class TaskModuleRequest(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "data", data, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
@@ -126,25 +108,14 @@ open class TaskModuleRequest(
             val field1 = if (has1) pyOptionalModel(raw1, "context", "TaskModuleRequestContext", TaskModuleRequestContext::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "tab_context", "tabContext")
             val field2 = if (has2) pyOptionalModel(raw2, "tab_context", "TabEntityContext", TabEntityContext::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "data",
-                    "context",
-                    "tab_context",
-                    "tabContext",
-                )
+            val knownKeys = setOf("data", "context", "tab_context", "tabContext")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TaskModuleRequest(
-                    data = field0,
-                    context = field1,
-                    tabContext = field2,
-                )
+            val instance = TaskModuleRequest(data = field0, context = field1, tabContext = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -254,10 +254,7 @@ open class ActivityInput(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         when (name) {
             "service_url", "serviceUrl" -> serviceUrl = pyOptionalString(value, "service_url")
             "timestamp" -> timestamp = pyOptionalString(value, "timestamp")
@@ -275,10 +272,7 @@ open class ActivityInput(
         }
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -327,50 +321,14 @@ open class ActivityInput(
             val field11 = if (has11) pyOptionalString(raw11, "id") else null
             val (has12, raw12) = pyLookupField(data, "recipient")
             val field12 = if (has12) pyOptionalModel(raw12, "recipient", "Account", Account::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "service_url",
-                    "serviceUrl",
-                    "timestamp",
-                    "locale",
-                    "local_timestamp",
-                    "localTimestamp",
-                    "channel_id",
-                    "channelId",
-                    "from_",
-                    "from",
-                    "conversation",
-                    "reply_to_id",
-                    "replyToId",
-                    "entities",
-                    "channel_data",
-                    "channelData",
-                    "type",
-                    "id",
-                    "recipient",
-                )
+            val knownKeys = setOf("service_url", "serviceUrl", "timestamp", "locale", "local_timestamp", "localTimestamp", "channel_id", "channelId", "from_", "from", "conversation", "reply_to_id", "replyToId", "entities", "channel_data", "channelData", "type", "id", "recipient")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ActivityInput(
-                    serviceUrl = field0,
-                    timestamp = field1,
-                    locale = field2,
-                    localTimestamp = field3,
-                    channelId = field4,
-                    from = field5,
-                    conversation = field6,
-                    replyToId = field7,
-                    entities = field8,
-                    channelData = field9,
-                    type = field10,
-                    id = field11,
-                    recipient = field12,
-                )
+            val instance = ActivityInput(serviceUrl = field0, timestamp = field1, locale = field2, localTimestamp = field3, channelId = field4, from = field5, conversation = field6, replyToId = field7, entities = field8, channelData = field9, type = field10, id = field11, recipient = field12)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -493,17 +451,11 @@ open class Activity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -537,10 +489,14 @@ open class Activity(
             val (has4, raw4) = pyLookupField(data, "channel_id", "channelId")
             val field4 = if (has4) pyRequireString(raw4, "channel_id") else "msteams"
             val (has5, raw5) = pyLookupField(data, "from_", "from")
-            if (!has5) throw PyValidationException("Missing required field: from_")
+            if (!has5) {
+                throw PyValidationException("Missing required field: from_")
+            }
             val field5 = pyRequireModel(raw5, "from_", "Account", Account::modelValidate)
             val (has6, raw6) = pyLookupField(data, "conversation")
-            if (!has6) throw PyValidationException("Missing required field: conversation")
+            if (!has6) {
+                throw PyValidationException("Missing required field: conversation")
+            }
             val field6 = pyRequireModel(raw6, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
             val (has7, raw7) = pyLookupField(data, "reply_to_id", "replyToId")
             val field7 = if (has7) pyOptionalString(raw7, "reply_to_id") else null
@@ -549,58 +505,28 @@ open class Activity(
             val (has9, raw9) = pyLookupField(data, "channel_data", "channelData")
             val field9 = if (has9) pyOptionalModel(raw9, "channel_data", "ChannelData", ChannelData::modelValidate) else null
             val (has10, raw10) = pyLookupField(data, "type")
-            if (!has10) throw PyValidationException("Missing required field: type")
+            if (!has10) {
+                throw PyValidationException("Missing required field: type")
+            }
             val field10 = pyRequireString(raw10, "type")
             val (has11, raw11) = pyLookupField(data, "id")
-            if (!has11) throw PyValidationException("Missing required field: id")
+            if (!has11) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field11 = pyRequireString(raw11, "id")
             val (has12, raw12) = pyLookupField(data, "recipient")
-            if (!has12) throw PyValidationException("Missing required field: recipient")
+            if (!has12) {
+                throw PyValidationException("Missing required field: recipient")
+            }
             val field12 = pyRequireModel(raw12, "recipient", "Account", Account::modelValidate)
-            val knownKeys =
-                setOf(
-                    "service_url",
-                    "serviceUrl",
-                    "timestamp",
-                    "locale",
-                    "local_timestamp",
-                    "localTimestamp",
-                    "channel_id",
-                    "channelId",
-                    "from_",
-                    "from",
-                    "conversation",
-                    "reply_to_id",
-                    "replyToId",
-                    "entities",
-                    "channel_data",
-                    "channelData",
-                    "type",
-                    "id",
-                    "recipient",
-                )
+            val knownKeys = setOf("service_url", "serviceUrl", "timestamp", "locale", "local_timestamp", "localTimestamp", "channel_id", "channelId", "from_", "from", "conversation", "reply_to_id", "replyToId", "entities", "channel_data", "channelData", "type", "id", "recipient")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Activity(
-                    serviceUrl = field0,
-                    timestamp = field1,
-                    locale = field2,
-                    localTimestamp = field3,
-                    channelId = field4,
-                    from = field5,
-                    conversation = field6,
-                    replyToId = field7,
-                    entities = field8,
-                    channelData = field9,
-                    type = field10,
-                    id = field11,
-                    recipient = field12,
-                )
+            val instance = Activity(serviceUrl = field0, timestamp = field1, locale = field2, localTimestamp = field3, channelId = field4, from = field5, conversation = field6, replyToId = field7, entities = field8, channelData = field9, type = field10, id = field11, recipient = field12)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

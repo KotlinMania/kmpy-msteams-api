@@ -75,7 +75,12 @@ fun fromName(name: String): CloudEnvironment {
  * Returns the same instance if all overrides are None (no allocation).
  */
 fun withOverrides(base: CloudEnvironment, overrides: Map<String, Any?> = emptyMap()): CloudEnvironment {
-    val filtered: Map<String, Any?> = buildMap { for ((k, v) in overrides) if (v != null) put(k, v) }
+    val filtered: Map<String, Any?> =
+        buildMap {
+            for ((k, v) in overrides) {
+                if (v != null) put(k, v)
+            }
+        }
     if (!(filtered.isNotEmpty())) {
         return base
     }

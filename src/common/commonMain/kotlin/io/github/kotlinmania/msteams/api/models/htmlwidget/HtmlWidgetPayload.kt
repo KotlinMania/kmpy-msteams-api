@@ -57,17 +57,11 @@ open class HtmlWidgetSecurityPolicy(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "connectDomains" else "connect_domains", connectDomains, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "resourceDomains" else "resource_domains", resourceDomains, byAlias, excludeNone)
@@ -89,30 +83,14 @@ open class HtmlWidgetSecurityPolicy(
             val field2 = if (has2) pyOptionalList(raw2, "frame_domains")?.map { item -> pyRequireString(item, "frame_domains") } else null
             val (has3, raw3) = pyLookupField(data, "base_uri_domains", "baseUriDomains")
             val field3 = if (has3) pyOptionalList(raw3, "base_uri_domains")?.map { item -> pyRequireString(item, "base_uri_domains") } else null
-            val knownKeys =
-                setOf(
-                    "connect_domains",
-                    "connectDomains",
-                    "resource_domains",
-                    "resourceDomains",
-                    "frame_domains",
-                    "frameDomains",
-                    "base_uri_domains",
-                    "baseUriDomains",
-                )
+            val knownKeys = setOf("connect_domains", "connectDomains", "resource_domains", "resourceDomains", "frame_domains", "frameDomains", "base_uri_domains", "baseUriDomains")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                HtmlWidgetSecurityPolicy(
-                    connectDomains = field0,
-                    resourceDomains = field1,
-                    frameDomains = field2,
-                    baseUriDomains = field3,
-                )
+            val instance = HtmlWidgetSecurityPolicy(connectDomains = field0, resourceDomains = field1, frameDomains = field2, baseUriDomains = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -153,17 +131,11 @@ open class HtmlWidgetPermissions(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "camera", camera, byAlias, excludeNone)
         pyPutDump(result, "microphone", microphone, byAlias, excludeNone)
@@ -185,27 +157,14 @@ open class HtmlWidgetPermissions(
             val field2 = if (has2) pyOptionalMap(raw2, "geolocation") else null
             val (has3, raw3) = pyLookupField(data, "clipboard_write", "clipboardWrite")
             val field3 = if (has3) pyOptionalMap(raw3, "clipboard_write") else null
-            val knownKeys =
-                setOf(
-                    "camera",
-                    "microphone",
-                    "geolocation",
-                    "clipboard_write",
-                    "clipboardWrite",
-                )
+            val knownKeys = setOf("camera", "microphone", "geolocation", "clipboard_write", "clipboardWrite")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                HtmlWidgetPermissions(
-                    camera = field0,
-                    microphone = field1,
-                    geolocation = field2,
-                    clipboardWrite = field3,
-                )
+            val instance = HtmlWidgetPermissions(camera = field0, microphone = field1, geolocation = field2, clipboardWrite = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -287,17 +246,11 @@ open class HtmlWidgetPayload(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -321,15 +274,21 @@ open class HtmlWidgetPayload(
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("widget/mcp-ui")) else "widget/mcp-ui"
             val (has1, raw1) = pyLookupField(data, "name")
-            if (!has1) throw PyValidationException("Missing required field: name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: name")
+            }
             val field1 = pyRequireString(raw1, "name")
             val (has2, raw2) = pyLookupField(data, "description")
             val field2 = if (has2) pyOptionalString(raw2, "description") else null
             val (has3, raw3) = pyLookupField(data, "html")
-            if (!has3) throw PyValidationException("Missing required field: html")
+            if (!has3) {
+                throw PyValidationException("Missing required field: html")
+            }
             val field3 = pyRequireString(raw3, "html")
             val (has4, raw4) = pyLookupField(data, "domain")
-            if (!has4) throw PyValidationException("Missing required field: domain")
+            if (!has4) {
+                throw PyValidationException("Missing required field: domain")
+            }
             val field4 = pyRequireString(raw4, "domain")
             val (has5, raw5) = pyLookupField(data, "security_policy", "securityPolicy")
             val field5 = if (has5) pyOptionalModel(raw5, "security_policy", "HtmlWidgetSecurityPolicy", HtmlWidgetSecurityPolicy::modelValidate) else null
@@ -343,45 +302,14 @@ open class HtmlWidgetPayload(
             val field9 = if (has9) pyOptionalString(raw9, "mcp_url") else null
             val (has10, raw10) = pyLookupField(data, "correlation_id", "correlationId")
             val field10 = if (has10) pyOptionalString(raw10, "correlation_id") else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "name",
-                    "description",
-                    "html",
-                    "domain",
-                    "security_policy",
-                    "securityPolicy",
-                    "tool_input",
-                    "toolInput",
-                    "tool_output",
-                    "toolOutput",
-                    "permissions",
-                    "mcp_url",
-                    "mcpUrl",
-                    "correlation_id",
-                    "correlationId",
-                )
+            val knownKeys = setOf("type", "name", "description", "html", "domain", "security_policy", "securityPolicy", "tool_input", "toolInput", "tool_output", "toolOutput", "permissions", "mcp_url", "mcpUrl", "correlation_id", "correlationId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                HtmlWidgetPayload(
-                    type = field0,
-                    name = field1,
-                    description = field2,
-                    html = field3,
-                    domain = field4,
-                    securityPolicy = field5,
-                    toolInput = field6,
-                    toolOutput = field7,
-                    permissions = field8,
-                    mcpUrl = field9,
-                    correlationId = field10,
-                )
+            val instance = HtmlWidgetPayload(type = field0, name = field1, description = field2, html = field3, domain = field4, securityPolicy = field5, toolInput = field6, toolOutput = field7, permissions = field8, mcpUrl = field9, correlationId = field10)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

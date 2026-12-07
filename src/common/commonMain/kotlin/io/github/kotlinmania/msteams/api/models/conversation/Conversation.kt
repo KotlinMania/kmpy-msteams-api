@@ -57,17 +57,11 @@ open class Conversation(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
@@ -84,12 +78,16 @@ open class Conversation(
     companion object {
         fun modelValidate(data: Map<String, Any?>): Conversation {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "tenant_id", "tenantId")
             val field1 = if (has1) pyOptionalString(raw1, "tenant_id") else null
             val (has2, raw2) = pyLookupField(data, "conversation_type", "conversationType")
-            if (!has2) throw PyValidationException("Missing required field: conversation_type")
+            if (!has2) {
+                throw PyValidationException("Missing required field: conversation_type")
+            }
             val field2 = pyRequireString(raw2, "conversation_type")
             val (has3, raw3) = pyLookupField(data, "name")
             val field3 = if (has3) pyOptionalString(raw3, "name") else null
@@ -97,33 +95,14 @@ open class Conversation(
             val field4 = if (has4) pyOptionalBool(raw4, "is_group") else null
             val (has5, raw5) = pyLookupField(data, "members")
             val field5 = if (has5) pyOptionalList(raw5, "members")?.map { item -> pyRequireModel(item, "members", "Account", Account::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "tenant_id",
-                    "tenantId",
-                    "conversation_type",
-                    "conversationType",
-                    "name",
-                    "is_group",
-                    "isGroup",
-                    "members",
-                )
+            val knownKeys = setOf("id", "tenant_id", "tenantId", "conversation_type", "conversationType", "name", "is_group", "isGroup", "members")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Conversation(
-                    id = field0,
-                    tenantId = field1,
-                    conversationType = field2,
-                    name = field3,
-                    isGroup = field4,
-                    members = field5,
-                )
+            val instance = Conversation(id = field0, tenantId = field1, conversationType = field2, name = field3, isGroup = field4, members = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -72,17 +72,11 @@ open class MessageUpdateChannelData(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "channel", channel, byAlias, excludeNone)
         pyPutDump(result, "app", app, byAlias, excludeNone)
@@ -139,59 +133,18 @@ open class MessageUpdateChannelData(
             val (has14, raw14) = pyLookupField(data, "stream_sequence", "streamSequence")
             val field14 = if (has14) pyOptionalInt(raw14, "stream_sequence") else null
             val (has15, raw15) = pyLookupField(data, "event_type", "eventType")
-            if (!has15) throw PyValidationException("Missing required field: event_type")
+            if (!has15) {
+                throw PyValidationException("Missing required field: event_type")
+            }
             val field15 = pyRequireString(raw15, "event_type")
-            val knownKeys =
-                setOf(
-                    "channel",
-                    "app",
-                    "chat",
-                    "reply_chain",
-                    "replyChain",
-                    "team",
-                    "notification",
-                    "tenant",
-                    "meeting",
-                    "settings",
-                    "source",
-                    "feedback_loop_enabled",
-                    "feedbackLoopEnabled",
-                    "feedback_loop",
-                    "feedbackLoop",
-                    "stream_id",
-                    "streamId",
-                    "stream_type",
-                    "streamType",
-                    "stream_sequence",
-                    "streamSequence",
-                    "event_type",
-                    "eventType",
-                )
+            val knownKeys = setOf("channel", "app", "chat", "reply_chain", "replyChain", "team", "notification", "tenant", "meeting", "settings", "source", "feedback_loop_enabled", "feedbackLoopEnabled", "feedback_loop", "feedbackLoop", "stream_id", "streamId", "stream_type", "streamType", "stream_sequence", "streamSequence", "event_type", "eventType")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageUpdateChannelData(
-                    channel = field0,
-                    app = field1,
-                    chat = field2,
-                    replyChain = field3,
-                    team = field4,
-                    notification = field5,
-                    tenant = field6,
-                    meeting = field7,
-                    settings = field8,
-                    source = field9,
-                    feedbackLoopEnabled = field10,
-                    feedbackLoop = field11,
-                    streamId = field12,
-                    streamType = field13,
-                    streamSequence = field14,
-                    eventType = field15,
-                )
+            val instance = MessageUpdateChannelData(channel = field0, app = field1, chat = field2, replyChain = field3, team = field4, notification = field5, tenant = field6, meeting = field7, settings = field8, source = field9, feedbackLoopEnabled = field10, feedbackLoop = field11, streamId = field12, streamType = field13, streamSequence = field14, eventType = field15)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -268,17 +221,11 @@ open class MessageUpdateActivity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -319,20 +266,28 @@ open class MessageUpdateActivity(
             val (has4, raw4) = pyLookupField(data, "channel_id", "channelId")
             val field4 = if (has4) pyRequireString(raw4, "channel_id") else "msteams"
             val (has5, raw5) = pyLookupField(data, "from_", "from")
-            if (!has5) throw PyValidationException("Missing required field: from_")
+            if (!has5) {
+                throw PyValidationException("Missing required field: from_")
+            }
             val field5 = pyRequireModel(raw5, "from_", "Account", Account::modelValidate)
             val (has6, raw6) = pyLookupField(data, "conversation")
-            if (!has6) throw PyValidationException("Missing required field: conversation")
+            if (!has6) {
+                throw PyValidationException("Missing required field: conversation")
+            }
             val field6 = pyRequireModel(raw6, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
             val (has7, raw7) = pyLookupField(data, "reply_to_id", "replyToId")
             val field7 = if (has7) pyOptionalString(raw7, "reply_to_id") else null
             val (has8, raw8) = pyLookupField(data, "entities")
             val field8 = if (has8) pyOptionalList(raw8, "entities")?.map { item -> validateEntity(item) } else null
             val (has9, raw9) = pyLookupField(data, "id")
-            if (!has9) throw PyValidationException("Missing required field: id")
+            if (!has9) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field9 = pyRequireString(raw9, "id")
             val (has10, raw10) = pyLookupField(data, "recipient")
-            if (!has10) throw PyValidationException("Missing required field: recipient")
+            if (!has10) {
+                throw PyValidationException("Missing required field: recipient")
+            }
             val field10 = pyRequireModel(raw10, "recipient", "Account", Account::modelValidate)
             val (has11, raw11) = pyLookupField(data, "type")
             val field11 = if (has11) pyRequireLiteralString(raw11, "type", listOf("messageUpdate")) else "messageUpdate"
@@ -351,67 +306,18 @@ open class MessageUpdateActivity(
             val (has18, raw18) = pyLookupField(data, "value")
             val field18 = if (has18) raw18 else null
             val (has19, raw19) = pyLookupField(data, "channel_data", "channelData")
-            if (!has19) throw PyValidationException("Missing required field: channel_data")
+            if (!has19) {
+                throw PyValidationException("Missing required field: channel_data")
+            }
             val field19 = pyRequireModel(raw19, "channel_data", "MessageUpdateChannelData", MessageUpdateChannelData::modelValidate)
-            val knownKeys =
-                setOf(
-                    "service_url",
-                    "serviceUrl",
-                    "timestamp",
-                    "locale",
-                    "local_timestamp",
-                    "localTimestamp",
-                    "channel_id",
-                    "channelId",
-                    "from_",
-                    "from",
-                    "conversation",
-                    "reply_to_id",
-                    "replyToId",
-                    "entities",
-                    "id",
-                    "recipient",
-                    "type",
-                    "text",
-                    "speak",
-                    "summary",
-                    "attachment_layout",
-                    "attachmentLayout",
-                    "attachments",
-                    "expiration",
-                    "value",
-                    "channel_data",
-                    "channelData",
-                )
+            val knownKeys = setOf("service_url", "serviceUrl", "timestamp", "locale", "local_timestamp", "localTimestamp", "channel_id", "channelId", "from_", "from", "conversation", "reply_to_id", "replyToId", "entities", "id", "recipient", "type", "text", "speak", "summary", "attachment_layout", "attachmentLayout", "attachments", "expiration", "value", "channel_data", "channelData")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageUpdateActivity(
-                    serviceUrl = field0,
-                    timestamp = field1,
-                    locale = field2,
-                    localTimestamp = field3,
-                    channelId = field4,
-                    from = field5,
-                    conversation = field6,
-                    replyToId = field7,
-                    entities = field8,
-                    id = field9,
-                    recipient = field10,
-                    type = field11,
-                    text = field12,
-                    speak = field13,
-                    summary = field14,
-                    attachmentLayout = field15,
-                    attachments = field16,
-                    expiration = field17,
-                    value = field18,
-                    channelData = field19,
-                )
+            val instance = MessageUpdateActivity(serviceUrl = field0, timestamp = field1, locale = field2, localTimestamp = field3, channelId = field4, from = field5, conversation = field6, replyToId = field7, entities = field8, id = field9, recipient = field10, type = field11, text = field12, speak = field13, summary = field14, attachmentLayout = field15, attachments = field16, expiration = field17, value = field18, channelData = field19)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

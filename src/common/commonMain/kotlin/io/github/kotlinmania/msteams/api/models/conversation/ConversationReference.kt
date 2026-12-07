@@ -64,17 +64,11 @@ open class ConversationReference(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "activityId" else "activity_id", activityId, byAlias, excludeNone)
         pyPutDump(result, "user", user, byAlias, excludeNone)
@@ -98,46 +92,33 @@ open class ConversationReference(
             val (has2, raw2) = pyLookupField(data, "locale")
             val field2 = if (has2) pyOptionalString(raw2, "locale") else null
             val (has3, raw3) = pyLookupField(data, "bot")
-            if (!has3) throw PyValidationException("Missing required field: bot")
+            if (!has3) {
+                throw PyValidationException("Missing required field: bot")
+            }
             val field3 = pyRequireModel(raw3, "bot", "Account", Account::modelValidate)
             val (has4, raw4) = pyLookupField(data, "conversation")
-            if (!has4) throw PyValidationException("Missing required field: conversation")
+            if (!has4) {
+                throw PyValidationException("Missing required field: conversation")
+            }
             val field4 = pyRequireModel(raw4, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
             val (has5, raw5) = pyLookupField(data, "channel_id", "channelId")
-            if (!has5) throw PyValidationException("Missing required field: channel_id")
+            if (!has5) {
+                throw PyValidationException("Missing required field: channel_id")
+            }
             val field5 = pyRequireString(raw5, "channel_id")
             val (has6, raw6) = pyLookupField(data, "service_url", "serviceUrl")
-            if (!has6) throw PyValidationException("Missing required field: service_url")
+            if (!has6) {
+                throw PyValidationException("Missing required field: service_url")
+            }
             val field6 = pyRequireString(raw6, "service_url")
-            val knownKeys =
-                setOf(
-                    "activity_id",
-                    "activityId",
-                    "user",
-                    "locale",
-                    "bot",
-                    "conversation",
-                    "channel_id",
-                    "channelId",
-                    "service_url",
-                    "serviceUrl",
-                )
+            val knownKeys = setOf("activity_id", "activityId", "user", "locale", "bot", "conversation", "channel_id", "channelId", "service_url", "serviceUrl")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ConversationReference(
-                    activityId = field0,
-                    user = field1,
-                    locale = field2,
-                    bot = field3,
-                    conversation = field4,
-                    channelId = field5,
-                    serviceUrl = field6,
-                )
+            val instance = ConversationReference(activityId = field0, user = field1, locale = field2, bot = field3, conversation = field4, channelId = field5, serviceUrl = field6)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

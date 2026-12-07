@@ -40,17 +40,11 @@ open class TabResponsePayload(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "value", value, byAlias, excludeNone)
@@ -69,25 +63,14 @@ open class TabResponsePayload(
             val field1 = if (has1) pyOptionalModel(raw1, "value", "TabResponseCards", TabResponseCards::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "suggested_actions", "suggestedActions")
             val field2 = if (has2) pyOptionalModel(raw2, "suggested_actions", "TabSuggestedActions", TabSuggestedActions::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "value",
-                    "suggested_actions",
-                    "suggestedActions",
-                )
+            val knownKeys = setOf("type", "value", "suggested_actions", "suggestedActions")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabResponsePayload(
-                    type = field0,
-                    value = field1,
-                    suggestedActions = field2,
-                )
+            val instance = TabResponsePayload(type = field0, value = field1, suggestedActions = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -111,17 +94,11 @@ open class TabResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "tab", tab, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -133,22 +110,18 @@ open class TabResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TabResponse {
             val (has0, raw0) = pyLookupField(data, "tab")
-            if (!has0) throw PyValidationException("Missing required field: tab")
+            if (!has0) {
+                throw PyValidationException("Missing required field: tab")
+            }
             val field0 = pyRequireModel(raw0, "tab", "TabResponsePayload", TabResponsePayload::modelValidate)
-            val knownKeys =
-                setOf(
-                    "tab",
-                )
+            val knownKeys = setOf("tab")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabResponse(
-                    tab = field0,
-                )
+            val instance = TabResponse(tab = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

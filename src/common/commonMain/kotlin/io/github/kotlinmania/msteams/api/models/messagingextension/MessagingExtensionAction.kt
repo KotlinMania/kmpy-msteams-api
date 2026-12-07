@@ -37,17 +37,11 @@ open class TaskModuleRequestContext(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "theme", theme, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -60,20 +54,14 @@ open class TaskModuleRequestContext(
         fun modelValidate(data: Map<String, Any?>): TaskModuleRequestContext {
             val (has0, raw0) = pyLookupField(data, "theme")
             val field0 = if (has0) pyOptionalString(raw0, "theme") else null
-            val knownKeys =
-                setOf(
-                    "theme",
-                )
+            val knownKeys = setOf("theme")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TaskModuleRequestContext(
-                    theme = field0,
-                )
+            val instance = TaskModuleRequestContext(theme = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -107,17 +95,11 @@ open class TaskModuleRequest(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "data", data, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
@@ -136,25 +118,14 @@ open class TaskModuleRequest(
             val field1 = if (has1) pyOptionalModel(raw1, "context", "TaskModuleRequestContext", TaskModuleRequestContext::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "tab_context", "tabContext")
             val field2 = if (has2) pyOptionalModel(raw2, "tab_context", "TabEntityContext", TabEntityContext::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "data",
-                    "context",
-                    "tab_context",
-                    "tabContext",
-                )
+            val knownKeys = setOf("data", "context", "tab_context", "tabContext")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TaskModuleRequest(
-                    data = field0,
-                    context = field1,
-                    tabContext = field2,
-                )
+            val instance = TaskModuleRequest(data = field0, context = field1, tabContext = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -201,17 +172,11 @@ open class MessagingExtensionAction(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "data", data, byAlias, excludeNone)
         pyPutDump(result, "context", context, byAlias, excludeNone)
@@ -238,7 +203,9 @@ open class MessagingExtensionAction(
             val (has3, raw3) = pyLookupField(data, "command_id", "commandId")
             val field3 = if (has3) pyOptionalString(raw3, "command_id") else null
             val (has4, raw4) = pyLookupField(data, "command_context", "commandContext")
-            if (!has4) throw PyValidationException("Missing required field: command_context")
+            if (!has4) {
+                throw PyValidationException("Missing required field: command_context")
+            }
             val field4 = pyRequireString(raw4, "command_context")
             val (has5, raw5) = pyLookupField(data, "bot_message_preview_action", "botMessagePreviewAction")
             val field5 = if (has5) pyOptionalString(raw5, "bot_message_preview_action") else null
@@ -246,40 +213,14 @@ open class MessagingExtensionAction(
             val field6 = if (has6) pyOptionalList(raw6, "bot_activity_preview")?.map { item -> pyRequireModel(item, "bot_activity_preview", "Activity", Activity::modelValidate) } else null
             val (has7, raw7) = pyLookupField(data, "message_payload", "messagePayload")
             val field7 = if (has7) pyOptionalModel(raw7, "message_payload", "Message", Message::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "data",
-                    "context",
-                    "tab_context",
-                    "tabContext",
-                    "command_id",
-                    "commandId",
-                    "command_context",
-                    "commandContext",
-                    "bot_message_preview_action",
-                    "botMessagePreviewAction",
-                    "bot_activity_preview",
-                    "botActivityPreview",
-                    "message_payload",
-                    "messagePayload",
-                )
+            val knownKeys = setOf("data", "context", "tab_context", "tabContext", "command_id", "commandId", "command_context", "commandContext", "bot_message_preview_action", "botMessagePreviewAction", "bot_activity_preview", "botActivityPreview", "message_payload", "messagePayload")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessagingExtensionAction(
-                    data = field0,
-                    context = field1,
-                    tabContext = field2,
-                    commandId = field3,
-                    commandContext = field4,
-                    botMessagePreviewAction = field5,
-                    botActivityPreview = field6,
-                    messagePayload = field7,
-                )
+            val instance = MessagingExtensionAction(data = field0, context = field1, tabContext = field2, commandId = field3, commandContext = field4, botMessagePreviewAction = field5, botActivityPreview = field6, messagePayload = field7)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

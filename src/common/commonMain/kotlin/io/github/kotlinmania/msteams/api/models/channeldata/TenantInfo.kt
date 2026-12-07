@@ -25,17 +25,11 @@ open class TenantInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -48,20 +42,14 @@ open class TenantInfo(
         fun modelValidate(data: Map<String, Any?>): TenantInfo {
             val (has0, raw0) = pyLookupField(data, "id")
             val field0 = if (has0) pyOptionalString(raw0, "id") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                )
+            val knownKeys = setOf("id")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TenantInfo(
-                    id = field0,
-                )
+            val instance = TenantInfo(id = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

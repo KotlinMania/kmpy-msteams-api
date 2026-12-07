@@ -51,17 +51,11 @@ open class SensitivityUsageInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
@@ -79,7 +73,9 @@ open class SensitivityUsageInfo(
             val (has0, raw0) = pyLookupField(data, "at_type", "@type")
             val field0 = if (has0) pyRequireString(raw0, "at_type") else "CreativeWork"
             val (has1, raw1) = pyLookupField(data, "at_id", "@id")
-            if (!has1) throw PyValidationException("Missing required field: at_id")
+            if (!has1) {
+                throw PyValidationException("Missing required field: at_id")
+            }
             val field1 = pyRequireString(raw1, "at_id")
             val (has2, raw2) = pyLookupField(data, "name")
             val field2 = if (has2) pyOptionalString(raw2, "name") else null
@@ -87,30 +83,14 @@ open class SensitivityUsageInfo(
             val field3 = if (has3) pyOptionalString(raw3, "description") else null
             val (has4, raw4) = pyLookupField(data, "position")
             val field4 = if (has4) pyOptionalInt(raw4, "position") else null
-            val knownKeys =
-                setOf(
-                    "at_type",
-                    "@type",
-                    "at_id",
-                    "@id",
-                    "name",
-                    "description",
-                    "position",
-                )
+            val knownKeys = setOf("at_type", "@type", "at_id", "@id", "name", "description", "position")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                SensitivityUsageInfo(
-                    atType = field0,
-                    atId = field1,
-                    name = field2,
-                    description = field3,
-                    position = field4,
-                )
+            val instance = SensitivityUsageInfo(atType = field0, atId = field1, name = field2, description = field3, position = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

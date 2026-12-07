@@ -36,17 +36,11 @@ open class TokenExchangeInvokeRequest(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
@@ -60,33 +54,28 @@ open class TokenExchangeInvokeRequest(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TokenExchangeInvokeRequest {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has1) throw PyValidationException("Missing required field: connection_name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field1 = pyRequireString(raw1, "connection_name")
             val (has2, raw2) = pyLookupField(data, "token")
-            if (!has2) throw PyValidationException("Missing required field: token")
+            if (!has2) {
+                throw PyValidationException("Missing required field: token")
+            }
             val field2 = pyRequireString(raw2, "token")
-            val knownKeys =
-                setOf(
-                    "id",
-                    "connection_name",
-                    "connectionName",
-                    "token",
-                )
+            val knownKeys = setOf("id", "connection_name", "connectionName", "token")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TokenExchangeInvokeRequest(
-                    id = field0,
-                    connectionName = field1,
-                    token = field2,
-                )
+            val instance = TokenExchangeInvokeRequest(id = field0, connectionName = field1, token = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

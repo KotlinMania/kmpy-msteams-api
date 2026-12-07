@@ -30,17 +30,11 @@ open class AppBasedLinkQuery(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "state", state, byAlias, excludeNone)
@@ -56,22 +50,14 @@ open class AppBasedLinkQuery(
             val field0 = if (has0) pyOptionalString(raw0, "url") else null
             val (has1, raw1) = pyLookupField(data, "state")
             val field1 = if (has1) pyOptionalString(raw1, "state") else null
-            val knownKeys =
-                setOf(
-                    "url",
-                    "state",
-                )
+            val knownKeys = setOf("url", "state")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AppBasedLinkQuery(
-                    url = field0,
-                    state = field1,
-                )
+            val instance = AppBasedLinkQuery(url = field0, state = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

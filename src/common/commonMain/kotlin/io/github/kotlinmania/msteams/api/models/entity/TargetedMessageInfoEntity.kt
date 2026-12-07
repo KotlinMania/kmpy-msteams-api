@@ -31,17 +31,11 @@ open class TargetedMessageInfoEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "messageId" else "message_id", messageId, byAlias, excludeNone)
@@ -56,25 +50,18 @@ open class TargetedMessageInfoEntity(
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("targetedMessageInfo")) else "targetedMessageInfo"
             val (has1, raw1) = pyLookupField(data, "message_id", "messageId")
-            if (!has1) throw PyValidationException("Missing required field: message_id")
+            if (!has1) {
+                throw PyValidationException("Missing required field: message_id")
+            }
             val field1 = pyRequireString(raw1, "message_id")
-            val knownKeys =
-                setOf(
-                    "type",
-                    "message_id",
-                    "messageId",
-                )
+            val knownKeys = setOf("type", "message_id", "messageId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TargetedMessageInfoEntity(
-                    type = field0,
-                    messageId = field1,
-                )
+            val instance = TargetedMessageInfoEntity(type = field0, messageId = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

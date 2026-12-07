@@ -151,10 +151,7 @@ open class ChannelData(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         when (name) {
             "feedback_loop_enabled", "feedbackLoopEnabled" -> feedbackLoopEnabled = pyOptionalBool(value, "feedback_loop_enabled")
             "feedback_loop", "feedbackLoop" -> feedbackLoop = pyOptionalModel(value, "feedback_loop", "FeedbackLoop", FeedbackLoop::modelValidate)
@@ -165,10 +162,7 @@ open class ChannelData(
         }
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "channel", channel, byAlias, excludeNone)
         pyPutDump(result, "app", app, byAlias, excludeNone)
@@ -226,57 +220,14 @@ open class ChannelData(
             val field14 = if (has14) pyOptionalString(raw14, "stream_type") else null
             val (has15, raw15) = pyLookupField(data, "stream_sequence", "streamSequence")
             val field15 = if (has15) pyOptionalInt(raw15, "stream_sequence") else null
-            val knownKeys =
-                setOf(
-                    "channel",
-                    "app",
-                    "chat",
-                    "reply_chain",
-                    "replyChain",
-                    "event_type",
-                    "eventType",
-                    "team",
-                    "notification",
-                    "tenant",
-                    "meeting",
-                    "settings",
-                    "source",
-                    "feedback_loop_enabled",
-                    "feedbackLoopEnabled",
-                    "feedback_loop",
-                    "feedbackLoop",
-                    "stream_id",
-                    "streamId",
-                    "stream_type",
-                    "streamType",
-                    "stream_sequence",
-                    "streamSequence",
-                )
+            val knownKeys = setOf("channel", "app", "chat", "reply_chain", "replyChain", "event_type", "eventType", "team", "notification", "tenant", "meeting", "settings", "source", "feedback_loop_enabled", "feedbackLoopEnabled", "feedback_loop", "feedbackLoop", "stream_id", "streamId", "stream_type", "streamType", "stream_sequence", "streamSequence")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ChannelData(
-                    channel = field0,
-                    app = field1,
-                    chat = field2,
-                    replyChain = field3,
-                    eventType = field4,
-                    team = field5,
-                    notification = field6,
-                    tenant = field7,
-                    meeting = field8,
-                    settings = field9,
-                    source = field10,
-                    feedbackLoopEnabled = field11,
-                    feedbackLoop = field12,
-                    streamId = field13,
-                    streamType = field14,
-                    streamSequence = field15,
-                )
+            val instance = ChannelData(channel = field0, app = field1, chat = field2, replyChain = field3, eventType = field4, team = field5, notification = field6, tenant = field7, meeting = field8, settings = field9, source = field10, feedbackLoopEnabled = field11, feedbackLoop = field12, streamId = field13, streamType = field14, streamSequence = field15)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

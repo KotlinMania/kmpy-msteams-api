@@ -55,17 +55,11 @@ open class MessagingExtensionResult(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "attachmentLayout" else "attachment_layout", attachmentLayout, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -93,33 +87,14 @@ open class MessagingExtensionResult(
             val field4 = if (has4) pyOptionalString(raw4, "text") else null
             val (has5, raw5) = pyLookupField(data, "activity_preview", "activityPreview")
             val field5 = if (has5) pyOptionalModel(raw5, "activity_preview", "Activity", Activity::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "attachment_layout",
-                    "attachmentLayout",
-                    "type",
-                    "attachments",
-                    "suggested_actions",
-                    "suggestedActions",
-                    "text",
-                    "activity_preview",
-                    "activityPreview",
-                )
+            val knownKeys = setOf("attachment_layout", "attachmentLayout", "type", "attachments", "suggested_actions", "suggestedActions", "text", "activity_preview", "activityPreview")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessagingExtensionResult(
-                    attachmentLayout = field0,
-                    type = field1,
-                    attachments = field2,
-                    suggestedActions = field3,
-                    text = field4,
-                    activityPreview = field5,
-                )
+            val instance = MessagingExtensionResult(attachmentLayout = field0, type = field1, attachments = field2, suggestedActions = field3, text = field4, activityPreview = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

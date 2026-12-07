@@ -32,17 +32,11 @@ open class ConfigAuth(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "suggestedActions" else "suggested_actions", suggestedActions, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -58,23 +52,14 @@ open class ConfigAuth(
             val field0 = if (has0) pyOptionalModel(raw0, "suggested_actions", "SuggestedActions", SuggestedActions::modelValidate) else null
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("auth")) else "auth"
-            val knownKeys =
-                setOf(
-                    "suggested_actions",
-                    "suggestedActions",
-                    "type",
-                )
+            val knownKeys = setOf("suggested_actions", "suggestedActions", "type")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ConfigAuth(
-                    suggestedActions = field0,
-                    type = field1,
-                )
+            val instance = ConfigAuth(suggestedActions = field0, type = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

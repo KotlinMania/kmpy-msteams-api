@@ -35,17 +35,11 @@ open class TokenExchangeResource(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "uri", uri, byAlias, excludeNone)
@@ -64,25 +58,14 @@ open class TokenExchangeResource(
             val field1 = if (has1) pyOptionalString(raw1, "uri") else null
             val (has2, raw2) = pyLookupField(data, "provider_id", "providerId")
             val field2 = if (has2) pyOptionalString(raw2, "provider_id") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "uri",
-                    "provider_id",
-                    "providerId",
-                )
+            val knownKeys = setOf("id", "uri", "provider_id", "providerId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TokenExchangeResource(
-                    id = field0,
-                    uri = field1,
-                    providerId = field2,
-                )
+            val instance = TokenExchangeResource(id = field0, uri = field1, providerId = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

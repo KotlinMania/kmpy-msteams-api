@@ -63,17 +63,11 @@ open class CardAction(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "title", title, byAlias, excludeNone)
@@ -92,10 +86,14 @@ open class CardAction(
     companion object {
         fun modelValidate(data: Map<String, Any?>): CardAction {
             val (has0, raw0) = pyLookupField(data, "type")
-            if (!has0) throw PyValidationException("Missing required field: type")
+            if (!has0) {
+                throw PyValidationException("Missing required field: type")
+            }
             val field0 = pyRequireEnumOrString(CardActionType.entries, raw0, "type", "CardActionType")
             val (has1, raw1) = pyLookupField(data, "title")
-            if (!has1) throw PyValidationException("Missing required field: title")
+            if (!has1) {
+                throw PyValidationException("Missing required field: title")
+            }
             val field1 = pyRequireString(raw1, "title")
             val (has2, raw2) = pyLookupField(data, "image")
             val field2 = if (has2) pyOptionalString(raw2, "image") else null
@@ -109,37 +107,14 @@ open class CardAction(
             val field6 = if (has6) raw6 else null
             val (has7, raw7) = pyLookupField(data, "image_alt_text", "imageAltText")
             val field7 = if (has7) pyOptionalString(raw7, "image_alt_text") else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "title",
-                    "image",
-                    "text",
-                    "display_text",
-                    "displayText",
-                    "value",
-                    "channel_data",
-                    "channelData",
-                    "image_alt_text",
-                    "imageAltText",
-                )
+            val knownKeys = setOf("type", "title", "image", "text", "display_text", "displayText", "value", "channel_data", "channelData", "image_alt_text", "imageAltText")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CardAction(
-                    type = field0,
-                    title = field1,
-                    image = field2,
-                    text = field3,
-                    displayText = field4,
-                    value = field5,
-                    channelData = field6,
-                    imageAltText = field7,
-                )
+            val instance = CardAction(type = field0, title = field1, image = field2, text = field3, displayText = field4, value = field5, channelData = field6, imageAltText = field7)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

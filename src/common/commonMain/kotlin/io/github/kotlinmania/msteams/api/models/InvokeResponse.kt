@@ -55,17 +55,11 @@ open class InvokeResponse<T>(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "status", status, byAlias, excludeNone)
         pyPutDump(result, "body", body, byAlias, excludeNone)
@@ -81,22 +75,14 @@ open class InvokeResponse<T>(
             val field0 = if (has0) pyRequireInt(raw0, "status") else 200
             val (has1, raw1) = pyLookupField(data, "body")
             val field1 = if (has1) raw1 else null
-            val knownKeys =
-                setOf(
-                    "status",
-                    "body",
-                )
+            val knownKeys = setOf("status", "body")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                InvokeResponse<Any?>(
-                    status = field0,
-                    body = field1,
-                )
+            val instance = InvokeResponse<Any?>(status = field0, body = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

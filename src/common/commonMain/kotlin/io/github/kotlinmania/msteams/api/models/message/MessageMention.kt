@@ -38,17 +38,11 @@ open class MessageMention(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "mentionText" else "mention_text", mentionText, byAlias, excludeNone)
@@ -62,31 +56,22 @@ open class MessageMention(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MessageMention {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireInt(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "mention_text", "mentionText")
             val field1 = if (has1) pyOptionalString(raw1, "mention_text") else null
             val (has2, raw2) = pyLookupField(data, "mentioned")
             val field2 = if (has2) pyOptionalModel(raw2, "mentioned", "MessageFrom", MessageFrom::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "mention_text",
-                    "mentionText",
-                    "mentioned",
-                )
+            val knownKeys = setOf("id", "mention_text", "mentionText", "mentioned")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageMention(
-                    id = field0,
-                    mentionText = field1,
-                    mentioned = field2,
-                )
+            val instance = MessageMention(id = field0, mentionText = field1, mentioned = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

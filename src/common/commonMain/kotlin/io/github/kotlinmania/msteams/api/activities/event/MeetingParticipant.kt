@@ -46,17 +46,11 @@ open class MeetingParticipantInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "inMeeting" else "in_meeting", inMeeting, byAlias, excludeNone)
         pyPutDump(result, "role", role, byAlias, excludeNone)
@@ -69,27 +63,20 @@ open class MeetingParticipantInfo(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MeetingParticipantInfo {
             val (has0, raw0) = pyLookupField(data, "in_meeting", "inMeeting")
-            if (!has0) throw PyValidationException("Missing required field: in_meeting")
+            if (!has0) {
+                throw PyValidationException("Missing required field: in_meeting")
+            }
             val field0 = pyRequireBool(raw0, "in_meeting")
             val (has1, raw1) = pyLookupField(data, "role")
             val field1 = if (has1) pyOptionalString(raw1, "role") else null
-            val knownKeys =
-                setOf(
-                    "in_meeting",
-                    "inMeeting",
-                    "role",
-                )
+            val knownKeys = setOf("in_meeting", "inMeeting", "role")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MeetingParticipantInfo(
-                    inMeeting = field0,
-                    role = field1,
-                )
+            val instance = MeetingParticipantInfo(inMeeting = field0, role = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -118,17 +105,11 @@ open class MeetingParticipant(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "user", user, byAlias, excludeNone)
         pyPutDump(result, "meeting", meeting, byAlias, excludeNone)
@@ -141,27 +122,23 @@ open class MeetingParticipant(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MeetingParticipant {
             val (has0, raw0) = pyLookupField(data, "user")
-            if (!has0) throw PyValidationException("Missing required field: user")
+            if (!has0) {
+                throw PyValidationException("Missing required field: user")
+            }
             val field0 = pyRequireModel(raw0, "user", "TeamsChannelAccount", TeamsChannelAccount::modelValidate)
             val (has1, raw1) = pyLookupField(data, "meeting")
-            if (!has1) throw PyValidationException("Missing required field: meeting")
+            if (!has1) {
+                throw PyValidationException("Missing required field: meeting")
+            }
             val field1 = pyRequireModel(raw1, "meeting", "MeetingParticipantInfo", MeetingParticipantInfo::modelValidate)
-            val knownKeys =
-                setOf(
-                    "user",
-                    "meeting",
-                )
+            val knownKeys = setOf("user", "meeting")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MeetingParticipant(
-                    user = field0,
-                    meeting = field1,
-                )
+            val instance = MeetingParticipant(user = field0, meeting = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -182,17 +159,11 @@ open class MeetingParticipantEventValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "members", members, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -204,22 +175,18 @@ open class MeetingParticipantEventValue(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MeetingParticipantEventValue {
             val (has0, raw0) = pyLookupField(data, "members")
-            if (!has0) throw PyValidationException("Missing required field: members")
+            if (!has0) {
+                throw PyValidationException("Missing required field: members")
+            }
             val field0 = pyRequireList(raw0, "members").map { item -> pyRequireModel(item, "members", "MeetingParticipant", MeetingParticipant::modelValidate) }
-            val knownKeys =
-                setOf(
-                    "members",
-                )
+            val knownKeys = setOf("members")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MeetingParticipantEventValue(
-                    members = field0,
-                )
+            val instance = MeetingParticipantEventValue(members = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -261,17 +228,11 @@ open class MeetingParticipantEventActivity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -306,10 +267,14 @@ open class MeetingParticipantEventActivity(
             val (has4, raw4) = pyLookupField(data, "channel_id", "channelId")
             val field4 = if (has4) pyRequireString(raw4, "channel_id") else "msteams"
             val (has5, raw5) = pyLookupField(data, "from_", "from")
-            if (!has5) throw PyValidationException("Missing required field: from_")
+            if (!has5) {
+                throw PyValidationException("Missing required field: from_")
+            }
             val field5 = pyRequireModel(raw5, "from_", "Account", Account::modelValidate)
             val (has6, raw6) = pyLookupField(data, "conversation")
-            if (!has6) throw PyValidationException("Missing required field: conversation")
+            if (!has6) {
+                throw PyValidationException("Missing required field: conversation")
+            }
             val field6 = pyRequireModel(raw6, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
             val (has7, raw7) = pyLookupField(data, "reply_to_id", "replyToId")
             val field7 = if (has7) pyOptionalString(raw7, "reply_to_id") else null
@@ -318,61 +283,27 @@ open class MeetingParticipantEventActivity(
             val (has9, raw9) = pyLookupField(data, "channel_data", "channelData")
             val field9 = if (has9) pyOptionalModel(raw9, "channel_data", "ChannelData", ChannelData::modelValidate) else null
             val (has10, raw10) = pyLookupField(data, "recipient")
-            if (!has10) throw PyValidationException("Missing required field: recipient")
+            if (!has10) {
+                throw PyValidationException("Missing required field: recipient")
+            }
             val field10 = pyRequireModel(raw10, "recipient", "Account", Account::modelValidate)
             val (has11, raw11) = pyLookupField(data, "type")
             val field11 = if (has11) pyRequireLiteralString(raw11, "type", listOf("event")) else "event"
             val (has12, raw12) = pyLookupField(data, "id")
             val field12 = if (has12) pyOptionalString(raw12, "id") else null
             val (has13, raw13) = pyLookupField(data, "value")
-            if (!has13) throw PyValidationException("Missing required field: value")
+            if (!has13) {
+                throw PyValidationException("Missing required field: value")
+            }
             val field13 = pyRequireModel(raw13, "value", "MeetingParticipantEventValue", MeetingParticipantEventValue::modelValidate)
-            val knownKeys =
-                setOf(
-                    "service_url",
-                    "serviceUrl",
-                    "timestamp",
-                    "locale",
-                    "local_timestamp",
-                    "localTimestamp",
-                    "channel_id",
-                    "channelId",
-                    "from_",
-                    "from",
-                    "conversation",
-                    "reply_to_id",
-                    "replyToId",
-                    "entities",
-                    "channel_data",
-                    "channelData",
-                    "recipient",
-                    "type",
-                    "id",
-                    "value",
-                )
+            val knownKeys = setOf("service_url", "serviceUrl", "timestamp", "locale", "local_timestamp", "localTimestamp", "channel_id", "channelId", "from_", "from", "conversation", "reply_to_id", "replyToId", "entities", "channel_data", "channelData", "recipient", "type", "id", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MeetingParticipantEventActivity(
-                    serviceUrl = field0,
-                    timestamp = field1,
-                    locale = field2,
-                    localTimestamp = field3,
-                    channelId = field4,
-                    from = field5,
-                    conversation = field6,
-                    replyToId = field7,
-                    entities = field8,
-                    channelData = field9,
-                    recipient = field10,
-                    type = field11,
-                    id = field12,
-                    value = field13,
-                )
+            val instance = MeetingParticipantEventActivity(serviceUrl = field0, timestamp = field1, locale = field2, localTimestamp = field3, channelId = field4, from = field5, conversation = field6, replyToId = field7, entities = field8, channelData = field9, recipient = field10, type = field11, id = field12, value = field13)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -32,17 +32,11 @@ open class TokenRequest(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "provider", provider, byAlias, excludeNone)
         pyPutDump(result, "settings", settings, byAlias, excludeNone)
@@ -55,27 +49,23 @@ open class TokenRequest(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TokenRequest {
             val (has0, raw0) = pyLookupField(data, "provider")
-            if (!has0) throw PyValidationException("Missing required field: provider")
+            if (!has0) {
+                throw PyValidationException("Missing required field: provider")
+            }
             val field0 = pyRequireString(raw0, "provider")
             val (has1, raw1) = pyLookupField(data, "settings")
-            if (!has1) throw PyValidationException("Missing required field: settings")
+            if (!has1) {
+                throw PyValidationException("Missing required field: settings")
+            }
             val field1 = pyRequireMap(raw1, "settings")
-            val knownKeys =
-                setOf(
-                    "provider",
-                    "settings",
-                )
+            val knownKeys = setOf("provider", "settings")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TokenRequest(
-                    provider = field0,
-                    settings = field1,
-                )
+            val instance = TokenRequest(provider = field0, settings = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

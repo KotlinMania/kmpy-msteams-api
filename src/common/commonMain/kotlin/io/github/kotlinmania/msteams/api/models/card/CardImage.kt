@@ -38,17 +38,11 @@ open class CardImage(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "alt", alt, byAlias, excludeNone)
@@ -62,30 +56,22 @@ open class CardImage(
     companion object {
         fun modelValidate(data: Map<String, Any?>): CardImage {
             val (has0, raw0) = pyLookupField(data, "url")
-            if (!has0) throw PyValidationException("Missing required field: url")
+            if (!has0) {
+                throw PyValidationException("Missing required field: url")
+            }
             val field0 = pyRequireString(raw0, "url")
             val (has1, raw1) = pyLookupField(data, "alt")
             val field1 = if (has1) pyOptionalString(raw1, "alt") else null
             val (has2, raw2) = pyLookupField(data, "tap")
             val field2 = if (has2) pyOptionalModel(raw2, "tap", "CardAction", CardAction::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "url",
-                    "alt",
-                    "tap",
-                )
+            val knownKeys = setOf("url", "alt", "tap")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CardImage(
-                    url = field0,
-                    alt = field1,
-                    tap = field2,
-                )
+            val instance = CardImage(url = field0, alt = field1, tap = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

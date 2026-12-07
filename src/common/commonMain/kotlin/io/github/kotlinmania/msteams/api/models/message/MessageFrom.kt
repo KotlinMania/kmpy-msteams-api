@@ -36,17 +36,11 @@ open class MessageFrom(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "user", user, byAlias, excludeNone)
         pyPutDump(result, "application", application, byAlias, excludeNone)
@@ -65,24 +59,14 @@ open class MessageFrom(
             val field1 = if (has1) pyOptionalModel(raw1, "application", "MessageApp", MessageApp::modelValidate) else null
             val (has2, raw2) = pyLookupField(data, "conversation")
             val field2 = if (has2) pyOptionalModel(raw2, "conversation", "MessageConversation", MessageConversation::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "user",
-                    "application",
-                    "conversation",
-                )
+            val knownKeys = setOf("user", "application", "conversation")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageFrom(
-                    user = field0,
-                    application = field1,
-                    conversation = field2,
-                )
+            val instance = MessageFrom(user = field0, application = field1, conversation = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

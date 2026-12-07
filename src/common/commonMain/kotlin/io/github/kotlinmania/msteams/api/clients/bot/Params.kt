@@ -42,17 +42,11 @@ open class GetBotSignInUrlParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "state", state, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "codeChallenge" else "code_challenge", codeChallenge, byAlias, excludeNone)
@@ -67,7 +61,9 @@ open class GetBotSignInUrlParams(
     companion object {
         fun modelValidate(data: Map<String, Any?>): GetBotSignInUrlParams {
             val (has0, raw0) = pyLookupField(data, "state")
-            if (!has0) throw PyValidationException("Missing required field: state")
+            if (!has0) {
+                throw PyValidationException("Missing required field: state")
+            }
             val field0 = pyRequireString(raw0, "state")
             val (has1, raw1) = pyLookupField(data, "code_challenge", "codeChallenge")
             val field1 = if (has1) pyOptionalString(raw1, "code_challenge") else null
@@ -75,29 +71,14 @@ open class GetBotSignInUrlParams(
             val field2 = if (has2) pyOptionalString(raw2, "emulator_url") else null
             val (has3, raw3) = pyLookupField(data, "final_redirect", "finalRedirect")
             val field3 = if (has3) pyOptionalString(raw3, "final_redirect") else null
-            val knownKeys =
-                setOf(
-                    "state",
-                    "code_challenge",
-                    "codeChallenge",
-                    "emulator_url",
-                    "emulatorUrl",
-                    "final_redirect",
-                    "finalRedirect",
-                )
+            val knownKeys = setOf("state", "code_challenge", "codeChallenge", "emulator_url", "emulatorUrl", "final_redirect", "finalRedirect")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                GetBotSignInUrlParams(
-                    state = field0,
-                    codeChallenge = field1,
-                    emulatorUrl = field2,
-                    finalRedirect = field3,
-                )
+            val instance = GetBotSignInUrlParams(state = field0, codeChallenge = field1, emulatorUrl = field2, finalRedirect = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -136,17 +117,11 @@ open class GetBotSignInResourceParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "state", state, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "codeChallenge" else "code_challenge", codeChallenge, byAlias, excludeNone)
@@ -161,7 +136,9 @@ open class GetBotSignInResourceParams(
     companion object {
         fun modelValidate(data: Map<String, Any?>): GetBotSignInResourceParams {
             val (has0, raw0) = pyLookupField(data, "state")
-            if (!has0) throw PyValidationException("Missing required field: state")
+            if (!has0) {
+                throw PyValidationException("Missing required field: state")
+            }
             val field0 = pyRequireString(raw0, "state")
             val (has1, raw1) = pyLookupField(data, "code_challenge", "codeChallenge")
             val field1 = if (has1) pyOptionalString(raw1, "code_challenge") else null
@@ -169,29 +146,14 @@ open class GetBotSignInResourceParams(
             val field2 = if (has2) pyOptionalString(raw2, "emulator_url") else null
             val (has3, raw3) = pyLookupField(data, "final_redirect", "finalRedirect")
             val field3 = if (has3) pyOptionalString(raw3, "final_redirect") else null
-            val knownKeys =
-                setOf(
-                    "state",
-                    "code_challenge",
-                    "codeChallenge",
-                    "emulator_url",
-                    "emulatorUrl",
-                    "final_redirect",
-                    "finalRedirect",
-                )
+            val knownKeys = setOf("state", "code_challenge", "codeChallenge", "emulator_url", "emulatorUrl", "final_redirect", "finalRedirect")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                GetBotSignInResourceParams(
-                    state = field0,
-                    codeChallenge = field1,
-                    emulatorUrl = field2,
-                    finalRedirect = field3,
-                )
+            val instance = GetBotSignInResourceParams(state = field0, codeChallenge = field1, emulatorUrl = field2, finalRedirect = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

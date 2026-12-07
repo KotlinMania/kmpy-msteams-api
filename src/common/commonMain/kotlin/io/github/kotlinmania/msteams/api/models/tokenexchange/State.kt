@@ -44,17 +44,11 @@ open class TokenExchangeState(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)
         pyPutDump(result, "conversation", conversation, byAlias, excludeNone)
@@ -69,39 +63,30 @@ open class TokenExchangeState(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TokenExchangeState {
             val (has0, raw0) = pyLookupField(data, "connection_name", "connectionName")
-            if (!has0) throw PyValidationException("Missing required field: connection_name")
+            if (!has0) {
+                throw PyValidationException("Missing required field: connection_name")
+            }
             val field0 = pyRequireString(raw0, "connection_name")
             val (has1, raw1) = pyLookupField(data, "conversation")
-            if (!has1) throw PyValidationException("Missing required field: conversation")
+            if (!has1) {
+                throw PyValidationException("Missing required field: conversation")
+            }
             val field1 = pyRequireModel(raw1, "conversation", "ConversationReference", ConversationReference::modelValidate)
             val (has2, raw2) = pyLookupField(data, "relates_to", "relatesTo")
             val field2 = if (has2) pyOptionalModel(raw2, "relates_to", "ConversationReference", ConversationReference::modelValidate) else null
             val (has3, raw3) = pyLookupField(data, "ms_app_id", "msAppId")
-            if (!has3) throw PyValidationException("Missing required field: ms_app_id")
+            if (!has3) {
+                throw PyValidationException("Missing required field: ms_app_id")
+            }
             val field3 = pyRequireString(raw3, "ms_app_id")
-            val knownKeys =
-                setOf(
-                    "connection_name",
-                    "connectionName",
-                    "conversation",
-                    "relates_to",
-                    "relatesTo",
-                    "ms_app_id",
-                    "msAppId",
-                )
+            val knownKeys = setOf("connection_name", "connectionName", "conversation", "relates_to", "relatesTo", "ms_app_id", "msAppId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TokenExchangeState(
-                    connectionName = field0,
-                    conversation = field1,
-                    relatesTo = field2,
-                    msAppId = field3,
-                )
+            val instance = TokenExchangeState(connectionName = field0, conversation = field1, relatesTo = field2, msAppId = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

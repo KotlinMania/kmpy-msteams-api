@@ -171,8 +171,8 @@ class ApiClient(
         if (tokenProvider == null) {
             return null
         }
-        suspend fun resolveTokenProviderToken(): Any? {
-            return getTracer().startAsCurrentSpan(API_SPAN_NAMES.authOutbound, kind = PyOtelSpanKind.CLIENT, recordException = false, setStatusOnException = false).pyUse { span ->
+        suspend fun resolveTokenProviderToken(): Any? =
+            getTracer().startAsCurrentSpan(API_SPAN_NAMES.authOutbound, kind = PyOtelSpanKind.CLIENT, recordException = false, setStatusOnException = false).pyUse { span ->
                 var flow: String = ""
                 if (agenticIdentity == null) {
                     flow = API_AUTH_FLOWS.appOnly
@@ -213,7 +213,6 @@ class ApiClient(
                     throw exception
                 }
             }
-        }
         return { pyAsync { resolveTokenProviderToken() } }
     }
 

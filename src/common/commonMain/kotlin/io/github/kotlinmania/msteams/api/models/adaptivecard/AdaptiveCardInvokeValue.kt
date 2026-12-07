@@ -47,17 +47,11 @@ open class AdaptiveCardInvokeValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "action", action, byAlias, excludeNone)
         pyPutDump(result, "authentication", authentication, byAlias, excludeNone)
@@ -72,7 +66,9 @@ open class AdaptiveCardInvokeValue(
     companion object {
         fun modelValidate(data: Map<String, Any?>): AdaptiveCardInvokeValue {
             val (has0, raw0) = pyLookupField(data, "action")
-            if (!has0) throw PyValidationException("Missing required field: action")
+            if (!has0) {
+                throw PyValidationException("Missing required field: action")
+            }
             val field0 = pyRequireModel(raw0, "action", "AdaptiveCardInvokeAction", AdaptiveCardInvokeAction::modelValidate)
             val (has1, raw1) = pyLookupField(data, "authentication")
             val field1 = if (has1) pyOptionalModel(raw1, "authentication", "TokenExchangeInvokeRequest", TokenExchangeInvokeRequest::modelValidate) else null
@@ -80,26 +76,14 @@ open class AdaptiveCardInvokeValue(
             val field2 = if (has2) pyOptionalString(raw2, "state") else null
             val (has3, raw3) = pyLookupField(data, "trigger")
             val field3 = if (has3) pyOptionalString(raw3, "trigger") else null
-            val knownKeys =
-                setOf(
-                    "action",
-                    "authentication",
-                    "state",
-                    "trigger",
-                )
+            val knownKeys = setOf("action", "authentication", "state", "trigger")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardInvokeValue(
-                    action = field0,
-                    authentication = field1,
-                    state = field2,
-                    trigger = field3,
-                )
+            val instance = AdaptiveCardInvokeValue(action = field0, authentication = field1, state = field2, trigger = field3)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

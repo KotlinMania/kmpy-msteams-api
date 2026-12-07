@@ -38,17 +38,11 @@ open class MentionEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, "mentioned", mentioned, byAlias, excludeNone)
@@ -64,28 +58,20 @@ open class MentionEntity(
             val (has0, raw0) = pyLookupField(data, "type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "type", listOf("mention")) else "mention"
             val (has1, raw1) = pyLookupField(data, "mentioned")
-            if (!has1) throw PyValidationException("Missing required field: mentioned")
+            if (!has1) {
+                throw PyValidationException("Missing required field: mentioned")
+            }
             val field1 = pyRequireModel(raw1, "mentioned", "Account", Account::modelValidate)
             val (has2, raw2) = pyLookupField(data, "text")
             val field2 = if (has2) pyOptionalString(raw2, "text") else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "mentioned",
-                    "text",
-                )
+            val knownKeys = setOf("type", "mentioned", "text")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MentionEntity(
-                    type = field0,
-                    mentioned = field1,
-                    text = field2,
-                )
+            val instance = MentionEntity(type = field0, mentioned = field1, text = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

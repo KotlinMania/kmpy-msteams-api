@@ -48,10 +48,7 @@ data class GetBotTokenResponse(
      */
     val accessToken: String,
 ) : PyModelDumpable {
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "token_type", tokenType, byAlias, excludeNone)
         pyPutDump(result, "expires_in", expiresIn, byAlias, excludeNone)
@@ -63,22 +60,23 @@ data class GetBotTokenResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): GetBotTokenResponse {
             val (has0, raw0) = pyLookupField(data, "token_type", "token_type")
-            if (!has0) throw PyValidationException("Missing required field: token_type")
+            if (!has0) {
+                throw PyValidationException("Missing required field: token_type")
+            }
             val field0 = pyRequireLiteralString(raw0, "token_type", listOf("Bearer"))
             val (has1, raw1) = pyLookupField(data, "expires_in", "expires_in")
-            if (!has1) throw PyValidationException("Missing required field: expires_in")
+            if (!has1) {
+                throw PyValidationException("Missing required field: expires_in")
+            }
             val field1 = pyRequireInt(raw1, "expires_in")
             val (has2, raw2) = pyLookupField(data, "ext_expires_in", "ext_expires_in")
             val field2 = if (has2) pyOptionalInt(raw2, "ext_expires_in") else null
             val (has3, raw3) = pyLookupField(data, "access_token", "access_token")
-            if (!has3) throw PyValidationException("Missing required field: access_token")
+            if (!has3) {
+                throw PyValidationException("Missing required field: access_token")
+            }
             val field3 = pyRequireString(raw3, "access_token")
-            return GetBotTokenResponse(
-                tokenType = field0,
-                expiresIn = field1,
-                extExpiresIn = field2,
-                accessToken = field3,
-            )
+            return GetBotTokenResponse(tokenType = field0, expiresIn = field1, extExpiresIn = field2, accessToken = field3)
         }
     }
 }

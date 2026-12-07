@@ -63,17 +63,11 @@ open class MessageReactionActivity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -109,10 +103,14 @@ open class MessageReactionActivity(
             val (has4, raw4) = pyLookupField(data, "channel_id", "channelId")
             val field4 = if (has4) pyRequireString(raw4, "channel_id") else "msteams"
             val (has5, raw5) = pyLookupField(data, "from_", "from")
-            if (!has5) throw PyValidationException("Missing required field: from_")
+            if (!has5) {
+                throw PyValidationException("Missing required field: from_")
+            }
             val field5 = pyRequireModel(raw5, "from_", "Account", Account::modelValidate)
             val (has6, raw6) = pyLookupField(data, "conversation")
-            if (!has6) throw PyValidationException("Missing required field: conversation")
+            if (!has6) {
+                throw PyValidationException("Missing required field: conversation")
+            }
             val field6 = pyRequireModel(raw6, "conversation", "ConversationAccount", ConversationAccount::modelValidate)
             val (has7, raw7) = pyLookupField(data, "reply_to_id", "replyToId")
             val field7 = if (has7) pyOptionalString(raw7, "reply_to_id") else null
@@ -121,10 +119,14 @@ open class MessageReactionActivity(
             val (has9, raw9) = pyLookupField(data, "channel_data", "channelData")
             val field9 = if (has9) pyOptionalModel(raw9, "channel_data", "ChannelData", ChannelData::modelValidate) else null
             val (has10, raw10) = pyLookupField(data, "id")
-            if (!has10) throw PyValidationException("Missing required field: id")
+            if (!has10) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field10 = pyRequireString(raw10, "id")
             val (has11, raw11) = pyLookupField(data, "recipient")
-            if (!has11) throw PyValidationException("Missing required field: recipient")
+            if (!has11) {
+                throw PyValidationException("Missing required field: recipient")
+            }
             val field11 = pyRequireModel(raw11, "recipient", "Account", Account::modelValidate)
             val (has12, raw12) = pyLookupField(data, "type")
             val field12 = if (has12) pyRequireLiteralString(raw12, "type", listOf("messageReaction")) else "messageReaction"
@@ -132,56 +134,14 @@ open class MessageReactionActivity(
             val field13 = if (has13) pyOptionalList(raw13, "reactions_added")?.map { item -> pyRequireModel(item, "reactions_added", "MessageReaction", MessageReaction::modelValidate) } else null
             val (has14, raw14) = pyLookupField(data, "reactions_removed", "reactionsRemoved")
             val field14 = if (has14) pyOptionalList(raw14, "reactions_removed")?.map { item -> pyRequireModel(item, "reactions_removed", "MessageReaction", MessageReaction::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "service_url",
-                    "serviceUrl",
-                    "timestamp",
-                    "locale",
-                    "local_timestamp",
-                    "localTimestamp",
-                    "channel_id",
-                    "channelId",
-                    "from_",
-                    "from",
-                    "conversation",
-                    "reply_to_id",
-                    "replyToId",
-                    "entities",
-                    "channel_data",
-                    "channelData",
-                    "id",
-                    "recipient",
-                    "type",
-                    "reactions_added",
-                    "reactionsAdded",
-                    "reactions_removed",
-                    "reactionsRemoved",
-                )
+            val knownKeys = setOf("service_url", "serviceUrl", "timestamp", "locale", "local_timestamp", "localTimestamp", "channel_id", "channelId", "from_", "from", "conversation", "reply_to_id", "replyToId", "entities", "channel_data", "channelData", "id", "recipient", "type", "reactions_added", "reactionsAdded", "reactions_removed", "reactionsRemoved")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageReactionActivity(
-                    serviceUrl = field0,
-                    timestamp = field1,
-                    locale = field2,
-                    localTimestamp = field3,
-                    channelId = field4,
-                    from = field5,
-                    conversation = field6,
-                    replyToId = field7,
-                    entities = field8,
-                    channelData = field9,
-                    id = field10,
-                    recipient = field11,
-                    type = field12,
-                    reactionsAdded = field13,
-                    reactionsRemoved = field14,
-                )
+            val instance = MessageReactionActivity(serviceUrl = field0, timestamp = field1, locale = field2, localTimestamp = field3, channelId = field4, from = field5, conversation = field6, replyToId = field7, entities = field8, channelData = field9, id = field10, recipient = field11, type = field12, reactionsAdded = field13, reactionsRemoved = field14)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -281,10 +241,7 @@ open class MessageReactionActivityInput(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         when (name) {
             "reactions_added", "reactionsAdded" -> reactionsAdded = pyOptionalList(value, "reactions_added")?.map { item -> pyRequireModel(item, "reactions_added", "MessageReaction", MessageReaction::modelValidate) }
             "reactions_removed", "reactionsRemoved" -> reactionsRemoved = pyOptionalList(value, "reactions_removed")?.map { item -> pyRequireModel(item, "reactions_removed", "MessageReaction", MessageReaction::modelValidate) }
@@ -292,10 +249,7 @@ open class MessageReactionActivityInput(
         }
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -350,56 +304,14 @@ open class MessageReactionActivityInput(
             val field13 = if (has13) pyOptionalList(raw13, "reactions_added")?.map { item -> pyRequireModel(item, "reactions_added", "MessageReaction", MessageReaction::modelValidate) } else null
             val (has14, raw14) = pyLookupField(data, "reactions_removed", "reactionsRemoved")
             val field14 = if (has14) pyOptionalList(raw14, "reactions_removed")?.map { item -> pyRequireModel(item, "reactions_removed", "MessageReaction", MessageReaction::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "service_url",
-                    "serviceUrl",
-                    "timestamp",
-                    "locale",
-                    "local_timestamp",
-                    "localTimestamp",
-                    "channel_id",
-                    "channelId",
-                    "from_",
-                    "from",
-                    "conversation",
-                    "reply_to_id",
-                    "replyToId",
-                    "entities",
-                    "channel_data",
-                    "channelData",
-                    "id",
-                    "recipient",
-                    "type",
-                    "reactions_added",
-                    "reactionsAdded",
-                    "reactions_removed",
-                    "reactionsRemoved",
-                )
+            val knownKeys = setOf("service_url", "serviceUrl", "timestamp", "locale", "local_timestamp", "localTimestamp", "channel_id", "channelId", "from_", "from", "conversation", "reply_to_id", "replyToId", "entities", "channel_data", "channelData", "id", "recipient", "type", "reactions_added", "reactionsAdded", "reactions_removed", "reactionsRemoved")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageReactionActivityInput(
-                    serviceUrl = field0,
-                    timestamp = field1,
-                    locale = field2,
-                    localTimestamp = field3,
-                    channelId = field4,
-                    from = field5,
-                    conversation = field6,
-                    replyToId = field7,
-                    entities = field8,
-                    channelData = field9,
-                    id = field10,
-                    recipient = field11,
-                    type = field12,
-                    reactionsAdded = field13,
-                    reactionsRemoved = field14,
-                )
+            val instance = MessageReactionActivityInput(serviceUrl = field0, timestamp = field1, locale = field2, localTimestamp = field3, channelId = field4, from = field5, conversation = field6, replyToId = field7, entities = field8, channelData = field9, id = field10, recipient = field11, type = field12, reactionsAdded = field13, reactionsRemoved = field14)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

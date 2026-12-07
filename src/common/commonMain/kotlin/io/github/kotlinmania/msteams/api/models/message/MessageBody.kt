@@ -37,17 +37,11 @@ open class MessageBody(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -66,26 +60,14 @@ open class MessageBody(
             val field1 = if (has1) pyOptionalString(raw1, "content") else null
             val (has2, raw2) = pyLookupField(data, "text_content", "textContent")
             val field2 = if (has2) pyOptionalString(raw2, "text_content") else null
-            val knownKeys =
-                setOf(
-                    "content_type",
-                    "contentType",
-                    "content",
-                    "text_content",
-                    "textContent",
-                )
+            val knownKeys = setOf("content_type", "contentType", "content", "text_content", "textContent")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageBody(
-                    contentType = field0,
-                    content = field1,
-                    textContent = field2,
-                )
+            val instance = MessageBody(contentType = field0, content = field1, textContent = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

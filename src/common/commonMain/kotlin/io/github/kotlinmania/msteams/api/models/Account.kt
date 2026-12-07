@@ -107,20 +107,14 @@ open class Account(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         when (name) {
             "is_targeted", "isTargeted" -> isTargeted = pyOptionalBool(value, "is_targeted")
             else -> super.pySetAttr(name, value)
         }
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "aadObjectId" else "aad_object_id", aadObjectId, byAlias, excludeNone)
@@ -145,7 +139,9 @@ open class Account(
     companion object {
         fun modelValidate(data: Map<String, Any?>): Account {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "aad_object_id", "aadObjectId")
             val field1 = if (has1) pyOptionalString(raw1, "aad_object_id") else null
@@ -173,54 +169,14 @@ open class Account(
             val field12 = if (has12) pyOptionalString(raw12, "callback_uri") else null
             val (has13, raw13) = pyLookupField(data, "tenant_id", "tenantId")
             val field13 = if (has13) pyOptionalString(raw13, "tenant_id") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "aad_object_id",
-                    "aadObjectId",
-                    "type",
-                    "properties",
-                    "is_targeted",
-                    "isTargeted",
-                    "name",
-                    "email",
-                    "user_role",
-                    "userRole",
-                    "role",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_id",
-                    "agenticAppId",
-                    "agentic_app_blueprint_id",
-                    "agenticAppBlueprintId",
-                    "callback_uri",
-                    "callbackUri",
-                    "tenant_id",
-                    "tenantId",
-                )
+            val knownKeys = setOf("id", "aad_object_id", "aadObjectId", "type", "properties", "is_targeted", "isTargeted", "name", "email", "user_role", "userRole", "role", "agentic_user_id", "agenticUserId", "agentic_app_id", "agenticAppId", "agentic_app_blueprint_id", "agenticAppBlueprintId", "callback_uri", "callbackUri", "tenant_id", "tenantId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Account(
-                    id = field0,
-                    aadObjectId = field1,
-                    type = field2,
-                    properties = field3,
-                    isTargeted = field4,
-                    name = field5,
-                    email = field6,
-                    userRole = field7,
-                    role = field8,
-                    agenticUserId = field9,
-                    agenticAppId = field10,
-                    agenticAppBlueprintId = field11,
-                    callbackUri = field12,
-                    tenantId = field13,
-                )
+            val instance = Account(id = field0, aadObjectId = field1, type = field2, properties = field3, isTargeted = field4, name = field5, email = field6, userRole = field7, role = field8, agenticUserId = field9, agenticAppId = field10, agenticAppBlueprintId = field11, callbackUri = field12, tenantId = field13)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -291,17 +247,11 @@ open class TeamsChannelAccount(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -322,7 +272,9 @@ open class TeamsChannelAccount(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TeamsChannelAccount {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "name")
             val field1 = if (has1) pyOptionalString(raw1, "name") else null
@@ -342,43 +294,14 @@ open class TeamsChannelAccount(
             val field8 = if (has8) pyOptionalString(raw8, "tenant_id") else null
             val (has9, raw9) = pyLookupField(data, "properties")
             val field9 = if (has9) pyOptionalMap(raw9, "properties") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "name",
-                    "aad_object_id",
-                    "aadObjectId",
-                    "user_role",
-                    "userRole",
-                    "given_name",
-                    "givenName",
-                    "surname",
-                    "email",
-                    "user_principal_name",
-                    "userPrincipalName",
-                    "tenant_id",
-                    "tenantId",
-                    "properties",
-                )
+            val knownKeys = setOf("id", "name", "aad_object_id", "aadObjectId", "user_role", "userRole", "given_name", "givenName", "surname", "email", "user_principal_name", "userPrincipalName", "tenant_id", "tenantId", "properties")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TeamsChannelAccount(
-                    id = field0,
-                    name = field1,
-                    aadObjectId = field2,
-                    userRole = field3,
-                    givenName = field4,
-                    surname = field5,
-                    email = field6,
-                    userPrincipalName = field7,
-                    tenantId = field8,
-                    properties = field9,
-                )
+            val instance = TeamsChannelAccount(id = field0, name = field1, aadObjectId = field2, userRole = field3, givenName = field4, surname = field5, email = field6, userPrincipalName = field7, tenantId = field8, properties = field9)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -422,17 +345,11 @@ open class ConversationAccount(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
@@ -448,7 +365,9 @@ open class ConversationAccount(
     companion object {
         fun modelValidate(data: Map<String, Any?>): ConversationAccount {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "tenant_id", "tenantId")
             val field1 = if (has1) pyOptionalString(raw1, "tenant_id") else null
@@ -458,31 +377,14 @@ open class ConversationAccount(
             val field3 = if (has3) pyOptionalString(raw3, "name") else null
             val (has4, raw4) = pyLookupField(data, "is_group", "isGroup")
             val field4 = if (has4) pyOptionalBool(raw4, "is_group") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "tenant_id",
-                    "tenantId",
-                    "conversation_type",
-                    "conversationType",
-                    "name",
-                    "is_group",
-                    "isGroup",
-                )
+            val knownKeys = setOf("id", "tenant_id", "tenantId", "conversation_type", "conversationType", "name", "is_group", "isGroup")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ConversationAccount(
-                    id = field0,
-                    tenantId = field1,
-                    conversationType = field2,
-                    name = field3,
-                    isGroup = field4,
-                )
+            val instance = ConversationAccount(id = field0, tenantId = field1, conversationType = field2, name = field3, isGroup = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

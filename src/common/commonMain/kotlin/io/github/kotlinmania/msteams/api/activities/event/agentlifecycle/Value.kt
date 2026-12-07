@@ -41,17 +41,11 @@ open class AgentLifecycleManager(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
         pyPutDump(result, "email", email, byAlias, excludeNone)
@@ -70,26 +64,14 @@ open class AgentLifecycleManager(
             val field1 = if (has1) pyOptionalString(raw1, "email") else null
             val (has2, raw2) = pyLookupField(data, "display_name", "displayName")
             val field2 = if (has2) pyOptionalString(raw2, "display_name") else null
-            val knownKeys =
-                setOf(
-                    "user_id",
-                    "userId",
-                    "email",
-                    "display_name",
-                    "displayName",
-                )
+            val knownKeys = setOf("user_id", "userId", "email", "display_name", "displayName")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgentLifecycleManager(
-                    userId = field0,
-                    email = field1,
-                    displayName = field2,
-                )
+            val instance = AgentLifecycleManager(userId = field0, email = field1, displayName = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -113,17 +95,11 @@ open class AgentLifecycleManagerRef(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "managerId" else "manager_id", managerId, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -136,21 +112,14 @@ open class AgentLifecycleManagerRef(
         fun modelValidate(data: Map<String, Any?>): AgentLifecycleManagerRef {
             val (has0, raw0) = pyLookupField(data, "manager_id", "managerId")
             val field0 = if (has0) pyOptionalString(raw0, "manager_id") else null
-            val knownKeys =
-                setOf(
-                    "manager_id",
-                    "managerId",
-                )
+            val knownKeys = setOf("manager_id", "managerId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgentLifecycleManagerRef(
-                    managerId = field0,
-                )
+            val instance = AgentLifecycleManagerRef(managerId = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -179,17 +148,11 @@ open class AgentLifecycleUpdatedProperty(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "propertyName" else "property_name", propertyName, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "propertyValue" else "property_value", propertyValue, byAlias, excludeNone)
@@ -202,28 +165,20 @@ open class AgentLifecycleUpdatedProperty(
     companion object {
         fun modelValidate(data: Map<String, Any?>): AgentLifecycleUpdatedProperty {
             val (has0, raw0) = pyLookupField(data, "property_name", "propertyName")
-            if (!has0) throw PyValidationException("Missing required field: property_name")
+            if (!has0) {
+                throw PyValidationException("Missing required field: property_name")
+            }
             val field0 = pyRequireString(raw0, "property_name")
             val (has1, raw1) = pyLookupField(data, "property_value", "propertyValue")
             val field1 = if (has1) pyOptionalString(raw1, "property_value") else null
-            val knownKeys =
-                setOf(
-                    "property_name",
-                    "propertyName",
-                    "property_value",
-                    "propertyValue",
-                )
+            val knownKeys = setOf("property_name", "propertyName", "property_value", "propertyValue")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgentLifecycleUpdatedProperty(
-                    propertyName = field0,
-                    propertyValue = field1,
-                )
+            val instance = AgentLifecycleUpdatedProperty(propertyName = field0, propertyValue = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -267,17 +222,11 @@ open class AgentLifecycleValueBase(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -302,32 +251,14 @@ open class AgentLifecycleValueBase(
             val field3 = if (has3) pyOptionalString(raw3, "agent_identity_blueprint_id") else null
             val (has4, raw4) = pyLookupField(data, "version")
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgentLifecycleValueBase(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                )
+            val instance = AgentLifecycleValueBase(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -363,17 +294,11 @@ open class AgenticUserIdentityCreatedValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -407,40 +332,14 @@ open class AgenticUserIdentityCreatedValue(
             val field6 = if (has6) pyOptionalModel(raw6, "manager", "AgentLifecycleManager", AgentLifecycleManager::modelValidate) else null
             val (has7, raw7) = pyLookupField(data, "expiration_date_time", "expirationDateTime")
             val field7 = if (has7) pyOptionalString(raw7, "expiration_date_time") else null
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                    "manager",
-                    "expiration_date_time",
-                    "expirationDateTime",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType", "manager", "expiration_date_time", "expirationDateTime")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserIdentityCreatedValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                    manager = field6,
-                    expirationDateTime = field7,
-                )
+            val instance = AgenticUserIdentityCreatedValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5, manager = field6, expirationDateTime = field7)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -471,17 +370,11 @@ open class AgenticUserIdentityUpdatedValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -511,40 +404,18 @@ open class AgenticUserIdentityUpdatedValue(
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
             val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserIdentityUpdated")) else "agenticUserIdentityUpdated"
             val (has6, raw6) = pyLookupField(data, "updated_property", "updatedProperty")
-            if (!has6) throw PyValidationException("Missing required field: updated_property")
+            if (!has6) {
+                throw PyValidationException("Missing required field: updated_property")
+            }
             val field6 = pyRequireModel(raw6, "updated_property", "AgentLifecycleUpdatedProperty", AgentLifecycleUpdatedProperty::modelValidate)
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                    "updated_property",
-                    "updatedProperty",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType", "updated_property", "updatedProperty")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserIdentityUpdatedValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                    updatedProperty = field6,
-                )
+            val instance = AgenticUserIdentityUpdatedValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5, updatedProperty = field6)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -575,17 +446,11 @@ open class AgenticUserManagerUpdatedValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -616,37 +481,14 @@ open class AgenticUserManagerUpdatedValue(
             val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserManagerUpdated")) else "agenticUserManagerUpdated"
             val (has6, raw6) = pyLookupField(data, "manager")
             val field6 = if (has6) pyOptionalModel(raw6, "manager", "AgentLifecycleManagerRef", AgentLifecycleManagerRef::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                    "manager",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType", "manager")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserManagerUpdatedValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                    manager = field6,
-                )
+            val instance = AgenticUserManagerUpdatedValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5, manager = field6)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -672,17 +514,11 @@ open class AgenticUserEnabledValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -710,35 +546,14 @@ open class AgenticUserEnabledValue(
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
             val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserEnabled")) else "agenticUserEnabled"
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserEnabledValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                )
+            val instance = AgenticUserEnabledValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -764,17 +579,11 @@ open class AgenticUserDisabledValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -802,35 +611,14 @@ open class AgenticUserDisabledValue(
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
             val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserDisabled")) else "agenticUserDisabled"
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserDisabledValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                )
+            val instance = AgenticUserDisabledValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -861,17 +649,11 @@ open class AgenticUserDeletedValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -902,38 +684,14 @@ open class AgenticUserDeletedValue(
             val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserDeleted")) else "agenticUserDeleted"
             val (has6, raw6) = pyLookupField(data, "deletion_reason", "deletionReason")
             val field6 = if (has6) pyOptionalString(raw6, "deletion_reason") else null
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                    "deletion_reason",
-                    "deletionReason",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType", "deletion_reason", "deletionReason")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserDeletedValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                    deletionReason = field6,
-                )
+            val instance = AgenticUserDeletedValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5, deletionReason = field6)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -959,17 +717,11 @@ open class AgenticUserUndeletedValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -997,35 +749,14 @@ open class AgenticUserUndeletedValue(
             val field4 = if (has4) pyOptionalInt(raw4, "version") else null
             val (has5, raw5) = pyLookupField(data, "event_type", "eventType")
             val field5 = if (has5) pyRequireLiteralString(raw5, "event_type", listOf("agenticUserUndeleted")) else "agenticUserUndeleted"
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserUndeletedValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                )
+            val instance = AgenticUserUndeletedValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -1061,17 +792,11 @@ open class AgenticUserWorkloadOnboardingUpdatedValue(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -1105,41 +830,14 @@ open class AgenticUserWorkloadOnboardingUpdatedValue(
             val field6 = if (has6) pyOptionalString(raw6, "workload_name") else null
             val (has7, raw7) = pyLookupField(data, "workload_onboarding_state", "workloadOnboardingState")
             val field7 = if (has7) pyOptionalString(raw7, "workload_onboarding_state") else null
-            val knownKeys =
-                setOf(
-                    "tenant_id",
-                    "tenantId",
-                    "agentic_user_id",
-                    "agenticUserId",
-                    "agentic_app_instance_id",
-                    "agenticAppInstanceId",
-                    "agent_identity_blueprint_id",
-                    "agentIdentityBlueprintId",
-                    "version",
-                    "event_type",
-                    "eventType",
-                    "workload_name",
-                    "workloadName",
-                    "workload_onboarding_state",
-                    "workloadOnboardingState",
-                )
+            val knownKeys = setOf("tenant_id", "tenantId", "agentic_user_id", "agenticUserId", "agentic_app_instance_id", "agenticAppInstanceId", "agent_identity_blueprint_id", "agentIdentityBlueprintId", "version", "event_type", "eventType", "workload_name", "workloadName", "workload_onboarding_state", "workloadOnboardingState")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AgenticUserWorkloadOnboardingUpdatedValue(
-                    tenantId = field0,
-                    agenticUserId = field1,
-                    agenticAppInstanceId = field2,
-                    agentIdentityBlueprintId = field3,
-                    version = field4,
-                    eventType = field5,
-                    workloadName = field6,
-                    workloadOnboardingState = field7,
-                )
+            val instance = AgenticUserWorkloadOnboardingUpdatedValue(tenantId = field0, agenticUserId = field1, agenticAppInstanceId = field2, agentIdentityBlueprintId = field3, version = field4, eventType = field5, workloadName = field6, workloadOnboardingState = field7)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

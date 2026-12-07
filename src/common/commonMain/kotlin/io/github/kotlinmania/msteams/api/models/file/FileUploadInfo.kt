@@ -45,17 +45,11 @@ open class FileUploadInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "uploadUrl" else "upload_url", uploadUrl, byAlias, excludeNone)
@@ -80,32 +74,14 @@ open class FileUploadInfo(
             val field3 = if (has3) pyOptionalString(raw3, "unique_id") else null
             val (has4, raw4) = pyLookupField(data, "file_type", "fileType")
             val field4 = if (has4) pyOptionalString(raw4, "file_type") else null
-            val knownKeys =
-                setOf(
-                    "name",
-                    "upload_url",
-                    "uploadUrl",
-                    "content_url",
-                    "contentUrl",
-                    "unique_id",
-                    "uniqueId",
-                    "file_type",
-                    "fileType",
-                )
+            val knownKeys = setOf("name", "upload_url", "uploadUrl", "content_url", "contentUrl", "unique_id", "uniqueId", "file_type", "fileType")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                FileUploadInfo(
-                    name = field0,
-                    uploadUrl = field1,
-                    contentUrl = field2,
-                    uniqueId = field3,
-                    fileType = field4,
-                )
+            val instance = FileUploadInfo(name = field0, uploadUrl = field1, contentUrl = field2, uniqueId = field3, fileType = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

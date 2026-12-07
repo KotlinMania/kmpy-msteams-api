@@ -39,17 +39,11 @@ open class MessageConversation(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "conversationIdentityType" else "conversation_identity_type", conversationIdentityType, byAlias, excludeNone)
         pyPutDump(result, "id", id, byAlias, excludeNone)
@@ -65,30 +59,20 @@ open class MessageConversation(
             val (has0, raw0) = pyLookupField(data, "conversation_identity_type", "conversationIdentityType")
             val field0 = if (has0) pyOptionalString(raw0, "conversation_identity_type") else null
             val (has1, raw1) = pyLookupField(data, "id")
-            if (!has1) throw PyValidationException("Missing required field: id")
+            if (!has1) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field1 = pyRequireString(raw1, "id")
             val (has2, raw2) = pyLookupField(data, "display_name", "displayName")
             val field2 = if (has2) pyOptionalString(raw2, "display_name") else null
-            val knownKeys =
-                setOf(
-                    "conversation_identity_type",
-                    "conversationIdentityType",
-                    "id",
-                    "display_name",
-                    "displayName",
-                )
+            val knownKeys = setOf("conversation_identity_type", "conversationIdentityType", "id", "display_name", "displayName")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageConversation(
-                    conversationIdentityType = field0,
-                    id = field1,
-                    displayName = field2,
-                )
+            val instance = MessageConversation(conversationIdentityType = field0, id = field1, displayName = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

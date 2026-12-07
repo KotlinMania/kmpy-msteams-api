@@ -43,20 +43,14 @@ open class MessageEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         when (name) {
             "additional_type", "additionalType" -> additionalType = pyOptionalList(value, "additional_type")?.map { item -> pyRequireString(item, "additional_type") }
             else -> super.pySetAttr(name, value)
         }
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
@@ -81,32 +75,14 @@ open class MessageEntity(
             val field3 = if (has3) pyRequireLiteralString(raw3, "at_id", listOf("")) else ""
             val (has4, raw4) = pyLookupField(data, "additional_type", "additionalType")
             val field4 = if (has4) pyOptionalList(raw4, "additional_type")?.map { item -> pyRequireString(item, "additional_type") } else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "at_type",
-                    "@type",
-                    "at_context",
-                    "@context",
-                    "at_id",
-                    "@id",
-                    "additional_type",
-                    "additionalType",
-                )
+            val knownKeys = setOf("type", "at_type", "@type", "at_context", "@context", "at_id", "@id", "additional_type", "additionalType")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MessageEntity(
-                    type = field0,
-                    atType = field1,
-                    atContext = field2,
-                    atId = field3,
-                    additionalType = field4,
-                )
+            val instance = MessageEntity(type = field0, atType = field1, atContext = field2, atId = field3, additionalType = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

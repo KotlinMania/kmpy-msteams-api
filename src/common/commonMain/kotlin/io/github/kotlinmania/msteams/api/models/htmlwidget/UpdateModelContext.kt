@@ -46,17 +46,11 @@ open class McpUiUpdateModelContextParams(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "content", content, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "structuredContent" else "structured_content", structuredContent, byAlias, excludeNone)
@@ -72,23 +66,14 @@ open class McpUiUpdateModelContextParams(
             val field0 = if (has0) pyOptionalList(raw0, "content")?.map { item -> validateMcpUiCallToolResultContent(item) } else null
             val (has1, raw1) = pyLookupField(data, "structured_content", "structuredContent")
             val field1 = if (has1) pyOptionalMap(raw1, "structured_content") else null
-            val knownKeys =
-                setOf(
-                    "content",
-                    "structured_content",
-                    "structuredContent",
-                )
+            val knownKeys = setOf("content", "structured_content", "structuredContent")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                McpUiUpdateModelContextParams(
-                    content = field0,
-                    structuredContent = field1,
-                )
+            val instance = McpUiUpdateModelContextParams(content = field0, structuredContent = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -127,17 +112,11 @@ open class McpUiUpdateModelContextRequest(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "method", method, byAlias, excludeNone)
         pyPutDump(result, "params", params, byAlias, excludeNone)
@@ -152,24 +131,18 @@ open class McpUiUpdateModelContextRequest(
             val (has0, raw0) = pyLookupField(data, "method")
             val field0 = if (has0) pyRequireLiteralString(raw0, "method", listOf("ui/update-model-context")) else "ui/update-model-context"
             val (has1, raw1) = pyLookupField(data, "params")
-            if (!has1) throw PyValidationException("Missing required field: params")
+            if (!has1) {
+                throw PyValidationException("Missing required field: params")
+            }
             val field1 = pyRequireModel(raw1, "params", "McpUiUpdateModelContextParams", McpUiUpdateModelContextParams::modelValidate)
-            val knownKeys =
-                setOf(
-                    "method",
-                    "params",
-                )
+            val knownKeys = setOf("method", "params")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                McpUiUpdateModelContextRequest(
-                    method = field0,
-                    params = field1,
-                )
+            val instance = McpUiUpdateModelContextRequest(method = field0, params = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

@@ -49,10 +49,10 @@ enum class CitationIconName(
     PDF("PDF"),
 }
 
-@Deprecated("CitationUsageInfo is deprecated. Use SensitivityUsageInfo instead.")
 /**
  * Sensitivity content information
  */
+@Deprecated("CitationUsageInfo is deprecated. Use SensitivityUsageInfo instead.")
 open class CitationUsageInfo(
     atType: String = "CreativeWork",
     atId: String,
@@ -73,17 +73,11 @@ open class CitationUsageInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
@@ -102,40 +96,30 @@ open class CitationUsageInfo(
             val (has0, raw0) = pyLookupField(data, "at_type", "@type")
             val field0 = if (has0) pyRequireString(raw0, "at_type") else "CreativeWork"
             val (has1, raw1) = pyLookupField(data, "at_id", "@id")
-            if (!has1) throw PyValidationException("Missing required field: at_id")
+            if (!has1) {
+                throw PyValidationException("Missing required field: at_id")
+            }
             val field1 = pyRequireString(raw1, "at_id")
             val (has2, raw2) = pyLookupField(data, "position")
             val field2 = if (has2) pyOptionalInt(raw2, "position") else null
             val (has3, raw3) = pyLookupField(data, "name")
-            if (!has3) throw PyValidationException("Missing required field: name")
+            if (!has3) {
+                throw PyValidationException("Missing required field: name")
+            }
             val field3 = pyRequireString(raw3, "name")
             val (has4, raw4) = pyLookupField(data, "description")
-            if (!has4) throw PyValidationException("Missing required field: description")
+            if (!has4) {
+                throw PyValidationException("Missing required field: description")
+            }
             val field4 = pyRequireString(raw4, "description")
-            val knownKeys =
-                setOf(
-                    "at_type",
-                    "@type",
-                    "at_id",
-                    "@id",
-                    "position",
-                    "name",
-                    "description",
-                )
+            val knownKeys = setOf("at_type", "@type", "at_id", "@id", "position", "name", "description")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CitationUsageInfo(
-                    atType = field0,
-                    atId = field1,
-                    position = field2,
-                    name = field3,
-                    description = field4,
-                )
+            val instance = CitationUsageInfo(atType = field0, atId = field1, position = field2, name = field3, description = field4)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -167,17 +151,11 @@ open class Image(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -192,25 +170,18 @@ open class Image(
             val (has0, raw0) = pyLookupField(data, "at_type", "@type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "at_type", listOf("ImageObject")) else "ImageObject"
             val (has1, raw1) = pyLookupField(data, "name")
-            if (!has1) throw PyValidationException("Missing required field: name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: name")
+            }
             val field1 = pyRequireEnumOrString(CitationIconName.entries, raw1, "name", "CitationIconName")
-            val knownKeys =
-                setOf(
-                    "at_type",
-                    "@type",
-                    "name",
-                )
+            val knownKeys = setOf("at_type", "@type", "name")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Image(
-                    atType = field0,
-                    name = field1,
-                )
+            val instance = Image(atType = field0, name = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -267,17 +238,11 @@ open class CitationAppearance(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, "text", text, byAlias, excludeNone)
@@ -324,14 +289,18 @@ open class CitationAppearance(
 
         fun modelValidate(data: Map<String, Any?>): CitationAppearance {
             val (has0, raw0) = pyLookupField(data, "name")
-            if (!has0) throw PyValidationException("Missing required field: name")
+            if (!has0) {
+                throw PyValidationException("Missing required field: name")
+            }
             val field0 = checkName(pyRequireString(raw0, "name"))
             val (has1, raw1) = pyLookupField(data, "text")
             val field1 = if (has1) pyOptionalString(raw1, "text") else null
             val (has2, raw2) = pyLookupField(data, "url")
             val field2 = if (has2) pyOptionalString(raw2, "url") else null
             val (has3, raw3) = pyLookupField(data, "abstract")
-            if (!has3) throw PyValidationException("Missing required field: abstract")
+            if (!has3) {
+                throw PyValidationException("Missing required field: abstract")
+            }
             val field3 = checkAbstract(pyRequireString(raw3, "abstract"))
             val (has4, raw4) = pyLookupField(data, "icon")
             val field4 = if (has4) pyOptionalEnumOrString(CitationIconName.entries, raw4, "icon", "CitationIconName") else null
@@ -339,33 +308,14 @@ open class CitationAppearance(
             val field5 = if (has5) checkKeywords(pyOptionalList(raw5, "keywords")?.map { item -> pyRequireString(item, "keywords") }) else null
             val (has6, raw6) = pyLookupField(data, "usage_info", "usageInfo")
             val field6 = if (has6) pyOptionalModel(raw6, "usage_info", "SensitivityUsageInfo", SensitivityUsageInfo::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "name",
-                    "text",
-                    "url",
-                    "abstract",
-                    "icon",
-                    "keywords",
-                    "usage_info",
-                    "usageInfo",
-                )
+            val knownKeys = setOf("name", "text", "url", "abstract", "icon", "keywords", "usage_info", "usageInfo")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CitationAppearance(
-                    name = field0,
-                    text = field1,
-                    url = field2,
-                    abstract = field3,
-                    icon = field4,
-                    keywords = field5,
-                    usageInfo = field6,
-                )
+            val instance = CitationAppearance(name = field0, text = field1, url = field2, abstract = field3, icon = field4, keywords = field5, usageInfo = field6)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -436,17 +386,11 @@ open class Appearance(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -497,14 +441,18 @@ open class Appearance(
             val (has0, raw0) = pyLookupField(data, "at_type", "@type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "at_type", listOf("DigitalDocument")) else "DigitalDocument"
             val (has1, raw1) = pyLookupField(data, "name")
-            if (!has1) throw PyValidationException("Missing required field: name")
+            if (!has1) {
+                throw PyValidationException("Missing required field: name")
+            }
             val field1 = checkName(pyRequireString(raw1, "name"))
             val (has2, raw2) = pyLookupField(data, "text")
             val field2 = if (has2) pyOptionalString(raw2, "text") else null
             val (has3, raw3) = pyLookupField(data, "url")
             val field3 = if (has3) pyOptionalString(raw3, "url") else null
             val (has4, raw4) = pyLookupField(data, "abstract")
-            if (!has4) throw PyValidationException("Missing required field: abstract")
+            if (!has4) {
+                throw PyValidationException("Missing required field: abstract")
+            }
             val field4 = checkAbstract(pyRequireString(raw4, "abstract"))
             val (has5, raw5) = pyLookupField(data, "encoding_format", "encodingFormat")
             val field5 = if (has5) pyOptionalLiteralString(raw5, "encoding_format", listOf("application/vnd.microsoft.card.adaptive")) else ("application/vnd.microsoft.card.adaptive")
@@ -514,39 +462,14 @@ open class Appearance(
             val field7 = if (has7) checkKeywords(pyOptionalList(raw7, "keywords")?.map { item -> pyRequireString(item, "keywords") }) else null
             val (has8, raw8) = pyLookupField(data, "usage_info", "usageInfo")
             val field8 = if (has8) pyOptionalModelUnion2(raw8, "usage_info", "SensitivityUsageInfo | SensitiveUsage", SensitivityUsageInfo::modelValidate, SensitiveUsage::modelValidate) else (null)
-            val knownKeys =
-                setOf(
-                    "at_type",
-                    "@type",
-                    "name",
-                    "text",
-                    "url",
-                    "abstract",
-                    "encoding_format",
-                    "encodingFormat",
-                    "image",
-                    "keywords",
-                    "usage_info",
-                    "usageInfo",
-                )
+            val knownKeys = setOf("at_type", "@type", "name", "text", "url", "abstract", "encoding_format", "encodingFormat", "image", "keywords", "usage_info", "usageInfo")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Appearance(
-                    atType = field0,
-                    name = field1,
-                    text = field2,
-                    url = field3,
-                    abstract = field4,
-                    encodingFormat = field5,
-                    image = field6,
-                    keywords = field7,
-                    usageInfo = field8,
-                )
+            val instance = Appearance(atType = field0, name = field1, text = field2, url = field3, abstract = field4, encodingFormat = field5, image = field6, keywords = field7, usageInfo = field8)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -577,17 +500,11 @@ open class Claim(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, "position", position, byAlias, excludeNone)
@@ -603,30 +520,23 @@ open class Claim(
             val (has0, raw0) = pyLookupField(data, "at_type", "@type")
             val field0 = if (has0) pyRequireLiteralString(raw0, "at_type", listOf("Claim")) else "Claim"
             val (has1, raw1) = pyLookupField(data, "position")
-            if (!has1) throw PyValidationException("Missing required field: position")
+            if (!has1) {
+                throw PyValidationException("Missing required field: position")
+            }
             val field1 = pyRequireInt(raw1, "position")
             val (has2, raw2) = pyLookupField(data, "appearance")
-            if (!has2) throw PyValidationException("Missing required field: appearance")
+            if (!has2) {
+                throw PyValidationException("Missing required field: appearance")
+            }
             val field2 = pyRequireModel(raw2, "appearance", "Appearance", Appearance::modelValidate)
-            val knownKeys =
-                setOf(
-                    "at_type",
-                    "@type",
-                    "position",
-                    "appearance",
-                )
+            val knownKeys = setOf("at_type", "@type", "position", "appearance")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Claim(
-                    atType = field0,
-                    position = field1,
-                    appearance = field2,
-                )
+            val instance = Claim(atType = field0, position = field1, appearance = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -652,20 +562,14 @@ open class CitationEntity(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         when (name) {
             "citation" -> citation = pyOptionalList(value, "citation")?.map { item -> pyRequireModel(item, "citation", "Claim", Claim::modelValidate) }
             else -> super.pySetAttr(name, value)
         }
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
@@ -693,34 +597,14 @@ open class CitationEntity(
             val field4 = if (has4) pyOptionalList(raw4, "additional_type")?.map { item -> pyRequireString(item, "additional_type") } else null
             val (has5, raw5) = pyLookupField(data, "citation")
             val field5 = if (has5) pyOptionalList(raw5, "citation")?.map { item -> pyRequireModel(item, "citation", "Claim", Claim::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "type",
-                    "at_type",
-                    "@type",
-                    "at_context",
-                    "@context",
-                    "at_id",
-                    "@id",
-                    "additional_type",
-                    "additionalType",
-                    "citation",
-                )
+            val knownKeys = setOf("type", "at_type", "@type", "at_context", "@context", "at_id", "@id", "additional_type", "additionalType", "citation")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                CitationEntity(
-                    type = field0,
-                    atType = field1,
-                    atContext = field2,
-                    atId = field3,
-                    additionalType = field4,
-                    citation = field5,
-                )
+            val instance = CitationEntity(type = field0, atType = field1, atContext = field2, atId = field3, additionalType = field4, citation = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

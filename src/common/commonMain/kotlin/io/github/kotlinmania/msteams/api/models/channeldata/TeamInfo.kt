@@ -53,17 +53,11 @@ open class TeamInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -91,34 +85,14 @@ open class TeamInfo(
             val field4 = if (has4) pyOptionalInt(raw4, "channel_count") else null
             val (has5, raw5) = pyLookupField(data, "aad_group_id", "aadGroupId")
             val field5 = if (has5) pyOptionalString(raw5, "aad_group_id") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "name",
-                    "team_type",
-                    "teamType",
-                    "member_count",
-                    "memberCount",
-                    "channel_count",
-                    "channelCount",
-                    "aad_group_id",
-                    "aadGroupId",
-                )
+            val knownKeys = setOf("id", "name", "team_type", "teamType", "member_count", "memberCount", "channel_count", "channelCount", "aad_group_id", "aadGroupId")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TeamInfo(
-                    id = field0,
-                    name = field1,
-                    teamType = field2,
-                    memberCount = field3,
-                    channelCount = field4,
-                    aadGroupId = field5,
-                )
+            val instance = TeamInfo(id = field0, name = field1, teamType = field2, memberCount = field3, channelCount = field4, aadGroupId = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

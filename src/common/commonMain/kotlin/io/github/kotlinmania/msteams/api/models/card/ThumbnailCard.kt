@@ -35,17 +35,11 @@ open class ThumbnailCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "title", title, byAlias, excludeNone)
         pyPutDump(result, "subtitle", subtitle, byAlias, excludeNone)
@@ -73,30 +67,14 @@ open class ThumbnailCard(
             val field4 = if (has4) pyOptionalModel(raw4, "tap", "CardAction", CardAction::modelValidate) else null
             val (has5, raw5) = pyLookupField(data, "images")
             val field5 = if (has5) pyOptionalList(raw5, "images")?.map { item -> pyRequireModel(item, "images", "CardImage", CardImage::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "title",
-                    "subtitle",
-                    "text",
-                    "buttons",
-                    "tap",
-                    "images",
-                )
+            val knownKeys = setOf("title", "subtitle", "text", "buttons", "tap", "images")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ThumbnailCard(
-                    title = field0,
-                    subtitle = field1,
-                    text = field2,
-                    buttons = field3,
-                    tap = field4,
-                    images = field5,
-                )
+            val instance = ThumbnailCard(title = field0, subtitle = field1, text = field2, buttons = field3, tap = field4, images = field5)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

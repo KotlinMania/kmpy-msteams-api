@@ -116,17 +116,11 @@ open class Message(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "replyToId" else "reply_to_id", replyToId, byAlias, excludeNone)
@@ -154,7 +148,9 @@ open class Message(
     companion object {
         fun modelValidate(data: Map<String, Any?>): Message {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "reply_to_id", "replyToId")
             val field1 = if (has1) pyOptionalString(raw1, "reply_to_id") else null
@@ -188,59 +184,14 @@ open class Message(
             val field15 = if (has15) pyOptionalList(raw15, "mentions")?.map { item -> pyRequireModel(item, "mentions", "MessageMention", MessageMention::modelValidate) } else null
             val (has16, raw16) = pyLookupField(data, "reactions")
             val field16 = if (has16) pyOptionalList(raw16, "reactions")?.map { item -> pyRequireModel(item, "reactions", "MessageReaction", MessageReaction::modelValidate) } else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "reply_to_id",
-                    "replyToId",
-                    "message_type",
-                    "messageType",
-                    "created_date_time",
-                    "createdDateTime",
-                    "last_modified_date_time",
-                    "lastModifiedDateTime",
-                    "deleted",
-                    "subject",
-                    "summary",
-                    "importance",
-                    "locale",
-                    "link_to_message",
-                    "linkToMessage",
-                    "from_",
-                    "from",
-                    "body",
-                    "attachment_layout",
-                    "attachmentLayout",
-                    "attachments",
-                    "mentions",
-                    "reactions",
-                )
+            val knownKeys = setOf("id", "reply_to_id", "replyToId", "message_type", "messageType", "created_date_time", "createdDateTime", "last_modified_date_time", "lastModifiedDateTime", "deleted", "subject", "summary", "importance", "locale", "link_to_message", "linkToMessage", "from_", "from", "body", "attachment_layout", "attachmentLayout", "attachments", "mentions", "reactions")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                Message(
-                    id = field0,
-                    replyToId = field1,
-                    messageType = field2,
-                    createdDateTime = field3,
-                    lastModifiedDateTime = field4,
-                    deleted = field5,
-                    subject = field6,
-                    summary = field7,
-                    importance = field8,
-                    locale = field9,
-                    linkToMessage = field10,
-                    from = field11,
-                    body = field12,
-                    attachmentLayout = field13,
-                    attachments = field14,
-                    mentions = field15,
-                    reactions = field16,
-                )
+            val instance = Message(id = field0, replyToId = field1, messageType = field2, createdDateTime = field3, lastModifiedDateTime = field4, deleted = field5, subject = field6, summary = field7, importance = field8, locale = field9, linkToMessage = field10, from = field11, body = field12, attachmentLayout = field13, attachments = field14, mentions = field15, reactions = field16)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

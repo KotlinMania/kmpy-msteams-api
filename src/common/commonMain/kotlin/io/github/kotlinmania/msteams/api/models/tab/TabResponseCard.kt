@@ -28,17 +28,11 @@ open class TabResponseCard(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "card", card, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -50,22 +44,18 @@ open class TabResponseCard(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TabResponseCard {
             val (has0, raw0) = pyLookupField(data, "card")
-            if (!has0) throw PyValidationException("Missing required field: card")
+            if (!has0) {
+                throw PyValidationException("Missing required field: card")
+            }
             val field0 = pyRequireMap(raw0, "card")
-            val knownKeys =
-                setOf(
-                    "card",
-                )
+            val knownKeys = setOf("card")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabResponseCard(
-                    card = field0,
-                )
+            val instance = TabResponseCard(card = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -89,17 +79,11 @@ open class TabResponseCards(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "cards", cards, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -111,22 +95,18 @@ open class TabResponseCards(
     companion object {
         fun modelValidate(data: Map<String, Any?>): TabResponseCards {
             val (has0, raw0) = pyLookupField(data, "cards")
-            if (!has0) throw PyValidationException("Missing required field: cards")
+            if (!has0) {
+                throw PyValidationException("Missing required field: cards")
+            }
             val field0 = pyRequireList(raw0, "cards").map { item -> pyRequireModel(item, "cards", "TabResponseCard", TabResponseCard::modelValidate) }
-            val knownKeys =
-                setOf(
-                    "cards",
-                )
+            val knownKeys = setOf("cards")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                TabResponseCards(
-                    cards = field0,
-                )
+            val instance = TabResponseCards(cards = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

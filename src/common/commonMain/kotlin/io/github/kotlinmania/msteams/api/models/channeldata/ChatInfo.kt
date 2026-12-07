@@ -29,17 +29,11 @@ open class EncryptedChatInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -52,20 +46,14 @@ open class EncryptedChatInfo(
         fun modelValidate(data: Map<String, Any?>): EncryptedChatInfo {
             val (has0, raw0) = pyLookupField(data, "id")
             val field0 = if (has0) pyOptionalString(raw0, "id") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                )
+            val knownKeys = setOf("id")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                EncryptedChatInfo(
-                    id = field0,
-                )
+            val instance = EncryptedChatInfo(id = field0)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -101,17 +89,11 @@ open class ChatInfo(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "encrypted", encrypted, byAlias, excludeNone)
@@ -127,22 +109,14 @@ open class ChatInfo(
             val field0 = if (has0) pyOptionalString(raw0, "id") else null
             val (has1, raw1) = pyLookupField(data, "encrypted")
             val field1 = if (has1) pyOptionalModel(raw1, "encrypted", "EncryptedChatInfo", EncryptedChatInfo::modelValidate) else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "encrypted",
-                )
+            val knownKeys = setOf("id", "encrypted")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                ChatInfo(
-                    id = field0,
-                    encrypted = field1,
-                )
+            val instance = ChatInfo(id = field0, encrypted = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

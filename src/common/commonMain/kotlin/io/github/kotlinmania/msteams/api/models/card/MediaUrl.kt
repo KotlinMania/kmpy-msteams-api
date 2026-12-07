@@ -32,17 +32,11 @@ open class MediaUrl(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "url", url, byAlias, excludeNone)
         pyPutDump(result, "profile", profile, byAlias, excludeNone)
@@ -55,26 +49,20 @@ open class MediaUrl(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MediaUrl {
             val (has0, raw0) = pyLookupField(data, "url")
-            if (!has0) throw PyValidationException("Missing required field: url")
+            if (!has0) {
+                throw PyValidationException("Missing required field: url")
+            }
             val field0 = pyRequireString(raw0, "url")
             val (has1, raw1) = pyLookupField(data, "profile")
             val field1 = if (has1) pyOptionalString(raw1, "profile") else null
-            val knownKeys =
-                setOf(
-                    "url",
-                    "profile",
-                )
+            val knownKeys = setOf("url", "profile")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MediaUrl(
-                    url = field0,
-                    profile = field1,
-                )
+            val instance = MediaUrl(url = field0, profile = field1)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

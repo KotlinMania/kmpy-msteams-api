@@ -57,17 +57,11 @@ open class MeetingDetails(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -85,54 +79,42 @@ open class MeetingDetails(
     companion object {
         fun modelValidate(data: Map<String, Any?>): MeetingDetails {
             val (has0, raw0) = pyLookupField(data, "id")
-            if (!has0) throw PyValidationException("Missing required field: id")
+            if (!has0) {
+                throw PyValidationException("Missing required field: id")
+            }
             val field0 = pyRequireString(raw0, "id")
             val (has1, raw1) = pyLookupField(data, "type")
-            if (!has1) throw PyValidationException("Missing required field: type")
+            if (!has1) {
+                throw PyValidationException("Missing required field: type")
+            }
             val field1 = pyRequireString(raw1, "type")
             val (has2, raw2) = pyLookupField(data, "join_url", "joinUrl")
-            if (!has2) throw PyValidationException("Missing required field: join_url")
+            if (!has2) {
+                throw PyValidationException("Missing required field: join_url")
+            }
             val field2 = pyRequireString(raw2, "join_url")
             val (has3, raw3) = pyLookupField(data, "title")
-            if (!has3) throw PyValidationException("Missing required field: title")
+            if (!has3) {
+                throw PyValidationException("Missing required field: title")
+            }
             val field3 = pyRequireString(raw3, "title")
             val (has4, raw4) = pyLookupField(data, "ms_graph_resource_id", "msGraphResourceId")
-            if (!has4) throw PyValidationException("Missing required field: ms_graph_resource_id")
+            if (!has4) {
+                throw PyValidationException("Missing required field: ms_graph_resource_id")
+            }
             val field4 = pyRequireString(raw4, "ms_graph_resource_id")
             val (has5, raw5) = pyLookupField(data, "scheduled_start_time", "scheduledStartTime")
             val field5 = if (has5) pyOptionalString(raw5, "scheduled_start_time") else null
             val (has6, raw6) = pyLookupField(data, "scheduled_end_time", "scheduledEndTime")
             val field6 = if (has6) pyOptionalString(raw6, "scheduled_end_time") else null
-            val knownKeys =
-                setOf(
-                    "id",
-                    "type",
-                    "join_url",
-                    "joinUrl",
-                    "title",
-                    "ms_graph_resource_id",
-                    "msGraphResourceId",
-                    "scheduled_start_time",
-                    "scheduledStartTime",
-                    "scheduled_end_time",
-                    "scheduledEndTime",
-                )
+            val knownKeys = setOf("id", "type", "join_url", "joinUrl", "title", "ms_graph_resource_id", "msGraphResourceId", "scheduled_start_time", "scheduledStartTime", "scheduled_end_time", "scheduledEndTime")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                MeetingDetails(
-                    id = field0,
-                    type = field1,
-                    joinUrl = field2,
-                    title = field3,
-                    msGraphResourceId = field4,
-                    scheduledStartTime = field5,
-                    scheduledEndTime = field6,
-                )
+            val instance = MeetingDetails(id = field0, type = field1, joinUrl = field2, title = field3, msGraphResourceId = field4, scheduledStartTime = field5, scheduledEndTime = field6)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }

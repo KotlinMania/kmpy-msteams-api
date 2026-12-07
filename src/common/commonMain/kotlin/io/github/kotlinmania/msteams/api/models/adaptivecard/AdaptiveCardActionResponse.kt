@@ -34,17 +34,11 @@ open class AdaptiveCardActionCardResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -62,27 +56,18 @@ open class AdaptiveCardActionCardResponse(
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.card.adaptive")) else "application/vnd.microsoft.card.adaptive"
             val (has2, raw2) = pyLookupField(data, "value")
-            if (!has2) throw PyValidationException("Missing required field: value")
+            if (!has2) {
+                throw PyValidationException("Missing required field: value")
+            }
             val field2 = pyRequireModel(raw2, "value", "AdaptiveCard", AdaptiveCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "status_code",
-                    "statusCode",
-                    "type",
-                    "value",
-                )
+            val knownKeys = setOf("status_code", "statusCode", "type", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardActionCardResponse(
-                    statusCode = field0,
-                    type = field1,
-                    value = field2,
-                )
+            val instance = AdaptiveCardActionCardResponse(statusCode = field0, type = field1, value = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -108,17 +93,11 @@ open class AdaptiveCardActionMessageResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -136,27 +115,18 @@ open class AdaptiveCardActionMessageResponse(
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.activity.message")) else "application/vnd.microsoft.activity.message"
             val (has2, raw2) = pyLookupField(data, "value")
-            if (!has2) throw PyValidationException("Missing required field: value")
+            if (!has2) {
+                throw PyValidationException("Missing required field: value")
+            }
             val field2 = pyRequireString(raw2, "value")
-            val knownKeys =
-                setOf(
-                    "status_code",
-                    "statusCode",
-                    "type",
-                    "value",
-                )
+            val knownKeys = setOf("status_code", "statusCode", "type", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardActionMessageResponse(
-                    statusCode = field0,
-                    type = field1,
-                    value = field2,
-                )
+            val instance = AdaptiveCardActionMessageResponse(statusCode = field0, type = field1, value = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -182,17 +152,11 @@ open class AdaptiveCardActionErrorResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -206,32 +170,25 @@ open class AdaptiveCardActionErrorResponse(
     companion object {
         fun modelValidate(data: Map<String, Any?>): AdaptiveCardActionErrorResponse {
             val (has0, raw0) = pyLookupField(data, "status_code", "statusCode")
-            if (!has0) throw PyValidationException("Missing required field: status_code")
+            if (!has0) {
+                throw PyValidationException("Missing required field: status_code")
+            }
             val field0 = pyRequireInt(raw0, "status_code")
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.error")) else "application/vnd.microsoft.error"
             val (has2, raw2) = pyLookupField(data, "value")
-            if (!has2) throw PyValidationException("Missing required field: value")
+            if (!has2) {
+                throw PyValidationException("Missing required field: value")
+            }
             val field2 = pyRequireModel(raw2, "value", "HttpError", HttpError::modelValidate)
-            val knownKeys =
-                setOf(
-                    "status_code",
-                    "statusCode",
-                    "type",
-                    "value",
-                )
+            val knownKeys = setOf("status_code", "statusCode", "type", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardActionErrorResponse(
-                    statusCode = field0,
-                    type = field1,
-                    value = field2,
-                )
+            val instance = AdaptiveCardActionErrorResponse(statusCode = field0, type = field1, value = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -256,17 +213,11 @@ open class AdaptiveCardActionLoginResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -284,27 +235,18 @@ open class AdaptiveCardActionLoginResponse(
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.activity.loginRequest")) else "application/vnd.microsoft.activity.loginRequest"
             val (has2, raw2) = pyLookupField(data, "value")
-            if (!has2) throw PyValidationException("Missing required field: value")
+            if (!has2) {
+                throw PyValidationException("Missing required field: value")
+            }
             val field2 = pyRequireModel(raw2, "value", "OAuthCard", OAuthCard::modelValidate)
-            val knownKeys =
-                setOf(
-                    "status_code",
-                    "statusCode",
-                    "type",
-                    "value",
-                )
+            val knownKeys = setOf("status_code", "statusCode", "type", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardActionLoginResponse(
-                    statusCode = field0,
-                    type = field1,
-                    value = field2,
-                )
+            val instance = AdaptiveCardActionLoginResponse(statusCode = field0, type = field1, value = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -330,17 +272,11 @@ open class AdaptiveCardActionIncorrectAuthCodeResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -359,25 +295,14 @@ open class AdaptiveCardActionIncorrectAuthCodeResponse(
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.error.incorrectAuthCode")) else ("application/vnd.microsoft.error.incorrectAuthCode")
             val (has2, raw2) = pyLookupField(data, "value")
             val field2 = if (has2) raw2?.let { throw PyValidationException("Field 'value' expected null") } else null
-            val knownKeys =
-                setOf(
-                    "status_code",
-                    "statusCode",
-                    "type",
-                    "value",
-                )
+            val knownKeys = setOf("status_code", "statusCode", "type", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardActionIncorrectAuthCodeResponse(
-                    statusCode = field0,
-                    type = field1,
-                    value = field2,
-                )
+            val instance = AdaptiveCardActionIncorrectAuthCodeResponse(statusCode = field0, type = field1, value = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
@@ -402,17 +327,11 @@ open class AdaptiveCardActionPreconditionFailedResponse(
             else -> super.pyGetAttrOrNull(name)
         }
 
-    override fun pySetAttr(
-        name: String,
-        value: Any?,
-    ) {
+    override fun pySetAttr(name: String, value: Any?) {
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(
-        byAlias: Boolean,
-        excludeNone: Boolean,
-    ): Map<String, Any?> {
+    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "statusCode" else "status_code", statusCode, byAlias, excludeNone)
         pyPutDump(result, "type", type, byAlias, excludeNone)
@@ -430,27 +349,18 @@ open class AdaptiveCardActionPreconditionFailedResponse(
             val (has1, raw1) = pyLookupField(data, "type")
             val field1 = if (has1) pyRequireLiteralString(raw1, "type", listOf("application/vnd.microsoft.error.preconditionFailed")) else ("application/vnd.microsoft.error.preconditionFailed")
             val (has2, raw2) = pyLookupField(data, "value")
-            if (!has2) throw PyValidationException("Missing required field: value")
+            if (!has2) {
+                throw PyValidationException("Missing required field: value")
+            }
             val field2 = pyRequireModel(raw2, "value", "HttpError", HttpError::modelValidate)
-            val knownKeys =
-                setOf(
-                    "status_code",
-                    "statusCode",
-                    "type",
-                    "value",
-                )
+            val knownKeys = setOf("status_code", "statusCode", "type", "value")
             val extra = LinkedHashMap<String, Any?>()
             for ((k, v) in data) {
                 if (k !in knownKeys) {
                     extra[k] = v
                 }
             }
-            val instance =
-                AdaptiveCardActionPreconditionFailedResponse(
-                    statusCode = field0,
-                    type = field1,
-                    value = field2,
-                )
+            val instance = AdaptiveCardActionPreconditionFailedResponse(statusCode = field0, type = field1, value = field2)
             if (extra.isNotEmpty()) {
                 instance.putModelExtra(extra)
             }
