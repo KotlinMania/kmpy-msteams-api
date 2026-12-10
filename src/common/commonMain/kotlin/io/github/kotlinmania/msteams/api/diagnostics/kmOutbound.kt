@@ -5,12 +5,10 @@ package io.github.kotlinmania.msteams.api.diagnostics
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.kmpy.lang.PyAwaitable
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
 import io.github.kotlinmania.kmpy.lang.PyLogger
 import io.github.kotlinmania.kmpy.lang.PyLogging
-import io.github.kotlinmania.kmpy.lang.PyOtelSpan
-import io.github.kotlinmania.kmpy.lang.PyOtelSpanKind
 import io.github.kotlinmania.kmpy.lang.pyAsync
 import io.github.kotlinmania.kmpy.lang.pyAwait
 import io.github.kotlinmania.kmpy.lang.pyIsAwaitable
@@ -19,19 +17,21 @@ import io.github.kotlinmania.msteams.common.http.Client
 import io.github.kotlinmania.msteams.common.http.Middleware
 import io.github.kotlinmania.msteams.common.http.MiddlewareContext
 import io.github.kotlinmania.msteams.common.http.MiddlewareNext
+import io.github.kotlinmania.opentelemetryapi.PyOtelSpan
+import io.github.kotlinmania.opentelemetryapi.PyOtelSpanKind
 
-typealias ApiOutboundResponseHook = (PyOtelSpan, PyHttpResponse) -> Any?
+typealias ApiOutboundResponseHook = (PyOtelSpan, Response) -> Any?
 
 val logger: PyLogger = PyLogging.getLogger("api.diagnostics._outbound")
 
 data class ApiOutboundTelemetryMetadata(
     val operation: String,
     val attributes: Map<String, String> = emptyMap(),
-    val onResponse: ((PyOtelSpan, PyHttpResponse) -> Any?)? = null,
+    val onResponse: ((PyOtelSpan, Response) -> Any?)? = null,
 )
 
 class ApiOutboundTelemetryMiddleware : Middleware {
-    override fun send(context: MiddlewareContext, next: MiddlewareNext): PyAwaitable<PyHttpResponse> =
+    override fun send(context: MiddlewareContext, next: MiddlewareNext): PyAwaitable<Response> =
         pyAsync {
             val metadata: Any? = context.metadata
             if (!(metadata is ApiOutboundTelemetryMetadata)) {
@@ -39,7 +39,7 @@ class ApiOutboundTelemetryMiddleware : Middleware {
             }
             recordOutboundCall(metadata.operation)
             getTracer().startAsCurrentSpan(API_SPAN_NAMES.apiClient, attributes = metadata.attributes.toMutableMap(), kind = PyOtelSpanKind.CLIENT, recordException = false, setStatusOnException = false).pyUse { span ->
-                var response: PyHttpResponse? = null
+                var response: Response? = null
                 try {
                     response = next()
                 } catch (exception: Exception) {

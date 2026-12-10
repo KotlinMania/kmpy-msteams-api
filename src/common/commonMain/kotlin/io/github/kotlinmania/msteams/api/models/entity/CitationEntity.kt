@@ -5,23 +5,23 @@ package io.github.kotlinmania.msteams.api.models.entity
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.PyValueEnum
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalEnumOrString
-import io.github.kotlinmania.kmpy.lang.pyOptionalInt
-import io.github.kotlinmania.kmpy.lang.pyOptionalList
-import io.github.kotlinmania.kmpy.lang.pyOptionalLiteralString
-import io.github.kotlinmania.kmpy.lang.pyOptionalModel
-import io.github.kotlinmania.kmpy.lang.pyOptionalModelUnion2
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireEnumOrString
-import io.github.kotlinmania.kmpy.lang.pyRequireInt
-import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
-import io.github.kotlinmania.kmpy.lang.pyRequireModel
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.PyValueEnum
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalEnumOrString
+import io.github.kotlinmania.pydantic.pyOptionalInt
+import io.github.kotlinmania.pydantic.pyOptionalList
+import io.github.kotlinmania.pydantic.pyOptionalLiteralString
+import io.github.kotlinmania.pydantic.pyOptionalModel
+import io.github.kotlinmania.pydantic.pyOptionalModelUnion2
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireEnumOrString
+import io.github.kotlinmania.pydantic.pyRequireInt
+import io.github.kotlinmania.pydantic.pyRequireLiteralString
+import io.github.kotlinmania.pydantic.pyRequireModel
+import io.github.kotlinmania.pydantic.pyRequireString
 
 enum class CitationIconName(
     override val value: String,
@@ -77,7 +77,7 @@ open class CitationUsageInfo(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@id" else "at_id", atId, byAlias, excludeNone)
@@ -155,7 +155,7 @@ open class Image(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -242,7 +242,7 @@ open class CitationAppearance(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "name", name, byAlias, excludeNone)
         pyPutDump(result, "text", text, byAlias, excludeNone)
@@ -390,7 +390,7 @@ open class Appearance(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -504,7 +504,7 @@ open class Claim(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, "position", position, byAlias, excludeNone)
@@ -569,7 +569,7 @@ open class CitationEntity(
         }
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)

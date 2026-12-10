@@ -5,17 +5,17 @@ package io.github.kotlinmania.msteams.api.models.conversation
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalBool
-import io.github.kotlinmania.kmpy.lang.pyOptionalList
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireModel
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.Account
 import io.github.kotlinmania.msteams.api.models.ConversationType
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalBool
+import io.github.kotlinmania.pydantic.pyOptionalList
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireModel
+import io.github.kotlinmania.pydantic.pyRequireString
 
 /**
  * Represents a Teams conversation.
@@ -61,7 +61,7 @@ open class Conversation(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)

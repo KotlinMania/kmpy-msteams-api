@@ -5,9 +5,6 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireInt
 import io.github.kotlinmania.msteams.api.models.config.ConfigResponse
 import io.github.kotlinmania.msteams.api.models.messagingextension.MessagingExtensionActionResponse
 import io.github.kotlinmania.msteams.api.models.messagingextension.MessagingExtensionResponse
@@ -15,6 +12,9 @@ import io.github.kotlinmania.msteams.api.models.search.SearchResponse
 import io.github.kotlinmania.msteams.api.models.tab.TabResponse
 import io.github.kotlinmania.msteams.api.models.taskmodule.TaskModuleResponse
 import io.github.kotlinmania.msteams.api.models.tokenexchange.TokenExchangeInvokeResponse
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireInt
 // Union type for all possible invoke response bodies
 
 // config/fetch, config/submit
@@ -59,7 +59,7 @@ open class InvokeResponse<T>(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "status", status, byAlias, excludeNone)
         pyPutDump(result, "body", body, byAlias, excludeNone)

@@ -5,13 +5,6 @@ package io.github.kotlinmania.msteams.api.models.attachment
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.PyValueEnum
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
-import io.github.kotlinmania.kmpy.lang.pyRequireModel
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.card.AnimationCard
 import io.github.kotlinmania.msteams.api.models.card.AudioCard
@@ -21,6 +14,13 @@ import io.github.kotlinmania.msteams.api.models.card.VideoCard
 import io.github.kotlinmania.msteams.api.models.oauth.OAuthCard
 import io.github.kotlinmania.msteams.api.models.signin.SignInCard
 import io.github.kotlinmania.msteams.cards.AdaptiveCard
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.PyValueEnum
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireLiteralString
+import io.github.kotlinmania.pydantic.pyRequireModel
+import io.github.kotlinmania.pydantic.pyRequireString
 
 /**
  * Base model for a card attachment
@@ -40,7 +40,7 @@ open class CardAttachmentData(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -90,7 +90,7 @@ open class AdaptiveCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -140,7 +140,7 @@ open class AnimationCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -190,7 +190,7 @@ open class AudioCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -240,7 +240,7 @@ open class HeroCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -290,7 +290,7 @@ open class OAuthCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -340,7 +340,7 @@ open class SigninCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -390,7 +390,7 @@ open class ThumbnailCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)
@@ -440,7 +440,7 @@ open class VideoCardAttachment(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "contentType" else "content_type", contentType, byAlias, excludeNone)
         pyPutDump(result, "content", content, byAlias, excludeNone)

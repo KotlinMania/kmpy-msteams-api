@@ -6,11 +6,11 @@ package io.github.kotlinmania.msteams.api.activities
 // Licensed under the MIT License.
 // Union of all activity input types (each defined next to their respective activities)
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
 import io.github.kotlinmania.msteams.api.activities.message.MessageActivityInput
 import io.github.kotlinmania.msteams.api.activities.message.MessageReactionActivityInput
 import io.github.kotlinmania.msteams.api.models.ActivityInput
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyRequireMap
 
 typealias ActivityParams = ActivityInput
 

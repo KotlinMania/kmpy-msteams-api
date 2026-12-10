@@ -5,13 +5,13 @@ package io.github.kotlinmania.msteams.api.models
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalBool
-import io.github.kotlinmania.kmpy.lang.pyOptionalMap
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireString
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalBool
+import io.github.kotlinmania.pydantic.pyOptionalMap
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireString
 
 typealias AccountType = String
 
@@ -114,7 +114,7 @@ open class Account(
         }
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "aadObjectId" else "aad_object_id", aadObjectId, byAlias, excludeNone)
@@ -251,7 +251,7 @@ open class TeamsChannelAccount(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, "name", name, byAlias, excludeNone)
@@ -349,7 +349,7 @@ open class ConversationAccount(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "id", id, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)

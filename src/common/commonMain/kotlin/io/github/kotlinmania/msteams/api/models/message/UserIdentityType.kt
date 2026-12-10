@@ -5,7 +5,7 @@ package io.github.kotlinmania.msteams.api.models.message
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValueEnum
+import io.github.kotlinmania.pydantic.PyValueEnum
 
 /**
  * Enum for user identity types.

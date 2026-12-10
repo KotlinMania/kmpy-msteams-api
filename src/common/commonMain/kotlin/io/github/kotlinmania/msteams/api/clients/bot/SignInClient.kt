@@ -5,14 +5,14 @@ package io.github.kotlinmania.msteams.api.clients.bot
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.msteams.api.auth.CloudEnvironment
 import io.github.kotlinmania.msteams.api.auth.PUBLIC
 import io.github.kotlinmania.msteams.api.clients.ApiClientSettings
 import io.github.kotlinmania.msteams.api.clients.BaseClient
 import io.github.kotlinmania.msteams.api.clients.mergeApiClientSettings
 import io.github.kotlinmania.msteams.api.models.signin.SignInUrlResponse
+import io.github.kotlinmania.pydantic.pyRequireMap
 // Bot sign-in API endpoints
 
 val BOT_SIGNIN_ENDPOINTS: Map<String, String> = mapOf("URL" to "api/botsignin/GetSignInUrl", "RESOURCE" to "api/botsignin/GetSignInResource")
@@ -37,7 +37,7 @@ class BotSignInClient(
      *     The sign-in URL as a string.
      */
     suspend fun getUrl(params: GetBotSignInUrlParams): String {
-        val res: PyHttpResponse = http.get("${backingApiClientSettings.oauthUrl}/${BOT_SIGNIN_ENDPOINTS.getValue("URL")}", params = params.modelDump())
+        val res: Response = http.get("${backingApiClientSettings.oauthUrl}/${BOT_SIGNIN_ENDPOINTS.getValue("URL")}", params = params.modelDump())
         return res.text
         // type: ignore[redundant-cast]
     }
@@ -52,7 +52,7 @@ class BotSignInClient(
      *     The sign-in resource response.
      */
     suspend fun getResource(params: GetBotSignInResourceParams): SignInUrlResponse {
-        val res: PyHttpResponse = http.get("${backingApiClientSettings.oauthUrl}/${BOT_SIGNIN_ENDPOINTS.getValue("RESOURCE")}", params = params.modelDump())
+        val res: Response = http.get("${backingApiClientSettings.oauthUrl}/${BOT_SIGNIN_ENDPOINTS.getValue("RESOURCE")}", params = params.modelDump())
         return SignInUrlResponse.modelValidate(pyRequireMap(res.json(), "value"))
     }
 

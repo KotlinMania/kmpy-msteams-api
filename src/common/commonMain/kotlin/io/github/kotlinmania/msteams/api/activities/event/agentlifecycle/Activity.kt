@@ -5,16 +5,6 @@ package io.github.kotlinmania.msteams.api.activities.event.agentlifecycle
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalList
-import io.github.kotlinmania.kmpy.lang.pyOptionalModel
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
-import io.github.kotlinmania.kmpy.lang.pyRequireModel
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.Account
 import io.github.kotlinmania.msteams.api.models.Activity
 import io.github.kotlinmania.msteams.api.models.ChannelID
@@ -22,6 +12,16 @@ import io.github.kotlinmania.msteams.api.models.ConversationAccount
 import io.github.kotlinmania.msteams.api.models.channeldata.ChannelData
 import io.github.kotlinmania.msteams.api.models.entity.Entity
 import io.github.kotlinmania.msteams.api.models.entity.validateEntity
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalList
+import io.github.kotlinmania.pydantic.pyOptionalModel
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireLiteralString
+import io.github.kotlinmania.pydantic.pyRequireMap
+import io.github.kotlinmania.pydantic.pyRequireModel
+import io.github.kotlinmania.pydantic.pyRequireString
 
 /**
  * Base for Agent 365 ``agentLifecycle`` event activities.
@@ -60,7 +60,7 @@ open class AgentLifecycleEventActivityBase(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -172,7 +172,7 @@ open class AgenticUserIdentityCreatedActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -293,7 +293,7 @@ open class AgenticUserIdentityUpdatedActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -414,7 +414,7 @@ open class AgenticUserManagerUpdatedActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -535,7 +535,7 @@ open class AgenticUserEnabledActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -656,7 +656,7 @@ open class AgenticUserDisabledActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -777,7 +777,7 @@ open class AgenticUserDeletedActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -898,7 +898,7 @@ open class AgenticUserUndeletedActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)
@@ -1019,7 +1019,7 @@ open class AgenticUserWorkloadOnboardingUpdatedActivity(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "serviceUrl" else "service_url", serviceUrl, byAlias, excludeNone)
         pyPutDump(result, "timestamp", timestamp, byAlias, excludeNone)

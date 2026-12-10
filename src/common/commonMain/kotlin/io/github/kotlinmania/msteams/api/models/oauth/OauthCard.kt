@@ -5,17 +5,17 @@ package io.github.kotlinmania.msteams.api.models.oauth
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalList
-import io.github.kotlinmania.kmpy.lang.pyOptionalModel
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireModel
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.card.CardAction
 import io.github.kotlinmania.msteams.api.models.token.TokenPostResource
 import io.github.kotlinmania.msteams.api.models.tokenexchange.TokenExchangeResource
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalList
+import io.github.kotlinmania.pydantic.pyOptionalModel
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireModel
+import io.github.kotlinmania.pydantic.pyRequireString
 
 /**
  * A card representing a request to perform a sign in via OAuth
@@ -53,7 +53,7 @@ open class OAuthCard(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "text", text, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "connectionName" else "connection_name", connectionName, byAlias, excludeNone)

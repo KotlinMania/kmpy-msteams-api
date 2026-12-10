@@ -5,13 +5,13 @@ package io.github.kotlinmania.msteams.api.models.signin
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalModel
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
 import io.github.kotlinmania.msteams.api.models.token.TokenPostResource
 import io.github.kotlinmania.msteams.api.models.tokenexchange.TokenExchangeResource
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalModel
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
 
 /**
  * Response model for sign-in URL requests.
@@ -42,7 +42,7 @@ open class SignInUrlResponse(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "signInLink" else "sign_in_link", signInLink, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tokenExchangeResource" else "token_exchange_resource", tokenExchangeResource, byAlias, excludeNone)

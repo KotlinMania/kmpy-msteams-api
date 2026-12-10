@@ -5,14 +5,14 @@ package io.github.kotlinmania.msteams.api.diagnostics
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyOtelCounter
-import io.github.kotlinmania.kmpy.lang.PyOtelMeter
-import io.github.kotlinmania.kmpy.lang.PyOtelMetrics
-import io.github.kotlinmania.kmpy.lang.PyOtelSpan
-import io.github.kotlinmania.kmpy.lang.PyOtelStatus
-import io.github.kotlinmania.kmpy.lang.PyOtelStatusCode
-import io.github.kotlinmania.kmpy.lang.PyOtelTrace
-import io.github.kotlinmania.kmpy.lang.PyOtelTracer
+import io.github.kotlinmania.opentelemetryapi.PyOtelCounter
+import io.github.kotlinmania.opentelemetryapi.PyOtelMeter
+import io.github.kotlinmania.opentelemetryapi.PyOtelMetrics
+import io.github.kotlinmania.opentelemetryapi.PyOtelSpan
+import io.github.kotlinmania.opentelemetryapi.PyOtelStatus
+import io.github.kotlinmania.opentelemetryapi.PyOtelStatusCode
+import io.github.kotlinmania.opentelemetryapi.PyOtelTrace
+import io.github.kotlinmania.opentelemetryapi.PyOtelTracer
 
 // py name: get_tracer
 fun getTracer(): PyOtelTracer = PyOtelTrace.getTracer(TeamsApiTelemetry.tracerName, instrumentingLibraryVersion = TeamsApiTelemetry.instrumentationVersion)

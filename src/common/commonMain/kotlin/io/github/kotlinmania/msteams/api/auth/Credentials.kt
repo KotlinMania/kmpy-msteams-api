@@ -5,13 +5,13 @@ package io.github.kotlinmania.msteams.api.auth
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireLiteralString
+import io.github.kotlinmania.pydantic.pyRequireString
 
 typealias TokenScope = Any
 
@@ -76,7 +76,7 @@ open class ClientCredentials(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "clientSecret" else "client_secret", clientSecret, byAlias, excludeNone)
@@ -146,7 +146,7 @@ open class TokenCredentials(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
@@ -211,7 +211,7 @@ open class ManagedIdentityCredentials(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
@@ -281,7 +281,7 @@ open class FederatedIdentityCredentials(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "clientId" else "client_id", clientId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "managedIdentityType" else "managed_identity_type", managedIdentityType, byAlias, excludeNone)

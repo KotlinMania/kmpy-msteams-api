@@ -5,17 +5,17 @@ package io.github.kotlinmania.msteams.api.models.entity
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalInt
-import io.github.kotlinmania.kmpy.lang.pyOptionalList
-import io.github.kotlinmania.kmpy.lang.pyOptionalLiteralString
-import io.github.kotlinmania.kmpy.lang.pyOptionalModel
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalInt
+import io.github.kotlinmania.pydantic.pyOptionalList
+import io.github.kotlinmania.pydantic.pyOptionalLiteralString
+import io.github.kotlinmania.pydantic.pyOptionalModel
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireLiteralString
+import io.github.kotlinmania.pydantic.pyRequireString
 
 /**
  * Pattern information for sensitive usage
@@ -39,7 +39,7 @@ open class SensitiveUsagePattern(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "inDefinedTermSet" else "in_defined_term_set", inDefinedTermSet, byAlias, excludeNone)
@@ -136,7 +136,7 @@ open class SensitiveUsage(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)
@@ -210,7 +210,7 @@ open class SensitiveUsageEntity(
         }
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, "type", type, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "@type" else "at_type", atType, byAlias, excludeNone)

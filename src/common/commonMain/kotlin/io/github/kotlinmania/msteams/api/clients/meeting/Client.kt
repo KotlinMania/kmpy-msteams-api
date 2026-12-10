@@ -5,14 +5,14 @@ package io.github.kotlinmania.msteams.api.clients.meeting
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.msteams.api.clients.ApiClientSettings
 import io.github.kotlinmania.msteams.api.clients.BaseClient
 import io.github.kotlinmania.msteams.api.models.meetings.MeetingInfo
 import io.github.kotlinmania.msteams.api.models.meetings.MeetingNotificationParams
 import io.github.kotlinmania.msteams.api.models.meetings.MeetingNotificationResponse
 import io.github.kotlinmania.msteams.api.models.meetings.MeetingParticipant
+import io.github.kotlinmania.pydantic.pyRequireMap
 
 /**
  * Client for managing Teams meetings.
@@ -34,7 +34,7 @@ class MeetingClient(
      *     The meeting information.
      */
     suspend fun getById(id: String): MeetingInfo {
-        val response: PyHttpResponse = http.get("${getServiceUrl()}/v1/meetings/$id")
+        val response: Response = http.get("${getServiceUrl()}/v1/meetings/$id")
         return MeetingInfo.modelValidate(pyRequireMap(response.json(), "value"))
     }
 
@@ -51,7 +51,7 @@ class MeetingClient(
      */
     suspend fun getParticipant(meetingId: String, id: String, tenantId: String): MeetingParticipant {
         val url: String = "${getServiceUrl()}/v1/meetings/$meetingId/participants/$id?tenantId=$tenantId"
-        val response: PyHttpResponse = http.get(url)
+        val response: Response = http.get(url)
         return MeetingParticipant.modelValidate(pyRequireMap(response.json(), "value"))
     }
 
@@ -70,7 +70,7 @@ class MeetingClient(
      *     with per-recipient failure details on partial success.
      */
     suspend fun sendNotification(meetingId: String, params: MeetingNotificationParams): MeetingNotificationResponse? {
-        val response: PyHttpResponse = http.post("${getServiceUrl()}/v1/meetings/$meetingId/notification", json = params.modelDump(byAlias = true, excludeNone = true))
+        val response: Response = http.post("${getServiceUrl()}/v1/meetings/$meetingId/notification", json = params.modelDump(byAlias = true, excludeNone = true))
         if (!(response.text.isNotEmpty())) {
             return null
         }

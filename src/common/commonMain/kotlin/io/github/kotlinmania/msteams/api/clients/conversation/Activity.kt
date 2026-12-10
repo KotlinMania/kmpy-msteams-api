@@ -5,12 +5,9 @@ package io.github.kotlinmania.msteams.api.clients.conversation
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.kmpy.lang.PyLogger
 import io.github.kotlinmania.kmpy.lang.PyLogging
-import io.github.kotlinmania.kmpy.lang.PyOtelSpan
-import io.github.kotlinmania.kmpy.lang.pyRequireList
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
 import io.github.kotlinmania.kmpy.lang.pyTruth
 import io.github.kotlinmania.kmpy.lang.pyUrlQuote
 import io.github.kotlinmania.msteams.api.activities.ActivityParams
@@ -25,6 +22,9 @@ import io.github.kotlinmania.msteams.api.models.AgenticIdentity
 import io.github.kotlinmania.msteams.api.models.TeamsChannelAccount
 import io.github.kotlinmania.msteams.api.models.entity.PlanInfoEntity
 import io.github.kotlinmania.msteams.common.http.Client
+import io.github.kotlinmania.opentelemetryapi.PyOtelSpan
+import io.github.kotlinmania.pydantic.pyRequireList
+import io.github.kotlinmania.pydantic.pyRequireMap
 
 private val PLACEHOLDER_ACTIVITY_ID: String = "DO_NOT_USE_PLACEHOLDER_ID"
 
@@ -69,7 +69,7 @@ class ConversationActivityClient(
         if (scopedClient !== this) {
             return scopedClient.create(conversationId, activity)
         }
-        val response: PyHttpResponse = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.create, conversationId, serviceUrl = serviceUrl, activity = activity, onResponse = ::setResponseActivityId)))
+        val response: Response = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.create, conversationId, serviceUrl = serviceUrl, activity = activity, onResponse = ::setResponseActivityId)))
         if (activity.entities.orEmpty().any { entity -> entity is PlanInfoEntity && entity.planType != "complete" }) {
             return SentActivity(id = PLACEHOLDER_ACTIVITY_ID, activityParams = activity)
         }
@@ -100,7 +100,7 @@ class ConversationActivityClient(
         if (scopedClient !== this) {
             return scopedClient.update(conversationId, activityId, activity)
         }
-        val response: PyHttpResponse = http.put("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities/$activityId", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.update, conversationId, serviceUrl = serviceUrl, activity = activity, activityId = activityId, onResponse = ::setResponseActivityId)))
+        val response: Response = http.put("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities/$activityId", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.update, conversationId, serviceUrl = serviceUrl, activity = activity, activityId = activityId, onResponse = ::setResponseActivityId)))
         val id: Any? = (response.json() as Map<*, *>)["id"]
         return SentActivity(id = (id as String), activityParams = activity)
     }
@@ -125,7 +125,7 @@ class ConversationActivityClient(
         }
         val activityJson: MutableMap<String, Any?> = activity.modelDump(byAlias = true, excludeNone = true).toMutableMap()
         activityJson["replyToId"] = activityId
-        val response: PyHttpResponse = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities", json = activityJson, kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.reply, conversationId, serviceUrl = serviceUrl, activity = activity, activityId = activityId, onResponse = ::setResponseActivityId)))
+        val response: Response = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities", json = activityJson, kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.reply, conversationId, serviceUrl = serviceUrl, activity = activity, activityId = activityId, onResponse = ::setResponseActivityId)))
         if (activity.entities.orEmpty().any { entity -> entity is PlanInfoEntity && entity.planType != "complete" }) {
             return SentActivity(id = PLACEHOLDER_ACTIVITY_ID, activityParams = activity)
         }
@@ -197,7 +197,7 @@ class ConversationActivityClient(
             return scopedClient.backingCreateReplyChain(conversationId, activityId, activity, targeted, null, null)
         }
         val query: String = (if (targeted) "?isTargetedActivity=true" else "")
-        val response: PyHttpResponse = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/${pyUrlQuote(conversationId, safe = "")}" + "/replyChains/${pyUrlQuote(activityId, safe = "")}$query", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata((if (targeted) API_OUTBOUND_OPERATIONS.createTargetedReplyChain else API_OUTBOUND_OPERATIONS.createReplyChain), conversationId, serviceUrl = serviceUrl, activity = activity, onResponse = ::setResponseActivityId)))
+        val response: Response = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/${pyUrlQuote(conversationId, safe = "")}" + "/replyChains/${pyUrlQuote(activityId, safe = "")}$query", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata((if (targeted) API_OUTBOUND_OPERATIONS.createTargetedReplyChain else API_OUTBOUND_OPERATIONS.createReplyChain), conversationId, serviceUrl = serviceUrl, activity = activity, onResponse = ::setResponseActivityId)))
         val id: String = (((response.json() as Map<*, *>)["id"] as? String) ?: PLACEHOLDER_ACTIVITY_ID)
         return SentActivity(id = id, activityParams = activity)
     }
@@ -237,7 +237,7 @@ class ConversationActivityClient(
         if (scopedClient !== this) {
             return scopedClient.getMembers(conversationId, activityId)
         }
-        val response: PyHttpResponse = http.get("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities/$activityId/members")
+        val response: Response = http.get("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities/$activityId/members")
         return pyRequireList(response.json(), "items").map { member -> TeamsChannelAccount.modelValidate(pyRequireMap(member, "value")) }
     }
 
@@ -260,7 +260,7 @@ class ConversationActivityClient(
         if (scopedClient !== this) {
             return scopedClient.createTargeted(conversationId, activity)
         }
-        val response: PyHttpResponse = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities?isTargetedActivity=true", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.createTargeted, conversationId, serviceUrl = serviceUrl, activity = activity, onResponse = ::setResponseActivityId)))
+        val response: Response = http.post("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities?isTargetedActivity=true", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.createTargeted, conversationId, serviceUrl = serviceUrl, activity = activity, onResponse = ::setResponseActivityId)))
         val responseBody: Any? = response.json()
         val id: String = (((responseBody as Map<*, *>)["id"] as? String) ?: PLACEHOLDER_ACTIVITY_ID)
         return SentActivity(id = id, activityParams = activity)
@@ -284,7 +284,7 @@ class ConversationActivityClient(
         if (scopedClient !== this) {
             return scopedClient.updateTargeted(conversationId, activityId, activity)
         }
-        val response: PyHttpResponse = http.put("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities/$activityId?isTargetedActivity=true", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.updateTargeted, conversationId, serviceUrl = serviceUrl, activity = activity, activityId = activityId, onResponse = ::setResponseActivityId)))
+        val response: Response = http.put("${getServiceUrl(serviceUrl)}/v3/conversations/$conversationId/activities/$activityId?isTargetedActivity=true", json = activity.modelDump(byAlias = true, excludeNone = true), kwargs = mapOf("_metadata" to createActivityTelemetryMetadata(API_OUTBOUND_OPERATIONS.updateTargeted, conversationId, serviceUrl = serviceUrl, activity = activity, activityId = activityId, onResponse = ::setResponseActivityId)))
         val id: Any? = (response.json() as Map<*, *>)["id"]
         return SentActivity(id = (id as String), activityParams = activity)
     }
@@ -313,7 +313,7 @@ class ConversationActivityClient(
     // py parameter: service_url -> serviceUrl
     // py parameter: activity_id -> activityId
     // py parameter: on_response -> onResponse
-    internal fun createActivityTelemetryMetadata(operation: String, conversationId: String, serviceUrl: String? = null, activity: ActivityInput? = null, activityId: String? = null, onResponse: ((PyOtelSpan, PyHttpResponse) -> Any?)? = null): ApiOutboundTelemetryMetadata {
+    internal fun createActivityTelemetryMetadata(operation: String, conversationId: String, serviceUrl: String? = null, activity: ActivityInput? = null, activityId: String? = null, onResponse: ((PyOtelSpan, Response) -> Any?)? = null): ApiOutboundTelemetryMetadata {
         val attributes: MutableMap<String, String> = mutableMapOf(API_ATTRIBUTE_NAMES.operation to operation, API_ATTRIBUTE_NAMES.serviceUrl to getServiceUrl(serviceUrl), API_ATTRIBUTE_NAMES.conversationId to conversationId)
         if (activity != null) {
             attributes[API_ATTRIBUTE_NAMES.activityType] = activity.type.toString()
@@ -333,7 +333,7 @@ class ConversationActivityClient(
 }
 
 // py name: _set_response_activity_id
-fun setResponseActivityId(span: PyOtelSpan, response: PyHttpResponse) {
+fun setResponseActivityId(span: PyOtelSpan, response: Response) {
     var responseBody: Any? = null
     try {
         responseBody = response.json()

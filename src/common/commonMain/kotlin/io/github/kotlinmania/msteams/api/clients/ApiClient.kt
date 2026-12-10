@@ -7,7 +7,6 @@ package io.github.kotlinmania.msteams.api.clients
 
 import io.github.kotlinmania.kmpy.lang.PyAwaitable
 import io.github.kotlinmania.kmpy.lang.PyDeprecationWarning
-import io.github.kotlinmania.kmpy.lang.PyOtelSpanKind
 import io.github.kotlinmania.kmpy.lang.PyWarnings
 import io.github.kotlinmania.kmpy.lang.pyAsync
 import io.github.kotlinmania.kmpy.lang.pyAwait
@@ -33,6 +32,7 @@ import io.github.kotlinmania.msteams.api.diagnostics.recordException
 import io.github.kotlinmania.msteams.api.models.AgenticIdentity
 import io.github.kotlinmania.msteams.common.http.Client
 import io.github.kotlinmania.msteams.common.http.ClientOptions
+import io.github.kotlinmania.opentelemetryapi.PyOtelSpanKind
 // pyright: ignore[reportDeprecated]
 
 typealias AgenticIdentityClear = String

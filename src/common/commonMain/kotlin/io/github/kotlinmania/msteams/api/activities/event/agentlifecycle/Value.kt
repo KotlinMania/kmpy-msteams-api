@@ -5,16 +5,16 @@ package io.github.kotlinmania.msteams.api.activities.event.agentlifecycle
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyValidationException
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalInt
-import io.github.kotlinmania.kmpy.lang.pyOptionalModel
-import io.github.kotlinmania.kmpy.lang.pyOptionalString
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
-import io.github.kotlinmania.kmpy.lang.pyRequireModel
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.models.CustomBaseModel
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalInt
+import io.github.kotlinmania.pydantic.pyOptionalModel
+import io.github.kotlinmania.pydantic.pyOptionalString
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireLiteralString
+import io.github.kotlinmania.pydantic.pyRequireModel
+import io.github.kotlinmania.pydantic.pyRequireString
 
 /**
  * Manager profile carried by the ``AgenticUserIdentityCreated`` service event.
@@ -45,7 +45,7 @@ open class AgentLifecycleManager(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "userId" else "user_id", userId, byAlias, excludeNone)
         pyPutDump(result, "email", email, byAlias, excludeNone)
@@ -99,7 +99,7 @@ open class AgentLifecycleManagerRef(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "managerId" else "manager_id", managerId, byAlias, excludeNone)
         for ((extraKey, extraVal) in modelExtra) {
@@ -152,7 +152,7 @@ open class AgentLifecycleUpdatedProperty(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "propertyName" else "property_name", propertyName, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "propertyValue" else "property_value", propertyValue, byAlias, excludeNone)
@@ -226,7 +226,7 @@ open class AgentLifecycleValueBase(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -298,7 +298,7 @@ open class AgenticUserIdentityCreatedValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -374,7 +374,7 @@ open class AgenticUserIdentityUpdatedValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -450,7 +450,7 @@ open class AgenticUserManagerUpdatedValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -518,7 +518,7 @@ open class AgenticUserEnabledValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -583,7 +583,7 @@ open class AgenticUserDisabledValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -653,7 +653,7 @@ open class AgenticUserDeletedValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -721,7 +721,7 @@ open class AgenticUserUndeletedValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)
@@ -796,7 +796,7 @@ open class AgenticUserWorkloadOnboardingUpdatedValue(
         super.pySetAttr(name, value)
     }
 
-    override fun modelDump(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
+    override fun modelDumpFields(byAlias: Boolean, excludeNone: Boolean): Map<String, Any?> {
         val result = LinkedHashMap<String, Any?>()
         pyPutDump(result, if (byAlias) "tenantId" else "tenant_id", tenantId, byAlias, excludeNone)
         pyPutDump(result, if (byAlias) "agenticUserId" else "agentic_user_id", agenticUserId, byAlias, excludeNone)

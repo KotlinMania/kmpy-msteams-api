@@ -5,10 +5,9 @@ package io.github.kotlinmania.msteams.api.clients.conversation
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.kmpy.lang.PyDeprecationWarning
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
 import io.github.kotlinmania.kmpy.lang.PyWarnings
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
 import io.github.kotlinmania.msteams.api.activities.ActivityParams
 import io.github.kotlinmania.msteams.api.activities.SentActivity
 import io.github.kotlinmania.msteams.api.clients.ApiClientSettings
@@ -22,6 +21,7 @@ import io.github.kotlinmania.msteams.api.models.conversation.PagedMembersResult
 import io.github.kotlinmania.msteams.api.models.message.MessageReactionType
 import io.github.kotlinmania.msteams.common.ExperimentalWarning
 import io.github.kotlinmania.msteams.common.http.Client
+import io.github.kotlinmania.pydantic.pyRequireMap
 
 typealias ConversationScopeFactory = (String?, AgenticIdentity?) -> ConversationClient
 
@@ -386,7 +386,7 @@ class ConversationClient(
      *     The created conversation resource.
      */
     suspend fun create(params: CreateConversationParams): ConversationResource {
-        val response: PyHttpResponse = http.post("${getServiceUrl()}/v3/conversations", json = params.modelDump(byAlias = true, excludeNone = true))
+        val response: Response = http.post("${getServiceUrl()}/v3/conversations", json = params.modelDump(byAlias = true, excludeNone = true))
         return ConversationResource.modelValidate(pyRequireMap(response.json(), "value"))
     }
 

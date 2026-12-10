@@ -5,12 +5,12 @@ package io.github.kotlinmania.msteams.api.clients.team
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.msteams.api.clients.ApiClientSettings
 import io.github.kotlinmania.msteams.api.clients.BaseClient
 import io.github.kotlinmania.msteams.api.models.TeamDetails
 import io.github.kotlinmania.msteams.api.models.channeldata.ChannelInfo
+import io.github.kotlinmania.pydantic.pyRequireMap
 
 /**
  * Client for managing Teams teams.
@@ -32,7 +32,7 @@ class TeamClient(
      *     The team details.
      */
     suspend fun getById(id: String): TeamDetails {
-        val response: PyHttpResponse = http.get("${getServiceUrl()}/v3/teams/$id")
+        val response: Response = http.get("${getServiceUrl()}/v3/teams/$id")
         return TeamDetails.modelValidate(pyRequireMap(response.json(), "value"))
     }
 
@@ -46,7 +46,7 @@ class TeamClient(
      *     List of channel information.
      */
     suspend fun getConversations(id: String): List<ChannelInfo> {
-        val response: PyHttpResponse = http.get("${getServiceUrl()}/v3/teams/$id/conversations")
+        val response: Response = http.get("${getServiceUrl()}/v3/teams/$id/conversations")
         return GetTeamConversationsResponse.modelValidate(pyRequireMap(response.json(), "value")).conversations
     }
 

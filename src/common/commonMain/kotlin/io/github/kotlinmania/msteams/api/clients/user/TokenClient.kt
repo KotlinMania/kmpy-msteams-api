@@ -5,9 +5,7 @@ package io.github.kotlinmania.msteams.api.clients.user
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
-import io.github.kotlinmania.kmpy.lang.pyRequireList
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.msteams.api.auth.CloudEnvironment
 import io.github.kotlinmania.msteams.api.auth.PUBLIC
 import io.github.kotlinmania.msteams.api.clients.ApiClientSettings
@@ -15,6 +13,8 @@ import io.github.kotlinmania.msteams.api.clients.BaseClient
 import io.github.kotlinmania.msteams.api.clients.mergeApiClientSettings
 import io.github.kotlinmania.msteams.api.models.token.TokenResponse
 import io.github.kotlinmania.msteams.api.models.token.TokenStatus
+import io.github.kotlinmania.pydantic.pyRequireList
+import io.github.kotlinmania.pydantic.pyRequireMap
 // User token API endpoints
 
 val USER_TOKEN_ENDPOINTS: Map<String, String> = mapOf("GET_TOKEN" to "api/usertoken/GetToken", "GET_AAD_TOKENS" to "api/usertoken/GetAadTokens", "GET_STATUS" to "api/usertoken/GetTokenStatus", "SIGN_OUT" to "api/usertoken/SignOut", "EXCHANGE" to "api/usertoken/exchange")
@@ -40,7 +40,7 @@ class UserTokenClient(
      */
     suspend fun get(params: GetUserTokenParams): TokenResponse {
         val queryParams: Map<String, Any?> = params.modelDump(excludeNone = true)
-        val response: PyHttpResponse = http.get("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("GET_TOKEN")}", params = queryParams)
+        val response: Response = http.get("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("GET_TOKEN")}", params = queryParams)
         return TokenResponse.modelValidate(pyRequireMap(response.json(), "value"))
     }
 
@@ -55,7 +55,7 @@ class UserTokenClient(
      */
     suspend fun getAad(params: GetUserAADTokenParams): Map<String, TokenResponse> {
         val queryParams: Map<String, Any?> = params.modelDump(excludeNone = true)
-        val response: PyHttpResponse = http.post("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("GET_AAD_TOKENS")}", params = queryParams)
+        val response: Response = http.post("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("GET_AAD_TOKENS")}", params = queryParams)
         val data: Any? = response.json()
         return buildMap {
             for ((k, v) in pyRequireMap(data, "data")) {
@@ -75,7 +75,7 @@ class UserTokenClient(
      */
     suspend fun getStatus(params: GetUserTokenStatusParams): List<TokenStatus> {
         val queryParams: Map<String, Any?> = params.modelDump(excludeNone = true)
-        val response: PyHttpResponse = http.get("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("GET_STATUS")}", params = queryParams)
+        val response: Response = http.get("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("GET_STATUS")}", params = queryParams)
         return pyRequireList(response.json(), "items").map { item -> TokenStatus.modelValidate(pyRequireMap(item, "value")) }
     }
 
@@ -101,7 +101,7 @@ class UserTokenClient(
      */
     suspend fun exchange(params: ExchangeUserTokenParams): TokenResponse {
         val queryParams: Map<String, Any?> = mapOf<String, Any?>("userId" to params.userId, "connectionName" to params.connectionName, "channelId" to params.channelId)
-        val response: PyHttpResponse = http.post("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("EXCHANGE")}", params = queryParams, json = params.exchangeRequest.modelDump())
+        val response: Response = http.post("${backingApiClientSettings.oauthUrl}/${USER_TOKEN_ENDPOINTS.getValue("EXCHANGE")}", params = queryParams, json = params.exchangeRequest.modelDump())
         return TokenResponse.modelValidate(pyRequireMap(response.json(), "value"))
     }
 

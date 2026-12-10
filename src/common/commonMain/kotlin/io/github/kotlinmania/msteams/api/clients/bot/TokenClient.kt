@@ -5,19 +5,10 @@ package io.github.kotlinmania.msteams.api.clients.bot
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
-import io.github.kotlinmania.kmpy.lang.PyModelDumpable
-import io.github.kotlinmania.kmpy.lang.PyValidationException
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.kmpy.lang.pyAwait
 import io.github.kotlinmania.kmpy.lang.pyCall2
 import io.github.kotlinmania.kmpy.lang.pyIsAwaitable
-import io.github.kotlinmania.kmpy.lang.pyLookupField
-import io.github.kotlinmania.kmpy.lang.pyOptionalInt
-import io.github.kotlinmania.kmpy.lang.pyPutDump
-import io.github.kotlinmania.kmpy.lang.pyRequireInt
-import io.github.kotlinmania.kmpy.lang.pyRequireLiteralString
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
-import io.github.kotlinmania.kmpy.lang.pyRequireString
 import io.github.kotlinmania.msteams.api.auth.ClientCredentials
 import io.github.kotlinmania.msteams.api.auth.CloudEnvironment
 import io.github.kotlinmania.msteams.api.auth.PUBLIC
@@ -26,6 +17,15 @@ import io.github.kotlinmania.msteams.api.auth.TokenProviderProtocol
 import io.github.kotlinmania.msteams.api.clients.ApiClientSettings
 import io.github.kotlinmania.msteams.api.clients.BaseClient
 import io.github.kotlinmania.msteams.api.clients.mergeApiClientSettings
+import io.github.kotlinmania.pydantic.PyModelDumpable
+import io.github.kotlinmania.pydantic.PyValidationException
+import io.github.kotlinmania.pydantic.pyLookupField
+import io.github.kotlinmania.pydantic.pyOptionalInt
+import io.github.kotlinmania.pydantic.pyPutDump
+import io.github.kotlinmania.pydantic.pyRequireInt
+import io.github.kotlinmania.pydantic.pyRequireLiteralString
+import io.github.kotlinmania.pydantic.pyRequireMap
+import io.github.kotlinmania.pydantic.pyRequireString
 
 /**
  * Response model for bot token requests.
@@ -112,7 +112,7 @@ class BotTokenClient(
         }
         check(credentials is ClientCredentials) { ("Bot token client currently only supports Credentials with secrets.") }
         val tenantId: String = (credentials.tenantId ?: backingCloud.loginTenant)
-        val res: PyHttpResponse = http.post("${backingCloud.loginEndpoint}/$tenantId/oauth2/v2.0/token", data = mapOf("grant_type" to "client_credentials", "client_id" to credentials.clientId, "client_secret" to credentials.clientSecret, "scope" to backingCloud.botScope), headers = mapOf("Content-Type" to "application/x-www-form-urlencoded"))
+        val res: Response = http.post("${backingCloud.loginEndpoint}/$tenantId/oauth2/v2.0/token", data = mapOf("grant_type" to "client_credentials", "client_id" to credentials.clientId, "client_secret" to credentials.clientSecret, "scope" to backingCloud.botScope), headers = mapOf("Content-Type" to "application/x-www-form-urlencoded"))
         return GetBotTokenResponse.modelValidate(pyRequireMap(res.json(), "value"))
     }
 
@@ -132,7 +132,7 @@ class BotTokenClient(
         }
         check(credentials is ClientCredentials) { ("Bot token client currently only supports Credentials with secrets.") }
         val tenantId: String = (credentials.tenantId ?: backingCloud.loginTenant)
-        val res: PyHttpResponse = http.post("${backingCloud.loginEndpoint}/$tenantId/oauth2/v2.0/token", data = mapOf("grant_type" to "client_credentials", "client_id" to credentials.clientId, "client_secret" to credentials.clientSecret, "scope" to backingCloud.graphScope), headers = mapOf("Content-Type" to "application/x-www-form-urlencoded"))
+        val res: Response = http.post("${backingCloud.loginEndpoint}/$tenantId/oauth2/v2.0/token", data = mapOf("grant_type" to "client_credentials", "client_id" to credentials.clientId, "client_secret" to credentials.clientSecret, "scope" to backingCloud.graphScope), headers = mapOf("Content-Type" to "application/x-www-form-urlencoded"))
         return GetBotTokenResponse.modelValidate(pyRequireMap(res.json(), "value"))
     }
 

@@ -5,14 +5,14 @@ package io.github.kotlinmania.msteams.api.clients.conversation
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-import io.github.kotlinmania.kmpy.lang.PyHttpResponse
-import io.github.kotlinmania.kmpy.lang.pyRequireList
-import io.github.kotlinmania.kmpy.lang.pyRequireMap
+import io.github.kotlinmania.httpx2.Response
 import io.github.kotlinmania.msteams.api.clients.ApiClientSettings
 import io.github.kotlinmania.msteams.api.clients.BaseClient
 import io.github.kotlinmania.msteams.api.models.TeamsChannelAccount
 import io.github.kotlinmania.msteams.api.models.conversation.PagedMembersResult
 import io.github.kotlinmania.msteams.common.http.Client
+import io.github.kotlinmania.pydantic.pyRequireList
+import io.github.kotlinmania.pydantic.pyRequireMap
 
 /**
  * Client for managing members in a Teams conversation.
@@ -34,7 +34,7 @@ class ConversationMemberClient(
      *     List of TeamsChannelAccount objects representing the conversation members
      */
     suspend fun get(conversationId: String): List<TeamsChannelAccount> {
-        val response: PyHttpResponse = http.get("${getServiceUrl()}/v3/conversations/$conversationId/members")
+        val response: Response = http.get("${getServiceUrl()}/v3/conversations/$conversationId/members")
         return pyRequireList(response.json(), "items").map { member -> TeamsChannelAccount.modelValidate(pyRequireMap(member, "value")) }
     }
 
@@ -59,7 +59,7 @@ class ConversationMemberClient(
         if (continuationToken != null) {
             params["continuationToken"] = continuationToken
         }
-        val response: PyHttpResponse = http.get(url, params = params)
+        val response: Response = http.get(url, params = params)
         return PagedMembersResult.modelValidate(pyRequireMap(response.json(), "value"))
     }
 
@@ -74,7 +74,7 @@ class ConversationMemberClient(
      *     TeamsChannelAccount object representing the conversation member
      */
     suspend fun getById(conversationId: String, memberId: String): TeamsChannelAccount {
-        val response: PyHttpResponse = http.get("${getServiceUrl()}/v3/conversations/$conversationId/members/$memberId")
+        val response: Response = http.get("${getServiceUrl()}/v3/conversations/$conversationId/members/$memberId")
         return TeamsChannelAccount.modelValidate(pyRequireMap(response.json(), "value"))
     }
 
