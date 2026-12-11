@@ -8,11 +8,28 @@ package io.github.kotlinmania.msteams.api.auth
 import io.github.kotlinmania.kmpy.lang.PyMutableAttrs
 import io.github.kotlinmania.kmpy.lang.PyTime
 import io.github.kotlinmania.pydantic.PyModelDumpable
+import io.github.kotlinmania.pydantic.PyValidationException
 import io.github.kotlinmania.pydantic.pyLookupField
-import io.github.kotlinmania.pydantic.pyOptionalInt
 import io.github.kotlinmania.pydantic.pyOptionalString
 import io.github.kotlinmania.pydantic.pyPutDump
 import io.github.kotlinmania.pyjwt.decode
+
+private fun parseOptionalEpochSeconds(
+    raw: Any?,
+    field: String,
+): Long? =
+    when (raw) {
+        null -> null
+        is Long -> raw
+        is Number -> {
+            val asDouble = raw.toDouble()
+            if (!asDouble.isFinite() || asDouble != asDouble.toLong().toDouble()) {
+                throw PyValidationException("Field '$field' expected Long, got $raw")
+            }
+            asDouble.toLong()
+        }
+        else -> throw PyValidationException("Field '$field' expected Long, got ${raw::class.simpleName}")
+    }
 
 /**
  * JWT payload with additional Teams-specific fields.
@@ -20,7 +37,7 @@ import io.github.kotlinmania.pyjwt.decode
 data class JsonWebTokenPayload(
     val aud: Any? = null,
     val iss: String? = null,
-    val exp: Int? = null,
+    val exp: Long? = null,
     val kid: String? = null,
     val appid: String? = null,
     val appDisplayname: String? = null,
@@ -80,7 +97,7 @@ data class JsonWebTokenPayload(
             val (has1, raw1) = pyLookupField(data, "iss")
             val field1 = if (has1) pyOptionalString(raw1, "iss") else null
             val (has2, raw2) = pyLookupField(data, "exp")
-            val field2 = if (has2) pyOptionalInt(raw2, "exp") else null
+            val field2 = if (has2) parseOptionalEpochSeconds(raw2, "exp") else null
             val (has3, raw3) = pyLookupField(data, "kid")
             val field3 = if (has3) pyOptionalString(raw3, "kid") else null
             val (has4, raw4) = pyLookupField(data, "appid")
@@ -203,8 +220,9 @@ class JsonWebToken(
      */
     override val expiration: Long?
         get() {
-            if ((backingPayload.exp != null && backingPayload.exp != 0)) {
-                return checkNotNull(backingPayload.exp).toLong() * 1000L
+            val expSec = backingPayload.exp
+            if (expSec != null && expSec != 0L) {
+                return expSec * 1000L
             }
             return null
         }
